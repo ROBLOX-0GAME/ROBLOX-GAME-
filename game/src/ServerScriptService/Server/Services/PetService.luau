@@ -102,7 +102,7 @@ function PetService.init()
 		title = "Criadero",
 		action = "Cápsulas y mascotas",
 		position = WorldService.WallSlots.pets, -- pegado al muro frontal (DEV-010)
-		color = Color3.fromRGB(220, 150, 60),
+		color = Color3.fromRGB(255, 145, 45),
 	})
 	Players.PlayerAdded:Connect(watchPlayer)
 	for _, player in Players:GetPlayers() do

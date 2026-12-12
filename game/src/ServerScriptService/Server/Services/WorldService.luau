@@ -77,21 +77,21 @@ local STATIONS = {
 		title = "Tienda",
 		action = "Vender y mejorar",
 		position = WorldService.WallSlots.shop,
-		color = Color3.fromRGB(74, 160, 96),
+		color = Color3.fromRGB(46, 214, 118),
 	},
 	{
 		id = "robux",
 		title = "Tienda Robux",
 		action = "Pases y productos",
 		position = WorldService.WallSlots.robux,
-		color = Color3.fromRGB(0, 170, 90),
+		color = Color3.fromRGB(0, 224, 170),
 	},
 	{
 		id = "carry",
 		title = "Mochila y Carga", -- DEC-026: aquí se compra la mochila y la carga por viaje
 		action = "Más espacio y más carga",
 		position = WorldService.WallSlots.carry,
-		color = Color3.fromRGB(200, 160, 60),
+		color = Color3.fromRGB(255, 188, 52),
 	},
 }
 
@@ -123,56 +123,103 @@ local function makeLongPart(parent, props, fromZ, toZ)
 end
 WorldService.makeLongPart = makeLongPart
 
--- Colores de los carteles (ART-015, propuesta DEC-025: marfil sobre contorno carbón)
-local SIGN_TEXT = Color3.fromRGB(242, 240, 234)
+-- Colores de los carteles (ART-015 / ART-019: tarjeta estilizada sobre carbón)
+local SIGN_BG = Color3.fromRGB(22, 26, 38)
+local SIGN_TEXT = Color3.fromRGB(246, 244, 238)
 local SIGN_SUBTEXT = Color3.fromRGB(242, 193, 78)
-local SIGN_STROKE = Color3.fromRGB(30, 31, 38)
+local SIGN_STROKE = Color3.fromRGB(16, 18, 26)
 
 -- iconId (opcional, ART-015): imagen a la izquierda del título (0 o nil = sin icono).
-local function makeSign(parent, title, subtitle, height, maxDistance, iconId)
+-- accentColor (opcional, ART-019): color del borde y subtítulo de la tarjeta.
+local function makeSign(parent, title, subtitle, height, maxDistance, iconId, accentColor)
+	local accent = accentColor or SIGN_SUBTEXT
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "Cartel"
-	billboard.Size = UDim2.fromOffset(240, 70)
+	billboard.Size = UDim2.fromOffset(270, 78)
 	billboard.StudsOffset = Vector3.new(0, height, 0)
 	billboard.MaxDistance = maxDistance or 140
 	billboard.LightInfluence = 0 -- se lee igual de día, de noche y con sombras
 	billboard.Parent = parent
 
+	local card = Instance.new("Frame")
+	card.Name = "Tarjeta"
+	card.Size = UDim2.fromScale(1, 1)
+	card.BackgroundColor3 = SIGN_BG
+	card.BackgroundTransparency = 0.14
+	card.Parent = billboard
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 14)
+	corner.Parent = card
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = accent
+	stroke.Thickness = 2.5
+	stroke.Transparency = 0.1
+	stroke.Parent = card
+
+	local gradient = Instance.new("UIGradient")
+	gradient.Rotation = 90
+	gradient.Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(185, 195, 215))
+	gradient.Parent = card
+
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop = UDim.new(0, 6)
+	pad.PaddingBottom = UDim.new(0, 6)
+	pad.PaddingLeft = UDim.new(0, 10)
+	pad.PaddingRight = UDim.new(0, 10)
+	pad.Parent = card
+
 	local textLeft = 0
 	if iconId and iconId ~= 0 then
+		local iconBg = Instance.new("Frame")
+		iconBg.Name = "FondoIcono"
+		iconBg.Size = UDim2.fromScale(0.24, 0.88)
+		iconBg.SizeConstraint = Enum.SizeConstraint.RelativeYY
+		iconBg.Position = UDim2.fromScale(0, 0.06)
+		iconBg.BackgroundColor3 = Color3.fromRGB(34, 40, 58)
+		iconBg.BackgroundTransparency = 0.15
+		iconBg.Parent = card
+
+		local iconCorner = Instance.new("UICorner")
+		iconCorner.CornerRadius = UDim.new(0, 10)
+		iconCorner.Parent = iconBg
+
 		local icon = Instance.new("ImageLabel")
 		icon.Name = "Icono"
 		icon.BackgroundTransparency = 1
 		icon.Image = "rbxassetid://" .. iconId
-		icon.Size = UDim2.fromScale(0.25, 0.85)
-		icon.SizeConstraint = Enum.SizeConstraint.RelativeYY
-		icon.Parent = billboard
+		icon.Size = UDim2.fromScale(0.84, 0.84)
+		icon.Position = UDim2.fromScale(0.08, 0.08)
+		icon.Parent = iconBg
 		textLeft = 0.27
 	end
 
 	local titleLabel = Instance.new("TextLabel")
-	titleLabel.Size = UDim2.fromScale(1 - textLeft, 0.6)
-	titleLabel.Position = UDim2.fromScale(textLeft, 0)
+	titleLabel.Size = UDim2.fromScale(1 - textLeft, 0.56)
+	titleLabel.Position = UDim2.fromScale(textLeft, 0.02)
 	titleLabel.BackgroundTransparency = 1
-	titleLabel.Font = Enum.Font.GothamBold
+	titleLabel.Font = Enum.Font.GothamBlack
 	titleLabel.TextScaled = true
 	titleLabel.TextColor3 = SIGN_TEXT
 	titleLabel.TextStrokeColor3 = SIGN_STROKE
-	titleLabel.TextStrokeTransparency = 0.2
+	titleLabel.TextStrokeTransparency = 0.15
+	titleLabel.TextXAlignment = iconId and iconId ~= 0 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center
 	titleLabel.Text = title
-	titleLabel.Parent = billboard
+	titleLabel.Parent = card
 
 	local subtitleLabel = Instance.new("TextLabel")
-	subtitleLabel.Size = UDim2.fromScale(1 - textLeft, 0.4)
+	subtitleLabel.Size = UDim2.fromScale(1 - textLeft, 0.38)
 	subtitleLabel.Position = UDim2.fromScale(textLeft, 0.6)
 	subtitleLabel.BackgroundTransparency = 1
-	subtitleLabel.Font = Enum.Font.GothamMedium
+	subtitleLabel.Font = Enum.Font.GothamBold
 	subtitleLabel.TextScaled = true
-	subtitleLabel.TextColor3 = SIGN_SUBTEXT
+	subtitleLabel.TextColor3 = accent
 	subtitleLabel.TextStrokeColor3 = SIGN_STROKE
-	subtitleLabel.TextStrokeTransparency = 0.3
+	subtitleLabel.TextStrokeTransparency = 0.2
+	subtitleLabel.TextXAlignment = iconId and iconId ~= 0 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center
 	subtitleLabel.Text = subtitle
-	subtitleLabel.Parent = billboard
+	subtitleLabel.Parent = card
 	return billboard
 end
 WorldService.makeSign = makeSign
@@ -212,7 +259,7 @@ function WorldService.buildStation(info)
 		}).Parent = model
 	end
 
-	makeSign(base, info.title, info.action, 10, 70, Config.STATION_ICON_IDS[info.id]) -- ART-015: con icono y a menos distancia
+	makeSign(base, info.title, info.action, 10.5, 75, Config.STATION_ICON_IDS[info.id], info.color) -- ART-019: tarjeta estilizada
 
 	local prompt = Instance.new("ProximityPrompt")
 	prompt.Name = "Abrir"
@@ -236,6 +283,72 @@ function WorldService.buildStation(info)
 	WorldService.Stations[info.id] = base
 	-- Arte (DEV-014)
 	AssetLibrary.dress(model, AssetLibrary.STATION_ASSETS[info.id])
+
+	-- ART-019: pad luminoso delante del mostrador y emblema 3D giratorio encima del techo
+	-- (van fuera de `model` para que AssetLibrary.dress no los oculte)
+	local decor = Instance.new("Model")
+	decor.Name = "Decor_" .. info.id
+
+	local padCenter = info.position + Vector3.new(0, 0.22, -7.5)
+	makePart({
+		Name = "PadCentro",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.08, 9.6, 9.6),
+		CFrame = CFrame.new(padCenter) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(28, 32, 46),
+		Material = Enum.Material.SmoothPlastic,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		CastShadow = false,
+	}).Parent = decor
+
+	local padRing = makePart({
+		Name = "PadAro",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.06, 10.6, 10.6),
+		CFrame = CFrame.new(padCenter - Vector3.new(0, 0.01, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = info.color,
+		Material = Enum.Material.Neon,
+		Transparency = 0.15,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		CastShadow = false,
+	})
+	padRing:SetAttribute("StationId", info.id)
+	padRing:SetAttribute("BaseTransparency", 0.15)
+	CollectionService:AddTag(padRing, "LobbyPad")
+	padRing.Parent = decor
+
+	local spinner = makePart({
+		Name = "Emblema",
+		Size = Vector3.new(2.2, 2.2, 2.2),
+		CFrame = CFrame.new(info.position + Vector3.new(0, 15.6, 0)) * CFrame.Angles(math.rad(35), 0, math.rad(45)),
+		Color = info.color,
+		Material = Enum.Material.Neon,
+		Transparency = 0.1,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		CastShadow = false,
+	})
+	spinner:SetAttribute("StationId", info.id)
+	spinner:SetAttribute("BaseY", 15.6)
+	spinner:SetAttribute("SpinSpeed", 1.3)
+	spinner:SetAttribute("TiltX", 35)
+	spinner:SetAttribute("TiltZ", 45)
+	CollectionService:AddTag(spinner, "LobbySpinner")
+
+	local beacon = Instance.new("PointLight")
+	beacon.Color = info.color
+	beacon.Range = 16
+	beacon.Brightness = 1.1
+	beacon.Shadows = false
+	beacon.Parent = spinner
+	spinner.Parent = decor
+
+	decor.Parent = WorldService.Folder
 	return base
 end
 
@@ -323,7 +436,7 @@ local function buildZone(folder, zoneIndex, zone)
 			Transparency = 1,
 			CanCollide = false,
 		})
-		makeSign(label, "Velocidad " .. PlayerLogic.formatBig(zone.minSpeed), "Necesaria para entrar a " .. zone.name, 2, 120)
+		makeSign(label, "Velocidad " .. PlayerLogic.formatBig(zone.minSpeed), "Necesaria para entrar a " .. zone.name, 2, 120, nil, Color3.fromRGB(235, 92, 92))
 		label.Parent = gate
 		gate.Parent = model
 	end
@@ -346,24 +459,24 @@ function WorldService.init()
 		Material = Enum.Material.Grass,
 	}, MAP_BACK - 10, MAP_END + 10)
 
-	-- Base segura
+	-- Base segura (ART-019: tono pizarra limpio para que resalten los acentos de neón)
 	makePart({
 		Name = "Base",
 		Size = Vector3.new(HALF_WIDTH * 2, 0.2, Config.HUB_MAX_Z - MAP_BACK),
 		Position = Vector3.new(0, 0.1, (Config.HUB_MAX_Z + MAP_BACK) / 2),
-		Color = Color3.fromRGB(205, 190, 160),
-		Material = Enum.Material.Pavement,
+		Color = Color3.fromRGB(48, 54, 72),
+		Material = Enum.Material.SmoothPlastic,
 		CanCollide = false,
 	}).Parent = folder
 	local baseSign = makePart({
 		Name = "CartelBase",
 		Size = Vector3.new(1, 1, 1),
 		-- ART-015: a un lado de la plaza para no tapar la torre de reloj ni la salida
-		Position = Vector3.new(-18, 5, WorldService.PlazaCenter.Z + 25),
+		Position = Vector3.new(-22, 5.5, WorldService.PlazaCenter.Z + 22),
 		Transparency = 1,
 		CanCollide = false,
 	})
-	makeSign(baseSign, "BASE SEGURA", "Aquí el botín se guarda y nadie te persigue", 2, 80)
+	makeSign(baseSign, "BASE SEGURA", "Aquí el botín se guarda y nadie te persigue", 2, 85, nil, Color3.fromRGB(91, 213, 224))
 	baseSign.Parent = folder
 
 	-- Camino central
@@ -404,8 +517,54 @@ function WorldService.init()
 		Transparency = 1,
 		CanCollide = false,
 	})
-	makeSign(exitSign, "SALIDA", "¡A correr! Las zonas ricas están adelante", 2, 120)
+	makeSign(exitSign, "SALIDA", "¡A correr! Las zonas ricas están adelante", 2, 130, nil, Color3.fromRGB(91, 213, 224))
 	exitSign.Parent = folder
+
+	-- ART-019: pilares luminosos de portal y franja de energía en la salida
+	for _, side in { -1, 1 } do
+		makePart({
+			Name = "PortalPilar",
+			Size = Vector3.new(2.2, 16.5, 2.2),
+			Position = Vector3.new(side * (FRONT_OPENING + 1.2), 8.25, FRONT_WALL_Z),
+			Color = Color3.fromRGB(30, 34, 48),
+			Material = Enum.Material.SmoothPlastic,
+			CanCollide = false,
+			CanQuery = false,
+			CastShadow = false,
+		}).Parent = folder
+		makePart({
+			Name = "PortalNeon",
+			Size = Vector3.new(0.45, 15.5, 2.4),
+			Position = Vector3.new(side * (FRONT_OPENING + 0.2), 8.25, FRONT_WALL_Z),
+			Color = Color3.fromRGB(91, 213, 224),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+			CanQuery = false,
+			CastShadow = false,
+		}).Parent = folder
+	end
+	makePart({
+		Name = "PortalDintel",
+		Size = Vector3.new(FRONT_OPENING * 2 + 4, 0.7, 2.4),
+		Position = Vector3.new(0, 16.3, FRONT_WALL_Z),
+		Color = Color3.fromRGB(242, 193, 78),
+		Material = Enum.Material.Neon,
+		CanCollide = false,
+		CanQuery = false,
+		CastShadow = false,
+	}).Parent = folder
+	makePart({
+		Name = "PortalVelo",
+		Size = Vector3.new(FRONT_OPENING * 2, 3.2, 0.2),
+		Position = Vector3.new(0, 14.2, FRONT_WALL_Z),
+		Color = Color3.fromRGB(91, 213, 224),
+		Material = Enum.Material.Neon,
+		Transparency = 0.72,
+		CanCollide = false,
+		CanQuery = false,
+		CanTouch = false,
+		CastShadow = false,
+	}).Parent = folder
 
 	-- Muros invisibles alrededor del mapa
 	for _, side in { -1, 1 } do
@@ -431,12 +590,12 @@ function WorldService.init()
 	local spawn = Instance.new("SpawnLocation")
 	spawn.Name = "Aparicion"
 	spawn.Anchored = true
-	spawn.Size = Vector3.new(10, 1, 10)
-	spawn.Position = WorldService.PlazaCenter + Vector3.new(0, 0.5, 40) -- plaza, frente a la salida
+	spawn.Size = Vector3.new(10, 0.3, 10)
+	spawn.Position = WorldService.PlazaCenter + Vector3.new(0, 0.3, 40) -- plaza, frente a la salida
 	WorldService.SpawnPosition = spawn.Position -- aquí empieza la historia (DEV-011)
 	spawn.Neutral = true
 	spawn.Duration = 0
-	spawn.Color = Color3.fromRGB(240, 200, 80)
+	spawn.Color = Color3.fromRGB(36, 42, 58)
 	spawn.Material = Enum.Material.SmoothPlastic
 	spawn.Parent = folder
 
@@ -553,6 +712,168 @@ function WorldService.placeDecor(folder)
 	local plaza = WorldService.PlazaCenter
 	for _, offset in { Vector3.new(-12, 0, 20), Vector3.new(12, 0, 20), Vector3.new(-12, 0, 55), Vector3.new(12, 0, 55) } do
 		AssetLibrary.place("mdl_banca", plaza + offset, Vector3.new(-math.sign(offset.X), 0, 0), decor)
+	end
+
+	-- ART-019: suelo vivo en la plaza (plataforma central, radios hacia los plots,
+	-- pasarela luminosa hacia la salida, halo en Spawn y engranajes/aros sobre la torre)
+	local hubDecorProps = { CanCollide = false, CanQuery = false, CanTouch = false, CastShadow = false }
+	local function addFlat(props)
+		for k, v in hubDecorProps do
+			props[k] = v
+		end
+		local part = makePart(props)
+		part.Parent = decor
+		return part
+	end
+
+	-- Tarima central escalonada bajo la Torre del Reloj
+	addFlat({
+		Name = "PlazaAroDorado",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.08, 48, 48),
+		CFrame = CFrame.new(plaza + Vector3.new(0, 0.22, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(242, 193, 78),
+		Material = Enum.Material.Neon,
+		Transparency = 0.2,
+	})
+	addFlat({
+		Name = "PlazaTarima",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.14, 45.5, 45.5),
+		CFrame = CFrame.new(plaza + Vector3.new(0, 0.25, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(34, 39, 54),
+		Material = Enum.Material.SmoothPlastic,
+	})
+	addFlat({
+		Name = "PlazaAroCian",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.08, 22, 22),
+		CFrame = CFrame.new(plaza + Vector3.new(0, 0.3, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(91, 213, 224),
+		Material = Enum.Material.Neon,
+		Transparency = 0.22,
+	})
+
+	-- Aro giratorio sobre la Torre del Reloj (solo visual, animado en el cliente)
+	local towerRing = addFlat({
+		Name = "TorreHalo",
+		Size = Vector3.new(11, 0.35, 11),
+		CFrame = CFrame.new(plaza + Vector3.new(0, 15.6, 0)),
+		Color = Color3.fromRGB(91, 213, 224),
+		Material = Enum.Material.Neon,
+		Transparency = 0.25,
+	})
+	towerRing:SetAttribute("BaseY", 15.6)
+	towerRing:SetAttribute("SpinSpeed", 0.45)
+	towerRing:SetAttribute("TiltX", 0)
+	towerRing:SetAttribute("TiltZ", 0)
+	CollectionService:AddTag(towerRing, "LobbySpinner")
+
+	local spireStar = addFlat({
+		Name = "TorreEstrella",
+		Size = Vector3.new(2.2, 2.2, 2.2),
+		CFrame = CFrame.new(plaza + Vector3.new(0, 28.2, 0)) * CFrame.Angles(math.rad(45), 0, math.rad(45)),
+		Color = Color3.fromRGB(242, 193, 78),
+		Material = Enum.Material.Neon,
+		Transparency = 0.1,
+	})
+	spireStar:SetAttribute("BaseY", 28.2)
+	spireStar:SetAttribute("SpinSpeed", 1.1)
+	spireStar:SetAttribute("TiltX", 45)
+	spireStar:SetAttribute("TiltZ", 45)
+	CollectionService:AddTag(spireStar, "LobbySpinner")
+
+	-- Radios luminosos desde la plaza central hacia cada plot (mismo arco que PlotService)
+	for index = 1, Config.PLOT_COUNT do
+		local t = Config.PLOT_COUNT > 1 and (index - 1) / (Config.PLOT_COUNT - 1) or 0
+		local angle = math.rad(200 + (340 - 200) * t)
+		local dir = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		local mid = plaza + dir * 45.5
+		addFlat({
+			Name = "CaminoPlot" .. index,
+			Size = Vector3.new(5.5, 0.08, 45),
+			CFrame = CFrame.lookAt(mid + Vector3.new(0, 0.23, 0), mid + dir + Vector3.new(0, 0.23, 0)),
+			Color = Color3.fromRGB(64, 72, 94),
+			Material = Enum.Material.SmoothPlastic,
+		})
+		addFlat({
+			Name = "LineaPlot" .. index,
+			Size = Vector3.new(0.45, 0.1, 43),
+			CFrame = CFrame.lookAt(mid + Vector3.new(0, 0.24, 0), mid + dir + Vector3.new(0, 0.24, 0)),
+			Color = Color3.fromRGB(91, 213, 224),
+			Material = Enum.Material.Neon,
+			Transparency = 0.35,
+		})
+	end
+
+	-- Halo alrededor de Spawn (Z = -30)
+	local spawnPos = plaza + Vector3.new(0, 0, 40)
+	addFlat({
+		Name = "SpawnHaloExt",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.08, 18, 18),
+		CFrame = CFrame.new(spawnPos + Vector3.new(0, 0.23, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(91, 213, 224),
+		Material = Enum.Material.Neon,
+		Transparency = 0.3,
+	})
+	addFlat({
+		Name = "SpawnHaloInt",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.1, 14.5, 14.5),
+		CFrame = CFrame.new(spawnPos + Vector3.new(0, 0.25, 0)) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(242, 193, 78),
+		Material = Enum.Material.Neon,
+		Transparency = 0.15,
+	})
+
+	-- Pasarela luminosa central desde la plaza hasta la salida (Z = -48 .. 30)
+	local runwayLength = 78
+	local runwayCenterZ = -9
+	addFlat({
+		Name = "PasarelaSalida",
+		Size = Vector3.new(14, 0.12, runwayLength),
+		Position = Vector3.new(0, 0.24, runwayCenterZ),
+		Color = Color3.fromRGB(30, 34, 46),
+		Material = Enum.Material.SmoothPlastic,
+	})
+	for _, side in { -1, 1 } do
+		addFlat({
+			Name = "PasarelaRiel",
+			Size = Vector3.new(0.45, 0.14, runwayLength),
+			Position = Vector3.new(side * 6.8, 0.26, runwayCenterZ),
+			Color = Color3.fromRGB(242, 193, 78),
+			Material = Enum.Material.Neon,
+			Transparency = 0.15,
+		})
+	end
+	-- Chevrones luminosos hacia la salida (animados en el cliente en secuencia)
+	for i = 1, 7 do
+		local z = -22 + (i - 1) * 6.5
+		for _, side in { -1, 1 } do
+			local wing = addFlat({
+				Name = "Chevron" .. i,
+				Size = Vector3.new(3.2, 0.08, 0.55),
+				CFrame = CFrame.new(side * 1.1, 0.32, z) * CFrame.Angles(0, math.rad(side * 35), 0),
+				Color = Color3.fromRGB(91, 213, 224),
+				Material = Enum.Material.Neon,
+				Transparency = 0.25,
+			})
+			wing:SetAttribute("ChevronIndex", i)
+			CollectionService:AddTag(wing, "LobbyChevron")
+		end
+	end
+
+	-- Borde luminoso del perímetro de la base
+	for _, side in { -1, 1 } do
+		addFlat({
+			Name = "BordeBaseLado",
+			Size = Vector3.new(0.8, 0.14, Config.HUB_MAX_Z - MAP_BACK - 4),
+			Position = Vector3.new(side * (HALF_WIDTH - 1.5), 0.23, (Config.HUB_MAX_Z + MAP_BACK) / 2),
+			Color = Color3.fromRGB(91, 213, 224),
+			Material = Enum.Material.Neon,
+			Transparency = 0.45,
+		})
 	end
 	-- Cajas junto al Puesto de Carga
 	local carry = WorldService.WallSlots.carry

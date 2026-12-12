@@ -62,7 +62,7 @@ local function setSign(plot, title, subtitle)
 	if billboard then
 		billboard:Destroy()
 	end
-	WorldService.makeSign(plot.sign, title, subtitle, 2, 90) -- ART-015: antes 160
+	WorldService.makeSign(plot.sign, title, subtitle, 2, 95, nil, plot.owner and Color3.fromRGB(242, 193, 78) or Color3.fromRGB(130, 145, 175)) -- ART-019: tarjeta por dueño
 end
 
 -- Solo el dueño puede usar las partes de su plot.
@@ -157,11 +157,91 @@ local function buildPlot(folder, index, angle)
 	displays.Name = "Vitrinas"
 	displays.Parent = model
 
+	-- ART-019: marco luminoso perimetral y pads de interacción del plot
+	-- (van en `decorPlot`, fuera de floor/workshop/panel/treadmill para que AssetLibrary.dress no los oculte)
+	local decorPlot = Instance.new("Folder")
+	decorPlot.Name = "DecorPlot"
+	decorPlot.Parent = model
+	local borderColor = Color3.fromRGB(70, 82, 110)
+	local borders = {}
+	local function addPlotDecor(props)
+		props.CanCollide = false
+		props.CanQuery = false
+		props.CanTouch = false
+		props.CastShadow = false
+		local localCf = props.LocalCFrame
+		props.LocalCFrame = nil
+		local part = plotPart(plot, props, localCf)
+		part.Parent = decorPlot
+		return part
+	end
+	for _, spec in {
+		{ Vector3.new(PLOT_WIDTH + 0.6, 0.16, 0.5), CFrame.new(0, 0.32, -PLOT_DEPTH / 2 - 0.25) },
+		{ Vector3.new(PLOT_WIDTH + 0.6, 0.16, 0.5), CFrame.new(0, 0.32, PLOT_DEPTH / 2 + 0.25) },
+		{ Vector3.new(0.5, 0.16, PLOT_DEPTH + 0.6), CFrame.new(-PLOT_WIDTH / 2 - 0.25, 0.32, 0) },
+		{ Vector3.new(0.5, 0.16, PLOT_DEPTH + 0.6), CFrame.new(PLOT_WIDTH / 2 + 0.25, 0.32, 0) },
+	} do
+		local strip = addPlotDecor({
+			Name = "BordePlot",
+			Size = spec[1],
+			LocalCFrame = spec[2],
+			Color = borderColor,
+			Material = Enum.Material.Neon,
+			Transparency = 0.55,
+		})
+		strip:SetAttribute("PlotIndex", index)
+		CollectionService:AddTag(strip, "PlotBorder")
+		table.insert(borders, strip)
+	end
+	-- Guía central hacia el Taller y pads sobre el suelo del plot (Y = 0.74 sobre mdl_plot_suelo)
+	addPlotDecor({
+		Name = "SendaTaller",
+		Size = Vector3.new(4.2, 0.06, 26),
+		LocalCFrame = CFrame.new(0, 0.72, 1),
+		Color = Color3.fromRGB(91, 213, 224),
+		Material = Enum.Material.Neon,
+		Transparency = 0.68,
+	})
+	local treadmillPad = addPlotDecor({
+		Name = "PadCaminadora",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.08, 9.5, 9.5),
+		LocalCFrame = CFrame.new(0, 0.24, -PLOT_DEPTH / 2 - 7) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(0, 214, 150),
+		Material = Enum.Material.Neon,
+		Transparency = 0.25,
+	})
+	treadmillPad:SetAttribute("BaseTransparency", 0.25)
+	CollectionService:AddTag(treadmillPad, "LobbyPad")
+	local workshopPad = addPlotDecor({
+		Name = "PadTaller",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.06, 7.2, 7.2),
+		LocalCFrame = CFrame.new(0, 0.74, PLOT_DEPTH / 2 - 8) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(242, 193, 78),
+		Material = Enum.Material.Neon,
+		Transparency = 0.3,
+	})
+	workshopPad:SetAttribute("BaseTransparency", 0.3)
+	CollectionService:AddTag(workshopPad, "LobbyPad")
+	local panelPad = addPlotDecor({
+		Name = "PadPanel",
+		Shape = Enum.PartType.Cylinder,
+		Size = Vector3.new(0.06, 5.2, 5.2),
+		LocalCFrame = CFrame.new(PLOT_WIDTH / 2 - 5.5, 0.74, -PLOT_DEPTH / 2 + 5.5) * CFrame.Angles(0, 0, math.rad(90)),
+		Color = Color3.fromRGB(91, 213, 224),
+		Material = Enum.Material.Neon,
+		Transparency = 0.3,
+	})
+	panelPad:SetAttribute("BaseTransparency", 0.3)
+	CollectionService:AddTag(panelPad, "LobbyPad")
+
 	plot.workshop = workshop
 	plot.panel = panel
 	plot.treadmill = treadmill
 	plot.sign = sign
 	plot.displays = displays
+	plot.borders = borders
 
 	makePrompt(workshop, "Fabricar relojes", "Taller del plot").Triggered:Connect(function(player)
 		if ownerOnly(plot, player) and DataService.get(player) then
@@ -216,6 +296,20 @@ function PlotService.refresh(player)
 		}, CFrame.new(column, 1.65, row))
 		pedestal.Parent = plot.displays
 		AssetLibrary.dress(pedestal, "mdl_vitrina")
+		-- ART-019: aro base luminoso en cada vitrina desbloqueada
+		local baseGlow = plotPart(plot, {
+			Name = "BaseVitrina" .. slot,
+			Shape = Enum.PartType.Cylinder,
+			Size = Vector3.new(0.06, 2.7, 2.7),
+			Color = Color3.fromRGB(64, 76, 104),
+			Material = Enum.Material.Neon,
+			Transparency = 0.45,
+			CanCollide = false,
+			CanQuery = false,
+			CanTouch = false,
+			CastShadow = false,
+		}, CFrame.new(column, 0.74, row) * CFrame.Angles(0, 0, math.rad(90)))
+		baseGlow.Parent = plot.displays
 		local key = watches[slot]
 		local info = key and PlayerLogic.watchInfo(key)
 		if info then
@@ -251,6 +345,11 @@ local function assign(player)
 			plot.workshop:SetAttribute("OwnerUserId", player.UserId)
 			plot.panel:SetAttribute("OwnerUserId", player.UserId)
 			plot.treadmill:SetAttribute("OwnerUserId", player.UserId)
+			for _, strip in plot.borders or {} do
+				strip:SetAttribute("OwnerUserId", player.UserId)
+				strip.Color = Color3.fromRGB(242, 193, 78)
+				strip.Transparency = 0.15
+			end
 			setSign(plot, "Plot de " .. player.DisplayName, string.format("Plot %d", plot.index))
 			PlotService.refresh(player)
 			return plot
@@ -270,6 +369,11 @@ local function release(player)
 	plot.displays:ClearAllChildren()
 	for _, part in { plot.workshop, plot.panel, plot.treadmill } do
 		part:SetAttribute("OwnerUserId", nil)
+	end
+	for _, strip in plot.borders or {} do
+		strip:SetAttribute("OwnerUserId", nil)
+		strip.Color = Color3.fromRGB(70, 82, 110)
+		strip.Transparency = 0.55
 	end
 	setSign(plot, string.format("Plot %d", plot.index), "Libre")
 end

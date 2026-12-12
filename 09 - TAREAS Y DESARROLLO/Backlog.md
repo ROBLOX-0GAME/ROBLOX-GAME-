@@ -1365,7 +1365,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Presentación visual / lobby / interfaz / efectos.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** En revisión (pendiente de prueba en Play en Studio y aprobación de DEC-032).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-12.
 
@@ -1377,7 +1377,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 
 **Criterios de aceptación:**
 
-- [ ] Plaza, pasarela de salida, estaciones y plots renovados en `WorldService`, `PlotService`, `BossService` y `PetService` sin alterar lógica ni ocultar los nuevos elementos con `AssetLibrary.dress`.
-- [ ] Animaciones ambientales en la base, popups de ganancia y pulido visual de HUD/botones en `Vfx.luau` y `Ui.luau`, respetando el ajuste «Efectos visuales» y controles de teclado/mando/táctil.
-- [ ] `python game/tools/build.py` sin errores.
-- [ ] Propuesta DEC-032 registrada en [[Registro-de-Decisiones]] y documentación de área actualizada; prueba en Play en Roblox Studio pendiente de cargar/conectar Studio.
+- [x] Plaza, pasarela de salida, estaciones y plots renovados en `WorldService`, `PlotService`, `BossService` y `PetService` sin alterar lógica ni ocultar los nuevos elementos con `AssetLibrary.dress`.
+- [x] Animaciones ambientales en la base, popups de ganancia y pulido visual de HUD/botones en `Vfx.luau` y `Ui.luau`, respetando el ajuste «Efectos visuales» y controles de teclado/mando/táctil.
+- [x] `python game/tools/build.py` sin errores (27 scripts, 113 `require` verificados; `.rbxlx` generado).
+- [ ] Propuesta DEC-032 aprobada por el equipo y prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).

@@ -526,3 +526,14 @@ Play en la place oficial el 2026-11-21 con los 4 scripts de `main` cargados (`Ga
 | Rótulo de la puerta de zona | Cliente | **Ejecutada:** con velocidad 75 (la zona 1 pide 100) se ven los 12 rótulos, como corresponde. Al alcanzar la velocidad de una puerta, su rótulo se oculta (se calcula en `updateGates`) |
 | Nombres de mascota | Cliente | Solo el jugador local: los nombres de sus mascotas siguen visibles. Ocultar las de otro jugador necesita 2 clientes y **queda sin probar** |
 | Panel de estado plegable | Cliente (clic real) | **Ejecutada:** el botón pasa de «-» a «+» y la tarjeta baja de 4 líneas a 1 (captura `studio_art016_hud_plegado.png`). Corregido: los símbolos ▾/▸ no existen en Gotham y salían como «□» |
+
+## 35. Pruebas de ART-019 (renovación visual de la lobby, estaciones, plots y cliente)
+
+Cambios en `main` (`WorldService`, `PlotService`, `BossService`, `PetService`, `Vfx`, `Ui`) como propuesta `DEC-032`. Sin conexión MCP a Studio en esta sesión: las pruebas en Play quedan pendientes de cargar el código en la place.
+
+| Prueba | Tipo | Estado |
+|---|---|---|
+| `python game/tools/build.py` | Automática (local) | **Ejecutada: sin errores** (27 scripts, 113 `require` verificados; generó `game/build/ROBLOX-GAME.rbxlx`) |
+| Plaza, pasarela de chevrones, portal de salida, pads y emblemas sobre estaciones | Visual / Studio | **Pendiente:** requiere cargar `game/src` y abrir Play en Roblox Studio |
+| Marcos de plot por dueño, pads interiores, vitrinas y popups/rebote de `Vfx` + `Ui` | Cliente / Studio | **Pendiente:** requiere prueba en Play en Studio (PC y móvil) |
+| Pruebas automáticas en Play (`RunTests`) | Automática (Studio) | **Pendiente:** requiere Play en Studio |

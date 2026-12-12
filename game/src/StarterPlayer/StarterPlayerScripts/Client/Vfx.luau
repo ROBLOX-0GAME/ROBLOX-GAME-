@@ -22,7 +22,10 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
-local GameData = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("GameData"))
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared:WaitForChild("Config"))
+local GameData = require(Shared:WaitForChild("GameData"))
+local PlayerLogic = require(Shared:WaitForChild("PlayerLogic"))
 
 local player = Players.LocalPlayer
 
@@ -36,14 +39,29 @@ local IVORY = Color3.fromRGB(242, 240, 234)
 local RED = Color3.fromRGB(217, 83, 79)
 
 local MAX_ACTIVE = 3
+local MAX_POPUPS = 4
 local PARTICLE_SCALE = UserInputService.TouchEnabled and 0.5 or 1
 local GLOW_DISTANCE = 40
 local MAX_GLOWS = 6
 local COMMON_RARITIES = { ["Común"] = true, ["Poco común"] = true }
+local MYTHIC_PLUS = {
+	["Mítico"] = true,
+	["Divino"] = true,
+	["Celestial"] = true,
+	["Cósmico"] = true,
+	["Eterno"] = true,
+	["Ancestral"] = true,
+	["Atemporal"] = true,
+}
 
 local active = 0
+local activePopups = 0
 local folder = nil
 local trail = nil
+local hasBaseline = false
+local lastCoins = 0
+local lastSpeed = 0
+local lastLevel = 0
 
 local function getFolder()
 	if not folder or not folder.Parent then
@@ -198,6 +216,57 @@ local SOUND_EFFECTS = {
 -- Ajuste «Efectos visuales» (ART-016). Con efectos desactivados solo queda un destello breve.
 local effectsOn = true
 
+-- Popup flotante breve sobre el jugador al ganar monedas, velocidad o nivel (ART-019).
+local function spawnPopup(text, color, big)
+	local root = getRoot()
+	if not effectsOn or not root or activePopups >= MAX_POPUPS then
+		return
+	end
+	activePopups += 1
+	local offset = Vector3.new((math.random() - 0.5) * 2.4, 3.2, (math.random() - 0.5) * 2.4)
+	local anchor = anchorAt(root.Position + offset, 1.05)
+
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "PopupGanancia"
+	gui.Size = big and UDim2.fromOffset(210, 56) or UDim2.fromOffset(160, 42)
+	gui.AlwaysOnTop = true
+	gui.LightInfluence = 0
+	gui.Parent = anchor
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.fromScale(1, 1)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamBlack
+	lbl.TextScaled = true
+	lbl.TextColor3 = color
+	lbl.Text = text
+	lbl.Parent = gui
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(16, 18, 26)
+	stroke.Thickness = big and 3 or 2.2
+	stroke.Parent = lbl
+
+	TweenService:Create(
+		anchor,
+		TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Position = anchor.Position + Vector3.new(0, big and 4.5 or 3.2, 0) }
+	):Play()
+	TweenService:Create(
+		lbl,
+		TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+		{ TextTransparency = 1 }
+	):Play()
+	TweenService:Create(
+		stroke,
+		TweenInfo.new(0.95, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+		{ Transparency = 1 }
+	):Play()
+	task.delay(1.0, function()
+		activePopups = math.max(0, activePopups - 1)
+	end)
+end
+
 local function finalFlash(root)
 	flash(root.Position, GOLD, 8, 0.4)
 end
@@ -281,6 +350,25 @@ function Vfx.onState(state)
 	else
 		removeTrail()
 	end
+
+	-- ART-019: popups dopamínicos cuando suben monedas, velocidad o nivel
+	local coins = tonumber(state.coins) or 0
+	local speed = tonumber(state.speed) or 0
+	local level = tonumber(state.level) or 0
+	if hasBaseline then
+		if level > lastLevel then
+			spawnPopup(string.format("¡NIVEL %d!", level), GOLD, true)
+		elseif coins > lastCoins then
+			spawnPopup("+" .. PlayerLogic.formatBig(coins - lastCoins), GOLD, false)
+		elseif speed > lastSpeed then
+			spawnPopup("+" .. PlayerLogic.formatBig(speed - lastSpeed) .. " Vel", CYAN, false)
+		end
+	else
+		hasBaseline = true
+	end
+	lastCoins = coins
+	lastSpeed = speed
+	lastLevel = level
 end
 
 -- ---------------------------------------------------------------------------
@@ -341,12 +429,13 @@ end
 local RING_DROP = 3.15 -- del centro del reloj (y = 3,6 en el plot) a la base de la vitrina
 
 local function addRarityRing(marker, rarity)
+	local color = GameData.RarityColors[rarity] or GOLD
 	local baseRing = Instance.new("Part")
 	baseRing.Name = "AroRareza"
 	baseRing.Shape = Enum.PartType.Cylinder
 	baseRing.Material = Enum.Material.Neon
-	baseRing.Color = GameData.RarityColors[rarity] or GOLD
-	baseRing.Transparency = 0.35
+	baseRing.Color = color
+	baseRing.Transparency = 0.3
 	baseRing.Anchored = true
 	baseRing.CanCollide = false
 	baseRing.CanQuery = false
@@ -354,12 +443,33 @@ local function addRarityRing(marker, rarity)
 	baseRing.CastShadow = false
 	baseRing.Size = Vector3.new(0.08, 2.8, 2.8)
 	baseRing.CFrame = CFrame.new(marker.Position - Vector3.new(0, RING_DROP, 0)) * CFrame.Angles(0, 0, math.rad(90))
+	if not COMMON_RARITIES[rarity] then
+		-- §5: como máximo 1 PointLight en Raro+ (ninguna en Común o Poco común)
+		local light = Instance.new("PointLight")
+		light.Color = color
+		light.Range = 9
+		light.Brightness = 1.2
+		light.Shadows = false
+		light.Parent = baseRing
+	end
+	if MYTHIC_PLUS[rarity] and effectsOn then
+		local emitter = Instance.new("ParticleEmitter")
+		emitter.Rate = 6
+		emitter.Lifetime = NumberRange.new(0.7, 1.2)
+		emitter.Speed = NumberRange.new(1.2, 2.2)
+		emitter.SpreadAngle = Vector2.new(25, 25)
+		emitter.LightEmission = 0.8
+		emitter.Color = ColorSequence.new(color, IVORY)
+		emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.2), NumberSequenceKeypoint.new(1, 0) })
+		emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
+		emitter.Parent = baseRing
+	end
 	baseRing.Parent = marker -- se borra con la vitrina cuando el servidor la redibuja
 	-- Pulso suave en bucle (un solo tween por aro, sin RenderStepped)
 	TweenService:Create(
 		baseRing,
 		TweenInfo.new(1.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-		{ Transparency = 0.7 }
+		{ Transparency = 0.68 }
 	):Play()
 end
 
@@ -379,6 +489,22 @@ local function updateOwnership()
 			existing:Destroy()
 		end
 	end
+	-- ART-019: el plot propio brilla en cian para ubicarse al instante desde la plaza
+	for _, strip in CollectionService:GetTagged("PlotBorder") do
+		if strip:IsA("BasePart") then
+			local owner = strip:GetAttribute("OwnerUserId")
+			if owner == myId then
+				strip.Color = CYAN
+				strip.Transparency = 0.05
+			elseif owner ~= nil then
+				strip.Color = GOLD
+				strip.Transparency = 0.2
+			else
+				strip.Color = Color3.fromRGB(70, 82, 110)
+				strip.Transparency = 0.55
+			end
+		end
+	end
 	-- Mascotas: cada jugador ve solo los nombres de las suyas
 	for _, other in Players:GetPlayers() do
 		local pets = other.Character and other.Character:FindFirstChild("Mascotas")
@@ -387,6 +513,44 @@ local function updateOwnership()
 				if gui:IsA("BillboardGui") then
 					gui.Enabled = other == player
 				end
+			end
+		end
+	end
+end
+
+-- ART-019: animaciones ligeras del lobby (emblemas girando, chevrones de salida y pulso de pads)
+local function animateLobby()
+	local t = 0
+	while true do
+		task.wait(0.04)
+		t += 0.04
+		local root = getRoot()
+		if not effectsOn or not root or root.Position.Z > Config.HUB_MAX_Z + 60 then
+			task.wait(0.25)
+			continue
+		end
+		for _, spinner in CollectionService:GetTagged("LobbySpinner") do
+			if spinner:IsA("BasePart") then
+				local baseY = spinner:GetAttribute("BaseY") or spinner.Position.Y
+				local speed = spinner:GetAttribute("SpinSpeed") or 1
+				local tiltX = math.rad(spinner:GetAttribute("TiltX") or 0)
+				local tiltZ = math.rad(spinner:GetAttribute("TiltZ") or 0)
+				local pos = Vector3.new(spinner.Position.X, baseY + math.sin(t * 2.2) * 0.35, spinner.Position.Z)
+				spinner.CFrame = CFrame.new(pos) * CFrame.Angles(0, t * speed, 0) * CFrame.Angles(tiltX, 0, tiltZ)
+			end
+		end
+		for _, chevron in CollectionService:GetTagged("LobbyChevron") do
+			if chevron:IsA("BasePart") then
+				local idx = chevron:GetAttribute("ChevronIndex") or 1
+				local wave = 0.5 + 0.5 * math.sin(t * 5 - idx * 0.85)
+				chevron.Transparency = 0.65 - wave * 0.55
+			end
+		end
+		for _, pad in CollectionService:GetTagged("LobbyPad") do
+			if pad:IsA("BasePart") then
+				local baseT = pad:GetAttribute("BaseTransparency") or 0.2
+				local pulse = 0.5 + 0.5 * math.sin(t * 2.6)
+				pad.Transparency = math.clamp(baseT + (1 - pulse) * 0.25, 0.05, 0.7)
 			end
 		end
 	end
@@ -404,6 +568,12 @@ function Vfx.init()
 			if not ok then
 				warn("[Vfx] carteles omitidos: " .. tostring(problem))
 			end
+		end
+	end)
+	task.spawn(function()
+		local ok, problem = pcall(animateLobby)
+		if not ok then
+			warn("[Vfx] lobby omitida: " .. tostring(problem))
 		end
 	end)
 	player.CharacterAdded:Connect(removeTrail)

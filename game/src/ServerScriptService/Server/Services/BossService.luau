@@ -166,7 +166,7 @@ function BossService.init()
 		title = "Cronómetro Maestro",
 		action = "Entregar piezas",
 		position = WorldService.WallSlots.boss, -- pegado al muro frontal (DEV-010)
-		color = Color3.fromRGB(150, 110, 200),
+		color = Color3.fromRGB(168, 98, 255),
 	})
 
 	-- Esfera del reloj sobre el mostrador

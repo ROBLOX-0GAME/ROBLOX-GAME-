@@ -369,3 +369,12 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
 - Nombres interpretados sin marcas, con un aspecto parecido al original; cada reloj usa el material de su zona. Detalle en [[PROMPT_PIEZAS_RELOJ_ZADIEL]] §4.
 - Valores base de 200 (zona 1) a 5.000 (zona 12); el mejor reloj sigue rondando los 1.800T.
 - **Recomendación de Claude (DOC-002, no cambia la decisión):** algunos nombres interpretados («Rolando Daytuna», «Audemar Roble Real», «Hublón», «Ricardo Mil», «Jacobo y Cía.», «Philippon»…) y algunos diseños muy reconocibles (bisel octogonal con 8 tornillos, caja con «orejas») pueden chocar con las normas de propiedad intelectual de Roblox. Si llega un aviso, la salida es cambiar los nombres por otros originales y basar el diseño en el tipo de reloj, sin calcar el modelo. En los modelos nunca van textos, logos ni coronas de marcas.
+
+#### DEC-032 — Renovación visual dopamínica de la lobby («Taller de Relojería Vibrante»)
+
+- **Fecha:** 2026-12-12. **Estado:** **Propuesta** (ART-019, dirección solicitada por el equipo y aplicada en código pendiente de probar en Studio). **Área:** Mundo / interfaz / efectos. **Revisan:** Jhonn y Zadiel (DEC-020).
+- **Propuesta:** evolucionar la lobby desde la explanada plana inicial (DEC-025) hacia un estilo simulador de Roblox más vibrante y legible, conservando al 100 % las mecánicas, posiciones funcionales y nombres:
+  - **Plaza y recorridos:** base en tono pizarra oscuro (`48, 54, 72`) para dar contraste a los acentos en oro y cian; tarima central escalonada bajo la Torre del Reloj con halo giratorio; radios luminosos hacia los 6 plots; halo de aparición y pasarela central con chevrones animados hacia el portal de Salida.
+  - **Estaciones y carteles:** `BillboardGui` estilizados como tarjetas oscuras con borde del color de cada estación, más pad circular en el suelo y emblema 3D flotante giratorio encima de cada estación (fuera del modelo vestido por `AssetLibrary.dress`).
+  - **Plots y vitrinas:** marco perimetral luminoso (cian para el plot propio, oro para otros ocupados, azul apagado si está libre), pads de suelo en Caminadora/Taller/Panel, aro base en vitrinas y refuerzo por rareza (1 `PointLight` en Raro+ y partículas suaves en Mítico+, dentro del presupuesto de renderizado).
+  - **Cliente (`Vfx` y `Ui`):** popups flotantes breves al subir monedas, velocidad o nivel; tarjetas y botones con gradientes, bordes definidos, pulso al subir estadísticas y escala elástica al interactuar.

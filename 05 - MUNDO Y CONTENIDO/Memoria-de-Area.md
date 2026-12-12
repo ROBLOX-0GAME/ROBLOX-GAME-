@@ -23,6 +23,7 @@
 ## Memoria reciente
 
 - 2026-11-20 · ART-015 (Zadiel): los 13 modelos de ART-014 están en `ReplicatedStorage/Assets` (18/18 *Approved*, IDs en `ids_roblox.md`). `WorldService` coloca la torre en la plaza y la decoración propia de cada zona, con respaldo al genérico. Sin probar en Play ni guardar.
+- 2026-12-12 · ART-019 (Jhonn y Zadiel): renovación visual dopamínica de la lobby (propuesta `DEC-032`). Base en tono pizarra con tarima central, radios luminosos hacia los 6 plots, halo de aparición, pasarela con chevrones animados hacia el portal de salida, pads y emblemas 3D sobre estaciones y marcos/pads en cada plot (fuera de `AssetLibrary.dress` para mantenerse visibles). Pasa `build.py`; pendiente de probar en Studio.
 - 2026-11-20 · ART-014 (Zadiel): propuesta de identidad por zona (DEC-025, propuesta). Nombres, puertas, límites y requisitos no cambian.
   - Z1: tendedero.
   - Z2: álamo y barriles.

@@ -185,6 +185,13 @@ Hoy todos se ven a la vez hasta 120–220 studs y en la salida se superponen tre
 
 DEC-022 se queda igual: no se sube el bloom ni la saturación. Solo falta comprobar en Studio que `Technology = Future` está puesto.
 
+### 12.7 Renovación visual de la lobby y feedback en cliente (ART-019, propuesta DEC-032)
+
+- **Carteles en mundo (`WorldService.makeSign`):** tarjetas oscuras redondeadas (`270×78`) con `UIStroke` en el color de acento de la estación/zona, `UIGradient` vertical, título en `GothamBlack` y recuadro para el icono.
+- **Guía espacial en la base:** tarima central en `PlazaCenter`, 6 radios hacia los plots, halo en `SpawnLocation`, pasarela central con 7 chevrones animados hacia la salida y portal luminoso en `FRONT_WALL_Z`.
+- **Estaciones y plots:** pads circulares brillantes y emblemas 3D giratorios sobre cada estación; marcos perimetrales luminosos por dueño en cada plot (cian en el propio, oro en ocupados) y pads en Caminadora, Taller y Panel colocados fuera de los modelos vestidos por `AssetLibrary.dress`.
+- **Feedback dopamínico (`Vfx` + `Ui`):** popups flotantes al ganar monedas, velocidad o nivel (máximo 4 simultáneos, respetando `Efectos visuales`); botones con `UIScale` elástico al pasar/pulsar/seleccionar con mando, tarjetas con gradiente/borde definido y pulso en los contadores del HUD.
+
 ## 11. Documentos relacionados
 
 - [[Dashboard]]

@@ -16,6 +16,7 @@ local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local Workspace = game:GetService("Workspace")
 
@@ -169,6 +170,33 @@ local function iconImage(key, size)
 	return image
 end
 
+local function addButtonFeel(item)
+	local scale = new("UIScale", { Scale = 1 })
+	scale.Parent = item
+	local quick = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	local function setScale(value)
+		TweenService:Create(scale, quick, { Scale = value }):Play()
+	end
+	item.MouseEnter:Connect(function()
+		setScale(1.04)
+	end)
+	item.MouseLeave:Connect(function()
+		setScale(1)
+	end)
+	item.SelectionGained:Connect(function()
+		setScale(1.04)
+	end)
+	item.SelectionLost:Connect(function()
+		setScale(1)
+	end)
+	item.MouseButton1Down:Connect(function()
+		setScale(0.95)
+	end)
+	item.MouseButton1Up:Connect(function()
+		setScale(1.02)
+	end)
+end
+
 local function button(text, enabled, onActivated)
 	local item = new("TextButton", {
 		Size = UDim2.fromOffset(120, 40),
@@ -179,9 +207,22 @@ local function button(text, enabled, onActivated)
 		TextColor3 = COLORS.text,
 		AutoButtonColor = true,
 		Selectable = true,
-	}, { corner(8) })
+	}, {
+		corner(10),
+		new("UIStroke", {
+			Color = enabled and COLORS.focus or COLORS.row,
+			Thickness = enabled and 1.5 or 1,
+			Transparency = enabled and 0.45 or 0.5,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		}),
+		new("UIGradient", {
+			Rotation = 90,
+			Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 212, 230)),
+		}),
+	})
 	if enabled then
 		item.BackgroundColor3 = COLORS.button
+		addButtonFeel(item)
 	end
 	-- Activated funciona con clic, toque y botón A del mando.
 	item.Activated:Connect(function(...)
@@ -215,17 +256,27 @@ function Ui.toast(text, kind)
 	if state and state.settings and state.settings.toasts == 0 and kind ~= "error" then
 		return
 	end
+	local accentColor = COLORS[kind] or COLORS.info
 	local item = new("TextLabel", {
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundColor3 = COLORS[kind] or COLORS.info,
-		BackgroundTransparency = 0.1,
-		Font = Enum.Font.GothamMedium,
+		BackgroundColor3 = accentColor,
+		BackgroundTransparency = 0.08,
+		Font = Enum.Font.GothamBold,
 		Text = text,
 		TextSize = 16,
 		TextWrapped = true,
 		TextColor3 = COLORS.text,
-	}, { corner(8), padding(8) })
+	}, {
+		corner(10),
+		padding(8),
+		new("UIStroke", {
+			Color = COLORS.text,
+			Thickness = 1.5,
+			Transparency = 0.45,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		}),
+	})
 	item.Parent = toastList
 	task.delay(3, function()
 		item:Destroy()
@@ -1706,12 +1757,28 @@ local function rewardsPending()
 	return false
 end
 
+local lastHudCoins = nil
+local lastHudSpeed = nil
+
+local function pulseStat(scaleObj)
+	if not scaleObj then
+		return
+	end
+	scaleObj.Scale = 1.1
+	TweenService:Create(scaleObj, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 })
+		:Play()
+end
+
 local function updateHud()
 	if not state then
 		return
 	end
 	updateScale()
 	hud.coins.Text = string.format("<b>%s</b>", formatNumber(state.coins))
+	if lastHudCoins ~= nil and state.coins > lastHudCoins then
+		pulseStat(hud.coinsScale)
+	end
+	lastHudCoins = state.coins
 	hud.level.Text = string.format("Nivel <b>%d</b>", state.level)
 	local fraction = 1
 	if state.levelNeed > 0 then
@@ -1727,6 +1794,10 @@ local function updateHud()
 		PlayerLogic.formatBig(state.speed),
 		state.walkSpeed
 	)
+	if lastHudSpeed ~= nil and state.speed > lastHudSpeed then
+		pulseStat(hud.speedScale)
+	end
+	lastHudSpeed = state.speed
 	local reached = GameData.Zones[state.highestZone]
 	local following = GameData.Zones[state.highestZone + 1]
 	if following then
@@ -1884,11 +1955,15 @@ local function card(name, props)
 		Size = UDim2.fromOffset(240, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
 		BackgroundColor3 = COLORS.panel,
-		BackgroundTransparency = 0.15,
+		BackgroundTransparency = 0.12,
 	}, {
-		corner(10),
-		padding(8),
-		new("UIStroke", { Color = COLORS.brass, Thickness = 1.5, Transparency = 0.25 }), -- ART-015
+		corner(12),
+		padding(9),
+		new("UIStroke", { Color = COLORS.brass, Thickness = 1.8, Transparency = 0.15 }), -- ART-019: borde más nítido
+		new("UIGradient", {
+			Rotation = 90,
+			Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 212, 232)),
+		}),
 		new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }),
 	})
 	for key, value in props or {} do
@@ -1928,6 +2003,8 @@ local function buildHud()
 
 	local money = card("Dinero", { LayoutOrder = 1 })
 	hud.coins = label("", 24, COLORS.accent, { LayoutOrder = 1 })
+	hud.coinsScale = new("UIScale", { Scale = 1 })
+	hud.coinsScale.Parent = hud.coins
 	local coinIcon = iconImage("monedas", 26)
 	if coinIcon then
 		coinIcon.AnchorPoint = Vector2.new(1, 0)
@@ -1936,11 +2013,19 @@ local function buildHud()
 	end
 	hud.level = label("", 15, COLORS.text, { LayoutOrder = 2 })
 	local xpBar = new("Frame", {
-		Size = UDim2.new(1, 0, 0, 14),
+		Size = UDim2.new(1, 0, 0, 15),
 		BackgroundColor3 = COLORS.row,
 		LayoutOrder = 3,
-	}, { corner(6) })
-	hud.xpFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = COLORS.ok }, { corner(6) })
+	}, {
+		corner(7),
+		new("UIStroke", { Color = COLORS.brass, Thickness = 1, Transparency = 0.45 }),
+	})
+	hud.xpFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = COLORS.ok }, {
+		corner(7),
+		new("UIGradient", {
+			Color = ColorSequence.new(Color3.fromRGB(98, 224, 140), Color3.fromRGB(64, 200, 225)),
+		}),
+	})
 	hud.xpFill.Parent = xpBar
 	hud.xpText = new("TextLabel", {
 		Size = UDim2.fromScale(1, 1),
@@ -1959,6 +2044,8 @@ local function buildHud()
 
 	local info = card("Estado", { LayoutOrder = 2 })
 	hud.speed = label("", 16, COLORS.text, { LayoutOrder = 1 })
+	hud.speedScale = new("UIScale", { Scale = 1 })
+	hud.speedScale.Parent = hud.speed
 	hud.zone = label("", 13, COLORS.muted, { LayoutOrder = 2 })
 	hud.carry = label("", 13, COLORS.muted, { LayoutOrder = 3 })
 	hud.training = label("", 13, COLORS.ok, { LayoutOrder = 4, Visible = false })
@@ -2052,11 +2139,12 @@ local function buildHud()
 		-- ART-015: carbón con borde de latón (antes bloques azules); el icono da el color
 		item.BackgroundColor3 = COLORS.panel
 		item.BackgroundTransparency = 0.1
-		new("UIStroke", {
-			Color = COLORS.brass,
-			Thickness = 2,
-			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-		}).Parent = item
+		local stroke = item:FindFirstChildOfClass("UIStroke")
+		if stroke then
+			stroke.Color = COLORS.brass
+			stroke.Thickness = 2
+			stroke.Transparency = 0.1
+		end
 		local icon = iconImage(info.icon, 30)
 		if icon then
 			icon.AnchorPoint = Vector2.new(0, 0.5)
@@ -2094,9 +2182,23 @@ local function buildHud()
 		Visible = false,
 		ZIndex = 5,
 	}, {
-		corner(12),
+		corner(14),
+		new("UIStroke", { Color = COLORS.brass, Thickness = 2.5, Transparency = 0.1 }),
+		new("UIGradient", {
+			Rotation = 90,
+			Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(210, 216, 232)),
+		}),
 		new("UISizeConstraint", { MaxSize = Vector2.new(580, 480) }),
 	})
+	new("Frame", {
+		Name = "LineaCabecera",
+		Position = UDim2.fromOffset(12, 48),
+		Size = UDim2.new(1, -24, 0, 2),
+		BackgroundColor3 = COLORS.accent,
+		BackgroundTransparency = 0.35,
+		BorderSizePixel = 0,
+		ZIndex = 6,
+	}).Parent = panel
 	panelTitle = new("TextLabel", {
 		Position = UDim2.fromOffset(14, 8),
 		Size = UDim2.new(1, -72, 0, 36),
