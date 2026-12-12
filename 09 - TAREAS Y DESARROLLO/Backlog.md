@@ -1356,3 +1356,28 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [ ] Efectos `vfx_armar_<rareza>` (12) y `vfx_reloj_perfecto`.
 - [ ] Sonidos de §7.2 con permiso y 100 % *Success*.
 - [ ] Contrato de §7.3, revisión de renderizado y tarea DEV para Jhonn.
+
+### ART-019 — Renovación visual dopamínica de la lobby, estaciones, plots y feedback en cliente
+
+- **ID:** ART-019.
+- **Cuenta Claude:** Cuenta A (PC Windows).
+- **Responsable:** Jhonn y Zadiel.
+- **Revisor:** Jhonn y Zadiel (DEC-020).
+- **Área:** Presentación visual / lobby / interfaz / efectos.
+- **Prioridad:** Alta.
+- **Estado:** En desarrollo.
+- **Flujo:** directo en `main` (DEC-009).
+- **Fecha de creación:** 2026-12-12.
+
+**Descripción:** renovación visual de la lobby y del feedback en pantalla hacia un estilo simulador de Roblox más vivo y dopamínico («Taller de Relojería Vibrante», propuesta DEC-032), conservando al 100 % las mecánicas, posiciones funcionales, etiquetas y reglas del juego:
+- Plaza con plataforma central escalonada, radios luminosos hacia los plots, pasarela central con chevrones animados hacia la salida y portal luminoso.
+- Pads circulares brillantes y emblemas/hologramas 3D giratorios sobre las estaciones, más carteles estilizados tipo tarjeta.
+- Plots con marcos perimetrales luminosos por dueño, pads de piso en Caminadora/Taller/Panel y aros/destellos de vitrina mejorados.
+- Cliente (`Vfx.luau` y `Ui.luau`): animaciones ambientales en la base, popups flotantes de monedas/velocidad, HUD/tarjetas con gradientes y botones con respuesta elástica.
+
+**Criterios de aceptación:**
+
+- [ ] Plaza, pasarela de salida, estaciones y plots renovados en `WorldService`, `PlotService`, `BossService` y `PetService` sin alterar lógica ni ocultar los nuevos elementos con `AssetLibrary.dress`.
+- [ ] Animaciones ambientales en la base, popups de ganancia y pulido visual de HUD/botones en `Vfx.luau` y `Ui.luau`, respetando el ajuste «Efectos visuales» y controles de teclado/mando/táctil.
+- [ ] `python game/tools/build.py` sin errores.
+- [ ] Propuesta DEC-032 registrada en [[Registro-de-Decisiones]] y documentación de área actualizada; prueba en Play en Roblox Studio pendiente de cargar/conectar Studio.
