@@ -1381,3 +1381,26 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] Animaciones ambientales en la base, popups de ganancia y pulido visual de HUD/botones en `Vfx.luau` y `Ui.luau`, respetando el ajuste «Efectos visuales» y controles de teclado/mando/táctil.
 - [x] `python game/tools/build.py` sin errores (27 scripts, 113 `require` verificados; `.rbxlx` generado).
 - [ ] Propuesta DEC-032 aprobada por el equipo y prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).
+
+### INFRA-009 — Integrar ForgeGUI en los archivos del juego
+
+- **ID:** INFRA-009.
+- **Cuenta Claude:** Cuenta A (sesión actual).
+- **Responsable:** Jhonn y Zadiel (DEC-020).
+- **Revisor:** Jhonn y Zadiel (DEC-020).
+- **Área:** Herramientas / recursos / pipeline de assets.
+- **Prioridad:** Alta.
+- **Estado:** En desarrollo.
+- **Flujo:** directo en `main` (DEC-009).
+- **Fecha de creación:** 2026-12-23.
+
+**Descripción:** encargo del equipo de añadir ForgeGUI a los archivos del juego para usar su plataforma de generación de assets de Roblox (modelos, GUI, VFX y audio) y su integración MCP con Claude Code y Roblox Studio. Incluye nota canónica, guía de instalación/configuración, configuración MCP sin credenciales y una herramienta local de validación de manifiestos antes de importar a Studio. **Límites:** no guardar API keys ni tokens en el repo, no ejecutar generaciones de pago ni publicar assets sin autorización, y no tocar rutas reservadas por ART-018 ni ART-019.
+
+**Rutas:** `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md`, `12 - RECURSOS Y REFERENCIAS/Recursos-y-Referencias.md`, `game/README.md`, `game/tools/forgegui.py`, `game/tools/forgegui_manifest.example.json`, `.mcp.json`, `.claude/forgegui-setup.md`, `.gitignore`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
+
+**Criterios de aceptación:**
+
+- [ ] ForgeGUI documentado como herramienta del estudio y con nota canónica de flujo, costes, permisos y seguridad.
+- [ ] Configuración MCP del proyecto sin credenciales (`${FORGEGUI_API_KEY}`) y guía de instalación/verificación/rollback.
+- [ ] Herramienta local `game/tools/forgegui.py` con manifiesto de ejemplo, comprobada sin dependencias externas.
+- [ ] `python game/tools/build.py --check` y pruebas de la herramienta en verde; sin rutas solapadas con ART-018 ni ART-019.
