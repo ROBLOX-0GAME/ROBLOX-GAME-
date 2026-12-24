@@ -1430,4 +1430,27 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] Nota canónica nueva que reordena diseño, contexto y jugabilidad, y notas de Visión, Sistemas y Mundo actualizadas sin contradecir decisiones aprobadas.
 - [x] Dashboard con enlace al resumen y estado general al día; sin solapamiento con ART-018 ni ART-019.
 
-**Resultado (2026-12-23):** `.claude/PROMPT_DE_ARRANQUE.md` reescrito con regla «pregunta antes de actuar», bloque ForgeGUI (búsqueda gratuita, scopes mínimos, sin claves en repo, validación con `forgegui.py`) y **10 pendientes en orden** (ForgeGUI → ART-018 → ART-019/DEC-032 → Registro → DataStores → balance pases altos → Play/servidor real → documentación desactualizada → publicación → horizonte). Alineados `.claude/PROMPT_INICIO_CLAUDE_1_CUENTA_A.md` y `.claude/PROMPT_INICIO_CLAUDE_2_CUENTA_B.md` (DEC-020/021, `main`, ForgeGUI). Creada nota canónica `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md` y reordenadas `Vision-General.md`, `Lista-de-Sistemas.md`, `Diseño-del-Mundo.md` y `Dashboard.md`, distinguiendo en todo momento decisiones aprobadas de propuestas. Verificaciones ejecutadas: `build.py --check` (27 scripts, 113 `require`, sin errores; 1 aviso preexistente), resolución de todos los enlaces wiki de los 8 archivos y comprobación de reservas sin solapamiento con ART-018 ni ART-019 (salvo el registro compartido Backlog.md, excluido por `REGISTRY_PATHS`). No se tocó `game/src`, la place ni las rutas de ART-018/ART-019. Pendiente: aprobación humana de DEC-025, DEC-032 y revisión de DEC-023 por Zadiel, además del orden de ejecución del prompt."})
+**Resultado (2026-12-23):** `.claude/PROMPT_DE_ARRANQUE.md` reescrito con regla «pregunta antes de actuar», bloque ForgeGUI (búsqueda gratuita, scopes mínimos, sin claves en repo, validación con `forgegui.py`) y **10 pendientes en orden** (ForgeGUI → ART-018 → ART-019/DEC-032 → Registro → DataStores → balance pases altos → Play/servidor real → documentación desactualizada → publicación → horizonte). Alineados `.claude/PROMPT_INICIO_CLAUDE_1_CUENTA_A.md` y `.claude/PROMPT_INICIO_CLAUDE_2_CUENTA_B.md` (DEC-020/021, `main`, ForgeGUI). Creada nota canónica `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md` y reordenadas `Vision-General.md`, `Lista-de-Sistemas.md`, `Diseño-del-Mundo.md` y `Dashboard.md`, distinguiendo en todo momento decisiones aprobadas de propuestas. Verificaciones ejecutadas: `build.py --check` (27 scripts, 113 `require`, sin errores; 1 aviso preexistente), resolución de todos los enlaces wiki de los 8 archivos y comprobación de reservas sin solapamiento con ART-018 ni ART-019 (salvo el registro compartido Backlog.md, excluido por `REGISTRY_PATHS`). No se tocó `game/src`, la place ni las rutas de ART-018/ART-019. Pendiente: aprobación humana de DEC-025, DEC-032 y revisión de DEC-023 por Zadiel, además del orden de ejecución del prompt."}
+
+### DOC-004 — Propuesta de guion de arranque, cinemática, casas con 5 piezas y avisos compactos
+
+- **ID:** DOC-004.
+- **Cuenta Claude:** Cuenta A (sesión actual).
+- **Responsable:** Jhonn y Zadiel (DEC-020).
+- **Revisor:** Jhonn y Zadiel (DEC-020).
+- **Área:** Diseño del juego / narrativa / gameplay / UI.
+- **Prioridad:** Alta.
+- **Estado:** En desarrollo.
+- **Flujo:** directo en `main` (DEC-009).
+- **Fecha de creación:** 2026-12-23.
+
+**Descripción:** encargo del equipo de redactar, **como propuesta completa y justificada para aprobación**, el guion y la cinemática de entrada del jugador y las reglas de búsqueda en casas y avisos globales de piezas ultra raras. Similar a DEV-011, pero con el abandono ocurriendo **al entrar al juego** en el pequeño pueblo (lobby), una caja de alta calidad que cae del cielo con una pieza de reloj famoso aleatoria de rareza **al menos Ancestral**, observación prolongada por el jugador y un NPC que señala el camino hacia las casas antes de volver jugable; **5 piezas por casa** repartidas de forma amplia y distinta en armarios, gavetas, estufas, etc. dentro de **30 s**; capacidad de carga ampliable con mejoras hasta un **máximo free-to-play de 3** piezas por viaje; y aviso global **Mítico+** agrupado y compacto de **3 s** para una o varias piezas. **Límites:** no se modifica código, la place ni decisiones aprobadas; no se gastan créditos de ForgeGUI ni se publica nada.
+
+**Rutas:** `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md` (nueva), `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
+
+**Criterios de aceptación:**
+
+- [ ] Guion literal y secuencia de cinemática beat a beat (abandono, caja, observación, NPC, inicio jugable) con estado de propuesta y textos revisables.
+- [ ] Reglas propuestas de 5 piezas/casa en 30 s con contenedores variables y capacidad free-to-play hasta 3, con tabla de impacto frente a DEC-027, DEC-028, DEC-029 y `Config`/`HouseService`.
+- [ ] Aviso global Mítico+ agrupado, compacto y de 3 s, con diseño para una o varias piezas simultáneas.
+- [ ] Plan de implementación por fases, dependencias de reservas (ART-018/ART-019) y puntos exactos que requieren aprobación de Zadiel y Jhonn."})
