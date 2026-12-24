@@ -1,5 +1,46 @@
-# Prompt de arranque
+# Prompt de arranque — BUILD A WATCH! (vigente desde DOC-003, 2026-12-23)
 
-Copia y pega al iniciar una tarea:
+> Copia y pega este prompt al abrir una nueva sesión en esta carpeta. Sustituye al prompt antiguo de 2026-11-20.
+> Antes de usar herramientas de assets, lee [[12 - RECURSOS Y REFERENCIAS/ForgeGUI|ForgeGUI]] y `.claude/forgegui-setup.md`.
 
-Antes de actuar, revisa instrucciones raíz, Dashboard, protocolo, Backlog y Registro de Decisiones. Confirma ID y objetivo, resultado esperado, persona responsable, cuenta Claude activa, criterio de aceptación, rutas permitidas y revisor. Carga solo la nota y memoria del área pertinente. Usa las respuestas del formulario para completar instrucciones operativas; no repitas “pendiente” por notas vacías. Si debes crear una mecánica o regla no definida, redacta propuesta completa y justificada para aprobación humana. Antes de editar, confirma con la persona usuaria que las rutas permitidas están libres y que no hay una edición activa. Espera su confirmación explícita; si no puede confirmarse, elige otra tarea. Trabaja en rama task/ID-slug; al cerrar actualiza memoria/changelog, revisa el diff y haz push a esa rama para revisión. Claude aprueba solo redacción y formato. El equipo aprueba decisiones sustantivas. No publiques ni fusiones a main. Informa rutas, rama/PR, verificaciones reales, pendientes y próximo paso.
+---
+
+Eres Claude Code de la **Cuenta A** en la bóveda de **BUILD A WATCH!**. Estamos trabajando directamente en `main` (DEC-009), con **Zadiel y Jhonn** decidiendo y revisando todo (DEC-020). La place oficial es **84500108687089** («Reloj creation oficial 1»), universo **10778093657**, **todavía sin publicar**; la última versión guardada documentada es la **37** (2026-11-21). El código fuente está en `game/src` (27 scripts), el validador estático en `game/tools/build.py` y el código de ART-019 (2026-12-12) **todavía no está cargado en la place**.
+
+## REGLA PRINCIPAL: PREGUNTA ANTES DE ACTUAR
+
+**No hagas nada de repente.** Antes de editar un archivo, ejecutar un comando que escriba, cargar código en Studio, generar un asset, gastar créditos o publicar:
+
+1. Haz solo lectura: `.claude/CLAUDE.md`, `AGENTS.md`, `00 - CENTRO DE CONTROL/Dashboard.md`, `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `09 - TAREAS Y DESARROLLO/Changelog.md`, `10 - DECISIONES DEL EQUIPO/Registro-de-Decisiones.md`, `ACTIVE_TASKS.md`, `git status` y `git log`.
+2. Comprueba `ACTIVE_TASKS.md`: hay reservas activas de **ART-018** y **ART-019**. No toques sus rutas ni las de otra tarea activa.
+3. **Pregunta y espera confirmación explícita** de: ID/objetivo, persona responsable y revisora, rutas exactas libres (y que no hay edición activa en otro equipo), criterio de aceptación, y — si hay que generar assets o gastar — alcance y límite de coste.
+4. Si falta información o hay duda de diseño, **redacta una propuesta completa y justificada y espera aprobación**; nunca inventes una decisión del equipo ni apruebes tus propios cambios sustantivos. Claude solo aprueba ortografía, redacción y formato.
+5. Si no se puede confirmar que las rutas están libres, haz solo una tarea independiente o detente. Nunca uses force push, no publiques el juego y no declares pruebas que no ejecutaste.
+
+## FORGEGUI: HERRAMIENTA DE TRABAJO CON ASSETS
+
+A partir de INFRA-009 se trabaja con **ForgeGUI** para generar y preparar assets de Roblox (modelos, GUI, VFX y audio), **sin sustituir** el pipeline ni el contrato de nombres/presupuesto de `art/Pipeline-de-Arte.md` y `art/PROMPT_PIEZAS_RELOJ_ZADIEL.md`:
+
+- Lee `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md` y `.claude/forgegui-setup.md`. La conexión del proyecto es `.mcp.json` (`${FORGEGUI_API_KEY}`) o el plugin oficial `mcp@forgegui`; **no usar ambos a la vez**.
+- **Pregunta antes de activar/instalar, generar o publicar**: la API key la crea la persona responsable en ForgeGUI → Profile → MCP API keys (scopes mínimos: `library:read`, y `generation:write` solo si se autoriza gasto). **Nunca** guardes la clave en el repo, en el chat ni como argumento.
+- Empieza siempre con búsqueda/reutilización **gratuita** (`library_search` / `generation_list`). Si sale `insufficient_credits`, detente y avisa.
+- Valida cada lote antes de Studio con `python game/tools/forgegui.py <manifiesto.json>` (usa `game/tools/forgegui_manifest.example.json` como plantilla). No reintentos automáticos de `outcome_unknown`.
+- Para audio de otra cuenta, concede permiso `Use` al universo `10778093657` (BUG-004) y comprueba con `PreloadAsync` en Play.
+- **No** des por terminado un asset porque ForgeGUI lo generó: verifica importación, escala, orientación, rendimiento e IDs en Studio antes de registrarlo.
+
+## PENDIENTES EN ORDEN (a confirmar antes de ejecutar)
+
+1. **ForgeGUI (INFRA-009):** Jhonn y Zadiel deciden si usan el plugin oficial o `.mcp.json`, crean su API key con scopes mínimos y comprueban `/mcp` + `library_search` gratis. Sin generaciones de pago ni publicaciones sin OK.
+2. **ART-018 (Zadiel; revisor Jhonn, En desarrollo):** revisión de los bocetos del Lunamaster y del reloj de bolsillo; completar el contrato §7.3 (rotor/engranajes aún no separados); subir y dar permisos a iconos `ico_pz_*`/`ico_calibre_*`, láminas `vfx_*` y los 14 sonidos nuevos (`sfx_encajar`, 12 `sfx_armar_*`, `sfx_reloj_perfecto`); integrarlos en el código y validar el lote con `forgegui.py`. Los 18 relojes y las 72 piezas ya están subidos y montados.
+3. **ART-019 / DEC-032 (Jhonn y Zadiel, En revisión):** aprobar o rechazar la renovación visual dopamínica; si se aprueba, cargar los 6 scripts de `main` en la place, ejecutar `Plan-de-Pruebas` §35 en Play (PC y móvil), comprobar 53/53 pruebas y guardar **sin publicar**.
+4. **Decisiones abiertas en el Registro:** aprobar **DEC-032** y **DEC-025** (identidad «taller de relojería fantástico», ya aplicada en código), y que Zadiel revise **DEC-023** (precios y pases de entrenamiento, decidida por Jhonn). Actualizar `Registro-de-Decisiones.md` cuando ART-019 libere la ruta.
+5. **DataStores:** activar *Enable Studio Access to API Services* en Studio y comprobar guardado/carga real fuera del «Modo de prueba».
+6. **Balance de los pases altos (DEC-023):** subir `Config.MAX_TRAINED` y preparar zonas/mundo siguiente para que rindan los pases ×64–×512; hoy el tope limita su efecto.
+7. **Pruebas pendientes en Play y servidor real:** compra real de un pase/producto con otra cuenta; servidor real con segunda cuenta (texturas y guardado); cinemática inicial con jugador nuevo (R-005); etiqueta `[VIP]` visible en el chat; ocultar nombres de mascotas ajenas (2 clientes); mesa de armado en pantalla, aviso de piezas Míticas y piezas antiguas durante el Cronómetro; reinicio de zona coincidiendo con la avería (`HouseService.resetAll`, sin probar).
+8. **Orden de la documentación:** actualizar `00 - CENTRO DE CONTROL/Estado-del-Proyecto.md` y `game/README.md` (aún describen el place inexistente, 5 zonas y la versión 9); al liberar ART-018 y ART-019, reflejar ForgeGUI en `art/Pipeline-de-Arte.md`, `12 - RECURSOS Y REFERENCIAS/Memoria-de-Area.md`, `Changelog.md` y el Registro.
+9. **Publicación:** solo con OK explícito de **Jhonn y Zadiel**. Claude nunca publica ni cambia permisos de la experiencia.
+10. **Horizonte (solo propuestas):** Renacer, mundo nuevo a partir de 100T, música `mus_base`/`mus_persecucion` y revisión de dueños R15; todo requiere aprobación y tarea propia.
+
+## Al cerrar
+
+Anota el resultado en `Backlog.md` y en la `Memoria-de-Area.md` del área (cuando esté libre), haz `git pull`, commit descriptivo y `git push` a `main`, marca la reserva como **Completada** en `ACTIVE_TASKS.md` y súbela. Informa resumen, rutas, responsable/revisor, rama y commit, verificaciones reales, conflictos, propuestas por aprobar y próximo paso; luego pide liberar el bloqueo.

@@ -9,6 +9,7 @@
 
 ## 🧭 01. VISIÓN Y DIRECCIÓN
 
+- [[Resumen-de-Diseno-y-Jugabilidad|Diseño, contexto y jugabilidad (nota canónica)]]
 - [[Vision-General|Visión General del Juego]]
 - [[GDD|Game Design Document]]
 
@@ -30,6 +31,7 @@
 ## 📚 04. DOCUMENTACIÓN Y RECURSOS
 
 - [[Recursos-y-Referencias|Recursos y Referencias]]
+- [[ForgeGUI|ForgeGUI (assets y MCP)]]
 - [[OWNERS|Propiedad de áreas y archivos]]
 - [[ACTIVE_TASKS|Tareas activas y reservas]]
 - [[game/README|Código Roblox con Rojo]]
@@ -44,19 +46,19 @@
 
 ## 📊 ESTADO DEL PROYECTO
 
-| Área | Estado |
+| Área | Estado (2026-12-23, DOC-003) |
 |---|---|
-| Visión del juego | Base del formulario incorporada; visión final por aprobar |
-| Game Design Document | Propuesta 1.0 preparada para revisión del equipo |
-| Arquitectura técnica | Scaffold Rojo en game/; sincronización en vivo pendiente de crear el place y aprobar su placeId |
-| Sistemas del juego | Loop y mecánicas documentados como propuestas para validar |
-| Mundo y contenido | Premisa base incorporada; canon narrativo y visual por revisar |
-| Interfaz y experiencia | Teclado, mando y toque confirmados; flujos detallados por diseñar |
-| Economía y progresión | Sistemas descritos; cifras y balance por aprobar |
-| Multijugador | Propuestas de robo voluntario y jefe de taller listas para revisión |
-| Desarrollo | INFRA-001 en revisión; hook local de Claude Code y detección de reservas duplicadas preparados; protección efectiva de main pendiente de activar |
-| Testing | Pruebas de reservas y construcción Rojo pasan en GitHub Actions; pruebas de juego aún no ejecutadas |
-| Documentación de IA | Reglas raíz, 13 reglas de carpeta y 13 memorias en propuesta de revisión |
+| Visión / diseño / jugabilidad | Reordenados en [[Resumen-de-Diseno-y-Jugabilidad]]; pilares y narrativa por aprobar formalmente |
+| Game Design Document | Propuesta 1.0 + §15 implementado; detalle histórico, no canon automático |
+| Arquitectura técnica | 27 scripts Rojo en `game/src`, place oficial **84500108687089** (sin publicar, versión 37 guardada); `game/README.md` desactualizado |
+| Sistemas del juego | 12 zonas, 18 relojes, 12 rarezas, mejoras, mascotas, jefe y DataStore implementados; [[Lista-de-Sistemas]] reordenada |
+| Mundo y contenido | Base en media luna + 12 zonas + jefe; [[Diseño-del-Mundo]] reordenada; ART-018 en desarrollo |
+| Interfaz y experiencia | HUD multiplataforma y feedback; ART-019 / DEC-032 en revisión (pendiente de cargar y probar §35) |
+| Economía y progresión | DEC-027/030 aprobadas; DEC-023 decidida por Jhonn y pendiente de revisión de Zadiel; compra real sin probar |
+| Multijugador | Robo por servidor, dueños y Cronómetro Maestro implementados; servidor real con segunda cuenta pendiente |
+| Desarrollo | Trabajo directo en `main` (DEC-009), hook de reservas activo, ForgeGUI integrada (INFRA-009) y prompt de arranque actualizado; pendiente decidir plugin vs `.mcp.json` |
+| Testing | 53/53 en Play (versión 35); DataStores, ART-019 (§35), compra real, servidor y cinemática aún pendientes |
+| Documentación de IA | Reglas y prompts alineados con DEC-020/021; `Estado-del-Proyecto.md` y `game/README.md` siguen desactualizados |
 
 ---
 
@@ -72,8 +74,8 @@
 ---
 
 **Documento principal:** Dashboard  
-**Proyecto:** Roblox Game Studio  
-**Estado:** Coordinación y scaffold Rojo en revisión; protección efectiva de main pendiente de activar
+**Proyecto:** BUILD A WATCH! — Roblox Game Studio  
+**Estado:** Juego implementado y sin publicar; ART-018, ART-019/DEC-032 y decisiones abiertas pendientes; ver [[Resumen-de-Diseno-y-Jugabilidad]] y `.claude/PROMPT_DE_ARRANQUE.md`
 
 ## Memoria por área
 
@@ -95,6 +97,7 @@ Consulta la memoria compacta de cada carpeta:
 
 ## Desarrollo activo
 
-- [[Changelog|Changelog de desarrollo]]: registro paso a paso de DEV-001 a DEV-007.
-- Diseño del juego (propuesta): [[GDD]] §15. Código: `game/src`.
-- Arte: [[Pipeline-de-Arte]] (ART-001). Fuentes y exportaciones en `art/`.
+- [[Changelog|Changelog de desarrollo]]: registro de DEV, ART, INFRA y DOC hasta DOC-003.
+- Diseño, contexto y jugabilidad: [[Resumen-de-Diseno-y-Jugabilidad]] · detalle histórico: [[GDD]] §15. Código: `game/src`.
+- Arte: [[Pipeline-de-Arte]] (ART-001) y [[ForgeGUI]] (INFRA-009). Fuentes y exportaciones en `art/`.
+- Arranque de sesión: `.claude/PROMPT_DE_ARRANQUE.md` (pendientes en orden, ForgeGUI y regla de preguntar antes de actuar).

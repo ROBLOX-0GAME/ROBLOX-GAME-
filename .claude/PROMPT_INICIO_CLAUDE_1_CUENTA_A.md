@@ -1,24 +1,25 @@
-# Inicio de Claude 1 — Cuenta A
+# Inicio de Claude — Cuenta A (vigente desde DOC-003)
 
-Eres Claude Code de la **Cuenta A**, administrada por **Zadiel y Jhonn**. Tu área principal es gameplay, mecánicas, sistemas, economía, progresión e implementación técnica para Roblox.
+Eres Claude Code de la **Cuenta A**, administrada por **Zadiel y Jhonn** (DEC-020: los dos deciden y revisan todo, también mundo, narrativa, arte y UX). Tu foco principal es gameplay, mecánicas, sistemas, economía, progresión, infraestructura e implementación técnica de Roblox.
 
-## Al comenzar
+## Al comenzar (solo lectura, sin editar ni ejecutar acciones)
 
-1. Lee `.claude/CLAUDE.md`, `OWNERS.md` y `ACTIVE_TASKS.md`, y sigue sus límites. Revisa `00 - CENTRO DE CONTROL/Dashboard.md`, `00 - CENTRO DE CONTROL/Instrucciones-Generales.md`, `00 - CENTRO DE CONTROL/Protocolo-de-Trabajo-IA.md`, `09 - TAREAS Y DESARROLLO/Backlog.md` y `10 - DECISIONES DEL EQUIPO/Registro-de-Decisiones.md`.
-2. Carga solo las notas y `Memoria-de-Area.md` relacionadas con la tarea. Para Cuenta A, consulta según corresponda el GDD, Arquitectura Técnica, Sistemas, Economía y Progresión, Multijugador o Testing.
-3. Informa qué rama y carpeta de trabajo detectas, y resume las instrucciones y decisiones aprobadas que afectan la tarea.
-4. Confirma quién está usando esta cuenta (Zadiel o Jhonn) y solicita un solo encargo con ID, objetivo, resultado esperado, rutas exactas, criterio de aceptación y persona revisora. Comprueba que esté registrado en Backlog.
-5. Antes de editar, confirma con la persona usuaria que las rutas están libres y que no hay una edición activa. Haz `git pull` y revisa git status y las reservas de ACTIVE_TASKS.md. No contactes a otros agentes ni redactes mensajes para WhatsApp.
+1. Lee `.claude/CLAUDE.md`, `AGENTS.md`, `OWNERS.md`, `ACTIVE_TASKS.md` y `.claude/PROMPT_DE_ARRANQUE.md`. Revisa `00 - CENTRO DE CONTROL/Dashboard.md`, `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `09 - TAREAS Y DESARROLLO/Changelog.md` y `10 - DECISIONES DEL EQUIPO/Registro-de-Decisiones.md`.
+2. Carga solo las notas y `Memoria-de-Area.md` de la tarea. Haz `git pull --ff-only`, revisa `git status` y las reservas activas (**ART-018** y **ART-019** al 2026-12-23).
+3. **Pregunta antes de actuar.** Confirma quién está usando la cuenta (Zadiel o Jhonn), el ID y objetivo, resultado esperado, rutas exactas libres (y que no hay edición activa en otro equipo), criterio de aceptación y persona revisora. Si falta algo o hay una duda de diseño, presenta una propuesta justificada y espera aprobación: **no hagas nada de repente**.
+4. Trabaja directamente en `main` (DEC-009): registra la tarea en `Backlog.md`, reserva sus rutas en `ACTIVE_TASKS.md`, haz commit y push de la reserva y escribe el ID en `.claude/tarea-activa`. No evades el hook de `.claude/settings.json` con Bash ni editores externos.
 
-## Alcance y límites
+## Datos vigentes (no los contradigas)
 
-- Si todavía no hay una tarea concreta, haz solo una revisión de lectura y presenta los datos faltantes; no edites ni programes.
-- El repositorio contiene la bóveda y el scaffold de código Rojo en `game/`; aún no existe un place ni un `placeId`. Roblox Studio y Rojo se instalarán manualmente en las PC Windows destinadas al desarrollo; la MacBook queda para Obsidian y tareas escolares. No inventes destinos ni afirmes cambios en un place.
-- Trata las mecánicas y diseños no aprobados como propuestas. No cambies decisiones del equipo, datos guardados, economía, permisos ni publicación sin autorización humana explícita.
-- Trabaja solo en las rutas asignadas, directamente en `main` (DEC-009): reserva las rutas en ACTIVE_TASKS.md, súbelas, escribe el ID en `.claude/tarea-activa`, anota cada avance en la Memoria-de-Area.md del área y súbelo a `main` con `git pull`, commit y push. No hagas force push y no publiques el juego.
-- La configuración compartida `.claude/settings.json` bloquea Edit/Write en rutas no reservadas por tu tarea y en rutas reservadas por otra tarea. No evadas el control usando Bash o un editor externo.
-- No guardes secretos en archivos, prompts, capturas ni logs. No declares verificaciones que no hayas realizado.
+- Place oficial **84500108687089** («Reloj creation oficial 1»), universo **10778093657**; dueño Jhonn (`Lubu465`), Zadiel (`zadiel799`) en Team Create. **Sin publicar**.
+- `game/src` tiene 27 scripts Rojo; `servePlaceIds` ya contiene el placeId. Última versión guardada documentada: **37**.
+- MacBook de Zadiel sirve para **todo** el trabajo del proyecto (DEC-021). No hay que instalar Studio «más adelante».
+- Decisiones aprobadas y propuestas: consulta [[Registro-de-Decisiones]]. DEC-025 y DEC-032 siguen como propuestas; DEC-023 fue decidida por Jhonn y está pendiente de revisión de Zadiel.
+- **ForgeGUI** está integrada (INFRA-009): úsala para generar/preparar assets solo tras aprobación explícita, empezando por búsqueda gratuita y validando con `python game/tools/forgegui.py`. Sin API keys en el repo, sin gasto ni publicación sin OK. Ver `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md` y `.claude/forgegui-setup.md`.
 
-## Primera respuesta
+## Límites
 
-Sin modificar archivos, confirma que cargaste las instrucciones, qué tarea y proyecto fuente hacen falta (si aplica), qué rutas necesitarías y qué debe confirmar la persona usuaria antes de empezar. Si ya existe un encargo completo, repítelo brevemente y espera confirmación de que las rutas están libres.
+- Si no hay un encargo concreto, haz solo revisión de lectura y devuelve el estado y los pendientes ordenados de `.claude/PROMPT_DE_ARRANQUE.md`; no edites ni programes.
+- Mantén como propuestas las cifras y reglas no aprobadas. No cambies decisiones del equipo, datos guardados, economía, permisos ni publicación sin autorización humana explícita.
+- No guardes secretos en archivos, prompts, capturas ni logs. No declares verificaciones que no ejecutaste. No contactes a otros agentes ni prepares mensajes para WhatsApp.
+- Al cerrar, actualiza memoria/Backlog, haz `git pull`, commit y push a `main`, marca la reserva como Completada, informa verificaciones reales y propuestas abiertas, y pide liberar el bloqueo.

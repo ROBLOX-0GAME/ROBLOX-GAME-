@@ -1425,7 +1425,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 
 **Criterios de aceptación:**
 
-- [ ] Prompt de arranque con pendientes ordenados por prioridad, uso obligatorio de ForgeGUI (con límites de coste/permisos) y regla explícita de preguntar antes de editar, generar, publicar o gastar.
-- [ ] Prompts de inicio de Cuenta A y Cuenta B alineados con DEC-020, place real, flujo en `main` y ForgeGUI.
-- [ ] Nota canónica nueva que reordena diseño, contexto y jugabilidad, y notas de Visión, Sistemas y Mundo actualizadas sin contradecir decisiones aprobadas.
-- [ ] Dashboard con enlace al resumen y estado general al día; sin solapamiento con ART-018 ni ART-019.
+- [x] Prompt de arranque con pendientes ordenados por prioridad, uso obligatorio de ForgeGUI (con límites de coste/permisos) y regla explícita de preguntar antes de editar, generar, publicar o gastar.
+- [x] Prompts de inicio de Cuenta A y Cuenta B alineados con DEC-020, place real, flujo en `main` y ForgeGUI.
+- [x] Nota canónica nueva que reordena diseño, contexto y jugabilidad, y notas de Visión, Sistemas y Mundo actualizadas sin contradecir decisiones aprobadas.
+- [x] Dashboard con enlace al resumen y estado general al día; sin solapamiento con ART-018 ni ART-019.
+
+**Resultado (2026-12-23):** `.claude/PROMPT_DE_ARRANQUE.md` reescrito con regla «pregunta antes de actuar», bloque ForgeGUI (búsqueda gratuita, scopes mínimos, sin claves en repo, validación con `forgegui.py`) y **10 pendientes en orden** (ForgeGUI → ART-018 → ART-019/DEC-032 → Registro → DataStores → balance pases altos → Play/servidor real → documentación desactualizada → publicación → horizonte). Alineados `.claude/PROMPT_INICIO_CLAUDE_1_CUENTA_A.md` y `.claude/PROMPT_INICIO_CLAUDE_2_CUENTA_B.md` (DEC-020/021, `main`, ForgeGUI). Creada nota canónica `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md` y reordenadas `Vision-General.md`, `Lista-de-Sistemas.md`, `Diseño-del-Mundo.md` y `Dashboard.md`, distinguiendo en todo momento decisiones aprobadas de propuestas. Verificaciones ejecutadas: `build.py --check` (27 scripts, 113 `require`, sin errores; 1 aviso preexistente), resolución de todos los enlaces wiki de los 8 archivos y comprobación de reservas sin solapamiento con ART-018 ni ART-019 (salvo el registro compartido Backlog.md, excluido por `REGISTRY_PATHS`). No se tocó `game/src`, la place ni las rutas de ART-018/ART-019. Pendiente: aprobación humana de DEC-025, DEC-032 y revisión de DEC-023 por Zadiel, además del orden de ejecución del prompt."})
