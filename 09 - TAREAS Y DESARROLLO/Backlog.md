@@ -1475,6 +1475,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 
 **Criterios de aceptación:**
 
-- [ ] Prompt actualizado con DOC-004 integrado en el orden de pendientes, sin presentar la propuesta como aprobada y con la referencia a su nota.
-- [ ] Se conservan la regla «pregunta antes de actuar», el bloque ForgeGUI y el resto de pendientes ordenados.
-- [ ] Residuo de texto del Backlog corregido y reserva sin solapamiento con ART-018 ni ART-019.
+- [x] Prompt actualizado con DOC-004 integrado en el orden de pendientes, sin presentar la propuesta como aprobada y con la referencia a su nota.
+- [x] Se conservan la regla «pregunta antes de actuar», el bloque ForgeGUI y el resto de pendientes ordenados.
+- [x] Residuo de texto del Backlog corregido y reserva sin solapamiento con ART-018 ni ART-019.
+
+**Resultado (2026-12-23):** `.claude/PROMPT_DE_ARRANQUE.md` actualizado a **DOC-005**: añade bloque «Propuesta abierta DOC-004 (no aprobada; no implementar sin OK)» con los 4 cambios pedidos y la referencia a `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md`, e inserta DOC-004 como **punto 2** del orden de pendientes (tras ForgeGUI), renumerando el resto a 11 puntos. Se conservan la regla «pregunta antes de actuar», el bloque ForgeGUI, las reservas ART-018/ART-019 y los 7 puntos de aprobación. También se eliminó un residuo `."})"})` al final del Backlog dejado por una edición anterior. Verificaciones: todos los enlaces wiki del prompt resueltos, 11 pendientes numerados en orden y sin solapamiento con reservas activas. No se tocó `game/src`, la place ni `CLAUDE.md`.

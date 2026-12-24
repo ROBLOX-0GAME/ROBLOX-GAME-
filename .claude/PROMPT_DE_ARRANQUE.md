@@ -1,7 +1,8 @@
-# Prompt de arranque — BUILD A WATCH! (vigente desde DOC-003, 2026-12-23)
+# Prompt de arranque — BUILD A WATCH! (vigente desde DOC-005, 2026-12-23)
 
 > Copia y pega este prompt al abrir una nueva sesión en esta carpeta. Sustituye al prompt antiguo de 2026-11-20.
 > Antes de usar herramientas de assets, lee [[12 - RECURSOS Y REFERENCIAS/ForgeGUI|ForgeGUI]] y `.claude/forgegui-setup.md`.
+> Propuesta abierta sobre arranque, casas y avisos: [[Propuesta-Arranque-y-Casas]] (DOC-004; **no aprobada ni implementada**).
 
 ---
 
@@ -11,7 +12,7 @@ Eres Claude Code de la **Cuenta A** en la bóveda de **BUILD A WATCH!**. Estamos
 
 **No hagas nada de repente.** Antes de editar un archivo, ejecutar un comando que escriba, cargar código en Studio, generar un asset, gastar créditos o publicar:
 
-1. Haz solo lectura: `.claude/CLAUDE.md`, `AGENTS.md`, `00 - CENTRO DE CONTROL/Dashboard.md`, `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `09 - TAREAS Y DESARROLLO/Changelog.md`, `10 - DECISIONES DEL EQUIPO/Registro-de-Decisiones.md`, `ACTIVE_TASKS.md`, `git status` y `git log`.
+1. Haz solo lectura: `.claude/CLAUDE.md`, `AGENTS.md`, `00 - CENTRO DE CONTROL/Dashboard.md`, `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `09 - TAREAS Y DESARROLLO/Changelog.md`, `10 - DECISIONES DEL EQUIPO/Registro-de-Decisiones.md`, `ACTIVE_TASKS.md`, `git status` y `git log`. Si el encargo toca arranque, casas o avisos, lee además `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md`.
 2. Comprueba `ACTIVE_TASKS.md`: hay reservas activas de **ART-018** y **ART-019**. No toques sus rutas ni las de otra tarea activa.
 3. **Pregunta y espera confirmación explícita** de: ID/objetivo, persona responsable y revisora, rutas exactas libres (y que no hay edición activa en otro equipo), criterio de aceptación, y — si hay que generar assets o gastar — alcance y límite de coste.
 4. Si falta información o hay duda de diseño, **redacta una propuesta completa y justificada y espera aprobación**; nunca inventes una decisión del equipo ni apruebes tus propios cambios sustantivos. Claude solo aprueba ortografía, redacción y formato.
@@ -28,18 +29,30 @@ A partir de INFRA-009 se trabaja con **ForgeGUI** para generar y preparar assets
 - Para audio de otra cuenta, concede permiso `Use` al universo `10778093657` (BUG-004) y comprueba con `PreloadAsync` en Play.
 - **No** des por terminado un asset porque ForgeGUI lo generó: verifica importación, escala, orientación, rendimiento e IDs en Studio antes de registrarlo.
 
+## PROPUESTA ABIERTA DOC-004 (NO APROBADA; NO IMPLEMENTAR SIN OK)
+
+Nota completa: `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md`. El equipo pidió preparar, **solo como propuesta**, este rediseño que **modifica DEC-027 y DEC-029**:
+
+- **Guion/cinemática de arranque:** la familia abandona al jugador **al entrar** en el pueblo (lobby); cae una **caja de alta calidad** con una pieza de reloj famoso aleatoria de rareza **al menos Ancestral** (11/12, o Atemporal 12/12); el jugador la observa; un **NPC le señala el camino** a las casas; ahí se vuelve jugable y arranca el tutorial.
+- **Casas:** **5 piezas siempre** repartidas de forma amplia y distinta en armarios, gavetas, estufas…, con **30 s** para buscar (hoy el dueño despierta a los 15 s).
+- **Capacidad de carga:** mejoras para agarrar varias piezas sin salir del camino, **tope free-to-play 3** (hoy DEC-027 permite 1→4 con 3 mejoras); el 4.º slot está sin decidir.
+- **Aviso global Mítico+:** **3 s**, un solo banner **compacto y agrupado** para una o varias piezas (hoy 6 s y se sobrescriben).
+
+**Antes de programar nada de esto**, Zadiel y Jhonn deben aprobar los **7 puntos del §7 de la nota** y registrar la decisión nueva; además hay que liberar las reservas de ART-018 y ART-019. No la presentes como canon ni la mezcles con las reglas vigentes.
+
 ## PENDIENTES EN ORDEN (a confirmar antes de ejecutar)
 
 1. **ForgeGUI (INFRA-009):** Jhonn y Zadiel deciden si usan el plugin oficial o `.mcp.json`, crean su API key con scopes mínimos y comprueban `/mcp` + `library_search` gratis. Sin generaciones de pago ni publicaciones sin OK.
-2. **ART-018 (Zadiel; revisor Jhonn, En desarrollo):** revisión de los bocetos del Lunamaster y del reloj de bolsillo; completar el contrato §7.3 (rotor/engranajes aún no separados); subir y dar permisos a iconos `ico_pz_*`/`ico_calibre_*`, láminas `vfx_*` y los 14 sonidos nuevos (`sfx_encajar`, 12 `sfx_armar_*`, `sfx_reloj_perfecto`); integrarlos en el código y validar el lote con `forgegui.py`. Los 18 relojes y las 72 piezas ya están subidos y montados.
-3. **ART-019 / DEC-032 (Jhonn y Zadiel, En revisión):** aprobar o rechazar la renovación visual dopamínica; si se aprueba, cargar los 6 scripts de `main` en la place, ejecutar `Plan-de-Pruebas` §35 en Play (PC y móvil), comprobar 53/53 pruebas y guardar **sin publicar**.
-4. **Decisiones abiertas en el Registro:** aprobar **DEC-032** y **DEC-025** (identidad «taller de relojería fantástico», ya aplicada en código), y que Zadiel revise **DEC-023** (precios y pases de entrenamiento, decidida por Jhonn). Actualizar `Registro-de-Decisiones.md` cuando ART-019 libere la ruta.
-5. **DataStores:** activar *Enable Studio Access to API Services* en Studio y comprobar guardado/carga real fuera del «Modo de prueba».
-6. **Balance de los pases altos (DEC-023):** subir `Config.MAX_TRAINED` y preparar zonas/mundo siguiente para que rindan los pases ×64–×512; hoy el tope limita su efecto.
-7. **Pruebas pendientes en Play y servidor real:** compra real de un pase/producto con otra cuenta; servidor real con segunda cuenta (texturas y guardado); cinemática inicial con jugador nuevo (R-005); etiqueta `[VIP]` visible en el chat; ocultar nombres de mascotas ajenas (2 clientes); mesa de armado en pantalla, aviso de piezas Míticas y piezas antiguas durante el Cronómetro; reinicio de zona coincidiendo con la avería (`HouseService.resetAll`, sin probar).
-8. **Orden de la documentación:** actualizar `00 - CENTRO DE CONTROL/Estado-del-Proyecto.md` y `game/README.md` (aún describen el place inexistente, 5 zonas y la versión 9); al liberar ART-018 y ART-019, reflejar ForgeGUI en `art/Pipeline-de-Arte.md`, `12 - RECURSOS Y REFERENCIAS/Memoria-de-Area.md`, `Changelog.md` y el Registro.
-9. **Publicación:** solo con OK explícito de **Jhonn y Zadiel**. Claude nunca publica ni cambia permisos de la experiencia.
-10. **Horizonte (solo propuestas):** Renacer, mundo nuevo a partir de 100T, música `mus_base`/`mus_persecucion` y revisión de dueños R15; todo requiere aprobación y tarea propia.
+2. **DOC-004 (propuesta abierta):** aprobar o ajustar el guion/cinemática, 5 piezas por casa en 30 s, carga F2P hasta 3 y aviso Mítico+ de 3 s ([[Propuesta-Arranque-y-Casas]] §7), registrar la nueva DEC y liberar ART-018/ART-019 antes de implementar por fases. **Solo propuesta hasta entonces.**
+3. **ART-018 (Zadiel; revisor Jhonn, En desarrollo):** revisión de los bocetos del Lunamaster y del reloj de bolsillo; completar el contrato §7.3 (rotor/engranajes aún no separados); subir y dar permisos a iconos `ico_pz_*`/`ico_calibre_*`, láminas `vfx_*` y los 14 sonidos nuevos (`sfx_encajar`, 12 `sfx_armar_*`, `sfx_reloj_perfecto`); integrarlos en el código y validar el lote con `forgegui.py`. Los 18 relojes y las 72 piezas ya están subidos y montados.
+4. **ART-019 / DEC-032 (Jhonn y Zadiel, En revisión):** aprobar o rechazar la renovación visual dopamínica; si se aprueba, cargar los 6 scripts de `main` en la place, ejecutar `Plan-de-Pruebas` §35 en Play (PC y móvil), comprobar 53/53 pruebas y guardar **sin publicar**.
+5. **Decisiones abiertas en el Registro:** aprobar **DEC-032** y **DEC-025** (identidad «taller de relojería fantástico», ya aplicada en código), y que Zadiel revise **DEC-023** (precios y pases de entrenamiento, decidida por Jhonn). Actualizar `Registro-de-Decisiones.md` cuando ART-019 libere la ruta.
+6. **DataStores:** activar *Enable Studio Access to API Services* en Studio y comprobar guardado/carga real fuera del «Modo de prueba».
+7. **Balance de los pases altos (DEC-023):** subir `Config.MAX_TRAINED` y preparar zonas/mundo siguiente para que rindan los pases ×64–×512; hoy el tope limita su efecto.
+8. **Pruebas pendientes en Play y servidor real:** compra real de un pase/producto con otra cuenta; servidor real con segunda cuenta (texturas y guardado); cinemática inicial con jugador nuevo (R-005; si se aprueba DOC-004, probar la nueva); etiqueta `[VIP]` visible en el chat; ocultar nombres de mascotas ajenas (2 clientes); mesa de armado en pantalla, aviso de piezas Míticas y piezas antiguas durante el Cronómetro; reinicio de zona coincidiendo con la avería (`HouseService.resetAll`, sin probar).
+9. **Orden de la documentación:** actualizar `00 - CENTRO DE CONTROL/Estado-del-Proyecto.md`, `00 - CENTRO DE CONTROL/Dashboard.md` y `game/README.md` (aún describen el place inexistente, 5 zonas y la versión 9); al liberar ART-018 y ART-019, reflejar ForgeGUI y la decisión de DOC-004 en `art/Pipeline-de-Arte.md`, `12 - RECURSOS Y REFERENCIAS/Memoria-de-Area.md`, [[Changelog]] y [[Registro-de-Decisiones]].
+10. **Publicación:** solo con OK explícito de **Jhonn y Zadiel**. Claude nunca publica ni cambia permisos de la experiencia.
+11. **Horizonte (solo propuestas):** Renacer, mundo nuevo a partir de 100T, música `mus_base`/`mus_persecucion` y revisión de dueños R15; todo requiere aprobación y tarea propia.
 
 ## Al cerrar
 
