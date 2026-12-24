@@ -1406,3 +1406,26 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] `python game/tools/build.py --check` y pruebas de la herramienta en verde; sin rutas solapadas con ART-018 ni ART-019.
 
 **Resultado (2026-12-23):** añadidos `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md`, `.claude/forgegui-setup.md`, `.mcp.json` (v1.9.7, `${FORGEGUI_API_KEY}`), `game/tools/forgegui.py`, `game/tools/forgegui_manifest.example.json`, fila en [[Recursos-y-Referencias]], sección en `game/README.md` e ignorados locales en `.gitignore`. Verificaciones ejecutadas: validador con el ejemplo (3 assets, 0 errores, 2 avisos) y con un manifiesto malicioso/erróneo (9 errores detectados, código de salida 1), `build.py --check` (27 scripts, 113 `require`, sin errores) y comprobación de reservas sin solapamiento. **No** se instaló el plugin, no se cargó ninguna API key, no se gastaron créditos ni se generó, subió o importó ningún asset. Pendiente: Jhonn y Zadiel revisan la integración y deciden si se usa el plugin oficial o `.mcp.json`; al liberar ART-018 y ART-019, reflejar ForgeGUI en `art/Pipeline-de-Arte.md`, `12 - RECURSOS Y REFERENCIAS/Memoria-de-Area.md`, [[Changelog]] y [[Registro-de-Decisiones]].
+
+### DOC-003 — Prompt de arranque actualizado y reordenación de diseño, contexto y jugabilidad
+
+- **ID:** DOC-003.
+- **Cuenta Claude:** Cuenta A (sesión actual).
+- **Responsable:** Jhonn y Zadiel (DEC-020).
+- **Revisor:** Jhonn y Zadiel (DEC-020).
+- **Área:** Documentación / gobierno / diseño del juego.
+- **Prioridad:** Alta.
+- **Estado:** En desarrollo.
+- **Flujo:** directo en `main` (DEC-009).
+- **Fecha de creación:** 2026-12-23.
+
+**Descripción:** encargo del equipo de (1) aplicar un prompt de arranque para la próxima sesión en la carpeta que liste **en orden** todo lo pendiente, indique que se trabaja con **ForgeGUI** y obligue a **preguntar antes de actuar** para no hacer nada de repente; y (2) reordenar y aclarar las ideas de diseño, contexto y jugabilidad del juego a partir de las decisiones aprobadas y el estado real del código, dejando claro qué es aprobado y qué sigue siendo propuesta. No cambia mecánicas, economía ni la place.
+
+**Rutas:** `.claude/PROMPT_DE_ARRANQUE.md`, `.claude/PROMPT_INICIO_CLAUDE_1_CUENTA_A.md`, `.claude/PROMPT_INICIO_CLAUDE_2_CUENTA_B.md`, `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md` (nueva), `00 - CENTRO DE CONTROL/Dashboard.md`, `01 - VISION DEL JUEGO/Vision-General.md`, `04 - SISTEMAS DEL JUEGO/Lista-de-Sistemas.md`, `05 - MUNDO Y CONTENIDO/Diseño-del-Mundo.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
+
+**Criterios de aceptación:**
+
+- [ ] Prompt de arranque con pendientes ordenados por prioridad, uso obligatorio de ForgeGUI (con límites de coste/permisos) y regla explícita de preguntar antes de editar, generar, publicar o gastar.
+- [ ] Prompts de inicio de Cuenta A y Cuenta B alineados con DEC-020, place real, flujo en `main` y ForgeGUI.
+- [ ] Nota canónica nueva que reordena diseño, contexto y jugabilidad, y notas de Visión, Sistemas y Mundo actualizadas sin contradecir decisiones aprobadas.
+- [ ] Dashboard con enlace al resumen y estado general al día; sin solapamiento con ART-018 ni ART-019.
