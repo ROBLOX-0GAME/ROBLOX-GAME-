@@ -1480,3 +1480,26 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] Residuo de texto del Backlog corregido y reserva sin solapamiento con ART-018 ni ART-019.
 
 **Resultado (2026-12-23):** `.claude/PROMPT_DE_ARRANQUE.md` actualizado a **DOC-005**: añade bloque «Propuesta abierta DOC-004 (no aprobada; no implementar sin OK)» con los 4 cambios pedidos y la referencia a `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md`, e inserta DOC-004 como **punto 2** del orden de pendientes (tras ForgeGUI), renumerando el resto a 11 puntos. Se conservan la regla «pregunta antes de actuar», el bloque ForgeGUI, las reservas ART-018/ART-019 y los 7 puntos de aprobación. También se eliminó un residuo `."})"})` al final del Backlog dejado por una edición anterior. Verificaciones: todos los enlaces wiki del prompt resueltos, 11 pendientes numerados en orden y sin solapamiento con reservas activas. No se tocó `game/src`, la place ni `CLAUDE.md`.
+
+### DOC-006 — Liberar reservas ART-018/ART-019 y actualizar la documentación atrasada
+
+- **ID:** DOC-006.
+- **Cuenta Claude:** Cuenta A (sesión actual).
+- **Responsable:** Jhonn y Zadiel (DEC-020).
+- **Revisor:** Jhonn y Zadiel (DEC-020).
+- **Área:** Gobierno / documentación / coordinación de reservas.
+- **Prioridad:** Alta.
+- **Estado:** En desarrollo.
+- **Flujo:** directo en `main` (DEC-009).
+- **Fecha de creación:** 2026-12-23.
+
+**Descripción:** encargo explícito de Jhonn (2026-12-23) de decidir qué hacer con las dos reservas que aún bloquean rutas (`ART-018` «En desarrollo» y `ART-019` «En revisión») y actualizar la documentación correspondiente. Se **liberan** ambas reservas pasando su estado a **Cancelada** —según `ACTIVE_TASKS.md`, «Cancelada: no reserva rutas»— **sin dar por completado ni aprobado** el trabajo pendiente de cada tarea (bocetos/asset de ART-018 y carga en Studio, prueba §35 y decisión DEC-032 de ART-019, que también requiere la revisión de Zadiel). Con las rutas libres se actualizan las notas desactualizadas, se refleja que DOC-004 sigue siendo propuesta pendiente y se deja el prompt de arranque alineado. No se modifica `game/src`, la place, ni se aprueban decisiones del juego.
+
+**Rutas:** `ACTIVE_TASKS.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `09 - TAREAS Y DESARROLLO/Changelog.md`, `00 - CENTRO DE CONTROL/Estado-del-Proyecto.md`, `00 - CENTRO DE CONTROL/Dashboard.md`, `00 - CENTRO DE CONTROL/Resumen-de-Diseno-y-Jugabilidad.md`, `game/README.md`, `art/Pipeline-de-Arte.md`, `05 - MUNDO Y CONTENIDO/Memoria-de-Area.md`, `06 - INTERFAZ Y EXPERIENCIA/Memoria-de-Area.md`, `12 - RECURSOS Y REFERENCIAS/Memoria-de-Area.md`, `10 - DECISIONES DEL EQUIPO/Registro-de-Decisiones.md`, `11 - TESTING Y BUGS/Plan-de-Pruebas.md`, `.claude/PROMPT_DE_ARRANQUE.md`.
+
+**Criterios de aceptación:**
+
+- [ ] ART-018 y ART-019 con estado «Cancelada» en `ACTIVE_TASKS.md` y sus entradas del Backlog aclarando que la reserva se libera pero el trabajo queda pendiente y sin aprobar.
+- [ ] `Estado-del-Proyecto.md`, `Dashboard.md`, `game/README.md` y `Resumen-de-Diseno-y-Jugabilidad.md` actualizados al estado real de 2026-12-23, sin presentar propuestas como aprobadas ni declarar pruebas no ejecutadas.
+- [ ] Registro de decisiones, Plan de Pruebas, Changelog, Pipeline de Arte y memorias de área alineados con ForgeGUI, DOC-004 (propuesta) y las reservas liberadas.
+- [ ] `.claude/PROMPT_DE_ARRANQUE.md` actualizado para reflejar que no hay reservas bloqueantes y que el estado de la documentación ya está al día.
