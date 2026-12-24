@@ -22,6 +22,8 @@
 
 ## Memoria reciente
 
+- 2026-12-23 · DOC-006 (Jhonn y Zadiel; Claude Cuenta A): reserva de **ART-018** liberada («Cancelada» en [[ACTIVE_TASKS]]) por decisión de Jhonn, **sin dar el trabajo por terminado**. Quedan pendientes la revisión de los bocetos del Lunamaster y del reloj de bolsillo por Jhonn, el contrato §7.3, los iconos `ico_pz_*`/`ico_calibre_*`, láminas `vfx_*`, 14 sonidos nuevos y su integración con [[ForgeGUI]] tras autorizar coste/permisos; requiere nueva reserva. Fuente: [[Backlog]] DOC-006 y [[Pipeline-de-Arte]] §10.
+- 2026-12-23 · DOC-004 (Jhonn y Zadiel; Claude Cuenta A): propuesta abierta [[Propuesta-Arranque-y-Casas]] para cambiar la cinemática de entrada (abandono en el pueblo, caja y NPC) y las casas (**5 piezas** en muebles variables y **30 s**); **no aprobada ni implementada**. Enlaces: [[Resumen-de-Diseno-y-Jugabilidad]] §5, [[Backlog]] DOC-004.
 - 2026-11-20 · ART-015 (Zadiel): los 13 modelos de ART-014 están en `ReplicatedStorage/Assets` (18/18 *Approved*, IDs en `ids_roblox.md`). `WorldService` coloca la torre en la plaza y la decoración propia de cada zona, con respaldo al genérico. Sin probar en Play ni guardar.
 - 2026-12-12 · ART-019 (Jhonn y Zadiel): renovación visual dopamínica de la lobby (propuesta `DEC-032`). Base en tono pizarra con tarima central, radios luminosos hacia los 6 plots, halo de aparición, pasarela con chevrones animados hacia el portal de salida, pads y emblemas 3D sobre estaciones y marcos/pads en cada plot (fuera de `AssetLibrary.dress` para mantenerse visibles). Pasa `build.py`; pendiente de probar en Studio.
 - 2026-11-20 · ART-014 (Zadiel): propuesta de identidad por zona (DEC-025, propuesta). Nombres, puertas, límites y requisitos no cambian.

@@ -378,3 +378,18 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
   - **Estaciones y carteles:** `BillboardGui` estilizados como tarjetas oscuras con borde del color de cada estación, más pad circular en el suelo y emblema 3D flotante giratorio encima de cada estación (fuera del modelo vestido por `AssetLibrary.dress`).
   - **Plots y vitrinas:** marco perimetral luminoso (cian para el plot propio, oro para otros ocupados, azul apagado si está libre), pads de suelo en Caminadora/Taller/Panel, aro base en vitrinas y refuerzo por rareza (1 `PointLight` en Raro+ y partículas suaves en Mítico+, dentro del presupuesto de renderizado).
   - **Cliente (`Vfx` y `Ui`):** popups flotantes breves al subir monedas, velocidad o nivel; tarjetas y botones con gradientes, bordes definidos, pulso al subir estadísticas y escala elástica al interactuar.
+
+---
+
+## 5. Propuestas abiertas y decisiones pendientes (alineado en DOC-006, 2026-12-23)
+
+> **Esta sección NO contiene decisiones aprobadas.** Según DEC-020, Zadiel y Jhonn deciden y revisan todo; Claude solo propone. Cada cambio sustantivo debe registrarse aquí como nueva DEC con fecha y aprobación humana antes de programarse.
+
+| Asunto | Situación actual | Qué se requiere |
+|---|---|---|
+| **DOC-004 — Arranque, casas y avisos** ([[Propuesta-Arranque-y-Casas]]) | Propuesta abierta con 7 puntos por decidir: cinemática (abandono al entrar, caja Ancestral–Atemporal, observación, NPC), **5 piezas/casa en 30 s**, **carga F2P hasta 3** y **aviso Mítico+ compacto de 3 s**. | Aprobación de Zadiel y Jhonn y nueva DEC que **modifique DEC-027 y DEC-029**; después, nueva reserva e implementación por fases. |
+| **DEC-032 — Renovación visual dopamínica** | Propuesta en los 6 scripts de ART-019 (`main`), **sin cargar en la place ni probar en Play**. | Aprobar o rechazar; si se aprueba, cargar, ejecutar [[Plan-de-Pruebas]] §35 y guardar sin publicar. Reserva de ART-019 liberada en DOC-006. |
+| **DEC-025 — Identidad «taller de relojería fantástico»** | Propuesta ya aplicada en `game/src` (ART-015/016) y probada en Play. | Aprobación formal de Zadiel y Jhonn. |
+| **DEC-023 — Precios y pases de entrenamiento** | Decidida por Jhonn; pendiente de revisión de Zadiel. `Config.MAX_TRAINED` limita hoy los pases altos. | Revisión de Zadiel y ajuste de balance/mundo si procede. |
+| **ForgeGUI (INFRA-009)** | Integrada en archivos ([[ForgeGUI]], `.mcp.json`, validador), sin credenciales ni generaciones. | Decidir plugin oficial vs `.mcp.json`, scopes mínimos y límite de coste antes de generar o importar assets. |
+| **ART-018 — Piezas, iconos, `vfx_*` y 14 sonidos** | Bocetos en `art/referencias/`; falta revisión de Jhonn y contrato §7.3. Reserva liberada en DOC-006. | Revisión de bocetos, nueva reserva y OK de coste/permisos para ForgeGUI si se usa. |

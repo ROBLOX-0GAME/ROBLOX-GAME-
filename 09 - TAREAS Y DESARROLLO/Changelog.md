@@ -553,3 +553,18 @@ Reglas:
   - Todo dentro de §5 (pieza ≤ 800, armado ≤ 3.000). Diseños por tipo de reloj, sin logos, textos ni coronas de marcas.
   - **Esperando a que Jhonn los revise antes de modelar el resto** (§9.2).
 
+## 33. INFRA-009, DOC-003, DOC-004 y DOC-005 — ForgeGUI, prompt de arranque y propuesta de arranque/casas
+
+- **Responsable y revisor:** Jhonn y Zadiel (DEC-020) · **Flujo:** directo en `main` (DEC-009)
+
+- **2026-12-23 · INFRA-009:** integrada **ForgeGUI**: [[ForgeGUI]], `.claude/forgegui-setup.md`, `.mcp.json` (`${FORGEGUI_API_KEY}`), `game/tools/forgegui.py` + manifiesto de ejemplo, fila en [[Recursos-y-Referencias]] y sección en `game/README.md`. Validador comprobado en caso válido (0 errores) y malicioso (9 errores); `build.py --check` en verde. Sin claves, generaciones ni publicaciones.
+- **2026-12-23 · DOC-003:** `.claude/PROMPT_DE_ARRANQUE.md` con regla «pregunta antes de actuar», bloque ForgeGUI y 10 pendientes ordenados; creada [[Resumen-de-Diseno-y-Jugabilidad]] y reordenadas [[Vision-General]], [[Lista-de-Sistemas]], [[Diseño-del-Mundo]] y [[Dashboard]].
+- **2026-12-23 · DOC-004:** creada [[Propuesta-Arranque-y-Casas]] como **propuesta abierta, no aprobada ni implementada**: cinemática con abandono al entrar + caja Ancestral–Atemporal + observación + NPC, **5 piezas/casa** en muebles variables y **30 s**, **carga F2P 1→3** y **aviso Mítico+ agrupado de 3 s**; 7 puntos para decisión de Zadiel y Jhonn.
+- **2026-12-23 · DOC-005:** DOC-004 integrado en `.claude/PROMPT_DE_ARRANQUE.md` como punto 2 (11 pendientes); corregido un residuo de texto al final del [[Backlog]].
+
+## 34. DOC-006 — Reservas liberadas y documentación al día
+
+- **Responsable y revisor:** Jhonn y Zadiel (DEC-020) · **Flujo:** directo en `main` (DEC-009)
+
+- **2026-12-23 · DOC-006 (encargo de Jhonn):** **ART-018** y **ART-019** pasan a **«Cancelada»** en [[ACTIVE_TASKS]]: se liberan sus rutas **sin dar por completado ni aprobado** el trabajo pendiente (bocetos, contrato §7.3, iconos, `vfx_*` y 14 sonidos de ART-018; carga en Studio, prueba §35 y DEC-032 de ART-019). Se actualizan [[Backlog]], [[Estado-del-Proyecto]] (foto al 2026-12-23, versión 37), [[Dashboard]], [[Resumen-de-Diseno-y-Jugabilidad]] (orden real `claimLegacy` → tutorial), `game/README.md`, [[Registro-de-Decisiones]] §5 (propuestas abiertas), [[Plan-de-Pruebas]] §36, [[Pipeline-de-Arte]] §10, memorias de área de 05, 06 y 12, y `.claude/PROMPT_DE_ARRANQUE.md`. Verificaciones: enlaces wiki resueltos y `check_file_reservations.py` sin reservas bloqueantes. **No** se tocó `game/src`, la place ni se ejecutaron pruebas en Studio/Play; no se aprobaron DEC-025, DEC-032, DEC-023 ni DOC-004.
+

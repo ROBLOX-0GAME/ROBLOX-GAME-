@@ -1,7 +1,7 @@
 
 # 🎨 PIPELINE DE ARTE — BUILD A WATCH!
 
-> Creado en ART-001 (2026-11-20). Responsable actual: Jhonn. Después pasará a Michael y Einell (Cuenta B, dirección visual según [[OWNERS]]). Todo lo que aquí aparece es **propuesta** hasta que el equipo lo apruebe ([[Registro-de-Decisiones]]).
+> Creado en ART-001 (2026-11-20). **Zadiel y Jhonn deciden y revisan todo**, también dirección visual y assets (DEC-020; Cuenta B sin asignar). Desde INFRA-009 (2026-12-23) el pipeline se complementa con **[[ForgeGUI]]**. Todo lo que aquí aparece es **propuesta** hasta que el equipo lo apruebe ([[Registro-de-Decisiones]]); las referencias a «Cuenta B» o a la MacBook sin Studio quedan superadas por DEC-020 y DEC-021.
 
 ## 1. Herramientas
 
@@ -11,7 +11,8 @@
 | Krita | instalada | Paleta, texturas pintadas, iconos de la interfaz y arte 2D. |
 | Material Maker | 1.8 (portable, en el Escritorio) · 1.8 (`/Applications`, binario universal) | Materiales procedurales (metal, madera, cristal) cuando se pase a más detalle. |
 | Audacity | 4 | Edición de efectos de sonido y música. |
-| Roblox Studio | — (solo en las PC Windows; la MacBook no lo tiene) | Importar modelos (3D Importer), subir texturas y audio (Asset Manager). |
+| Roblox Studio | PC Windows de desarrollo y MacBook de Zadiel (DEC-021) | Importar modelos (3D Importer), subir texturas y audio (Asset Manager), probar en Play y guardar la place. |
+| ForgeGUI | integrada en INFRA-009 (`.mcp.json` / plugin `mcp@forgegui`) | Generar y preparar modelos, GUI, VFX y audio de Roblox; **búsqueda gratuita primero**, validar con `game/tools/forgegui.py` antes de Studio. Sin claves en el repo ni gasto sin OK. |
 | Substance 3D Painter | no instalado | Mencionado en la idea original; Material Maker cubre su papel por ahora. |
 
 ## 2. Estilo visual (propuesta)
@@ -262,4 +263,11 @@ python3 art/audio/sonidos.py
 
 ---
 
-**Estado:** Propuesta (ART-001) · **Documentos relacionados:** [[Recursos-y-Referencias]], [[Diseño-del-Mundo]], [[GDD]], [[Changelog]]
+## 10. ForgeGUI y estado de ART-018 (DOC-006)
+
+- **ForgeGUI (INFRA-009):** antes de generar modelos, iconos, VFX o audio nuevos, consultar [[ForgeGUI]] y `.claude/forgegui-setup.md`. Buscar y reutilizar primero de forma gratuita; validar el lote con `python game/tools/forgegui.py <manifiesto.json>` (usa `game/tools/forgegui_manifest.example.json` de plantilla); comprobar importación, escala, orientación y permisos `Use` de audio en Studio. **No** guardar `FORGEGUI_API_KEY` en el repo ni generar de pago o publicar sin OK de Zadiel y Jhonn.
+- **ART-018:** los 18 relojes y las 72 piezas ya están subidos y montados en la place; siguen pendientes la revisión de los bocetos del Lunamaster y del reloj de bolsillo por Jhonn, el contrato §7.3 (rotor/engranajes separados), los iconos `ico_pz_*`/`ico_calibre_*`, láminas `vfx_*`, 14 sonidos nuevos y su integración. Su reserva fue liberada en **DOC-006** («Cancelada» en [[ACTIVE_TASKS]]): el trabajo **no** se da por terminado y requiere nueva reserva para continuar.
+
+---
+
+**Estado:** Propuesta (ART-001), alineada con INFRA-009 y DOC-006 · **Documentos relacionados:** [[ForgeGUI]], [[Recursos-y-Referencias]], [[Diseño-del-Mundo]], [[GDD]], [[Changelog]], [[ACTIVE_TASKS]]

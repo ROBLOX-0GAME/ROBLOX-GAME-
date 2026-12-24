@@ -537,3 +537,17 @@ Cambios en `main` (`WorldService`, `PlotService`, `BossService`, `PetService`, `
 | Plaza, pasarela de chevrones, portal de salida, pads y emblemas sobre estaciones | Visual / Studio | **Pendiente:** requiere cargar `game/src` y abrir Play en Roblox Studio |
 | Marcos de plot por dueño, pads interiores, vitrinas y popups/rebote de `Vfx` + `Ui` | Cliente / Studio | **Pendiente:** requiere prueba en Play en Studio (PC y móvil) |
 | Pruebas automáticas en Play (`RunTests`) | Automática (Studio) | **Pendiente:** requiere Play en Studio |
+
+## 36. Estado de pruebas tras liberar reservas (DOC-006, 2026-12-23)
+
+Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS]]). **No se ejecutó ninguna prueba nueva en Studio ni en Play en DOC-006**; se conserva el registro de **53/53** de la place guardada (versión 35, §34) y siguen pendientes:
+
+| Prueba | Tipo | Estado |
+|---|---|---|
+| ART-019 / DEC-032 (§35), en PC y móvil | Studio / Play | **Pendiente:** decidir aprobación, cargar los 6 scripts de `main` y ejecutar §35 |
+| DataStores con *Enable Studio Access to API Services* | Studio / servidor | **Pendiente** |
+| Compra real de pase/producto con otra cuenta | Servidor real | **Pendiente** |
+| Servidor real con segunda cuenta (texturas, guardado, mascotas ajenas, `[VIP]`) | Servidor real | **Pendiente** |
+| Cinemática inicial con jugador nuevo (R-005) | Play | **Pendiente:** si se aprueba DOC-004, probar la nueva cinemática |
+| Aviso de piezas Míticas, piezas antiguas del Cronómetro y `HouseService.resetAll` | Play | **Pendiente** |
+| Si se aprueba [[Propuesta-Arranque-y-Casas]] (DOC-004) | Play / PC / móvil | **Por definir:** 5 piezas/casa en muebles distintos, temporizador de 30 s, carga 1→3 y banner agrupado Mítico+ de 3 s |

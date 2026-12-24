@@ -22,6 +22,9 @@
 
 ## Memoria reciente
 
+- 2026-12-23 · DOC-006 (Jhonn y Zadiel; Claude Cuenta A): liberadas las reservas de **ART-018** y **ART-019** («Cancelada» en [[ACTIVE_TASKS]]), sin dar por terminado ni aprobado su trabajo; actualizados [[Estado-del-Proyecto]], [[Dashboard]], [[Resumen-de-Diseno-y-Jugabilidad]], `game/README.md`, [[Pipeline-de-Arte]], [[Registro-de-Decisiones]], [[Plan-de-Pruebas]], [[Changelog]] y `.claude/PROMPT_DE_ARRANQUE.md`. Fuente: solicitud de Jhonn en el chat; enlaces: [[Backlog]] DOC-006, [[Propuesta-Arranque-y-Casas]].
+- 2026-12-23 · DOC-004 / DOC-005 (Jhonn y Zadiel; Claude Cuenta A): [[Propuesta-Arranque-y-Casas]] queda como **propuesta abierta** (cinemática con abandono + caja Ancestral/Atemporal + NPC, 5 piezas/casa en 30 s, carga F2P hasta 3 y aviso Mítico+ de 3 s) e integrada en `.claude/PROMPT_DE_ARRANQUE.md` como punto 2. Requiere OK de ambos antes de programar; modifica DEC-027 y DEC-029.
+- 2026-12-23 · INFRA-009 (Jhonn y Zadiel; Claude Cuenta A): **ForgeGUI** integrada en la bóveda: [[ForgeGUI]], `.claude/forgegui-setup.md`, `.mcp.json` (`${FORGEGUI_API_KEY}`, sin claves) y `game/tools/forgegui.py` + manifiesto de ejemplo. Validada en caso válido (0 errores) y malicioso (9 errores). No se instaló el plugin, cargaron claves ni gastaron créditos; pendiente decidir plugin vs `.mcp.json`.
 - 2026-11-20 · ART-016 (Zadiel): BUG-004 resuelto. Los audios de otra cuenta necesitan permiso `Use` para el universo; se dio con Open Cloud `asset-permissions` (procedimiento en `ids_roblox.md`). `rbxassetid://203785492` es «Pop Close Sound», de la interfaz interna de Roblox, no del juego.
 - 2026-11-20 · ART-014 (Zadiel): `art/blender/scripts/identidad_visual.py` genera 13 modelos originales y 5 iconos de estaciones (`ico_est_*`), con la paleta actual, sin recursos externos.
   - Los modelos van de 24 a 1.432 triángulos.
