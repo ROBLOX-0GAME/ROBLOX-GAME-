@@ -32,8 +32,9 @@ Centralizar los recursos, documentación externa, referencias visuales, herramie
 | Krita | Paleta, texturas, iconos y arte 2D (ART-001) |
 | Material Maker 1.8 | Materiales procedurales (ART-001) |
 | Audacity 4 | Efectos de sonido y música (ART-001) |
+| ForgeGUI | Generación asistida de assets de Roblox (modelos, GUI, VFX y audio) con conexión MCP; INFRA-009 |
 
-Flujo, estilo, formatos y lista de assets: [[Pipeline-de-Arte]].
+Flujo, estilo, formatos y lista de assets: [[Pipeline-de-Arte]] · Flujo y seguridad de ForgeGUI: [[ForgeGUI]].
 
 ## 4. Referencias visuales
 

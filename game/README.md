@@ -58,6 +58,16 @@ Lo que se cambie dentro de Studio debe copiarse a `game/src`; si no, se pierde a
 Reglas: el servidor decide todo, las reglas nuevas van en `PlayerLogic` con su prueba, y cada paso se registra en el Changelog.
 
 
+## ForgeGUI (generación asistida de assets)
+
+Desde INFRA-009 el proyecto trabaja también con **ForgeGUI** para generar modelos, GUI, VFX y audio de Roblox y prepararlos antes de importarlos a Studio:
+
+- Nota canónica y límites: `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md`.
+- Instalación, API key y rollback: `.claude/forgegui-setup.md` · conexión del proyecto: `.mcp.json` (usa `${FORGEGUI_API_KEY}`; **no hay claves en el repo**).
+- Validador local de manifiestos: `python game/tools/forgegui.py game/tools/forgegui_manifest.example.json` (comprueba place/universo, nombres, formatos, presupuesto, permisos de audio y secretos; no llama a la API ni publica).
+
+Las generaciones de pago y la importación a la place requieren OK de Jhonn y Zadiel (DEC-020).
+
 ## Navegación en Obsidian
 
-[[00 - CENTRO DE CONTROL/Dashboard|Dashboard]] · [[03 - ARQUITECTURA TECNICA/Arquitectura-General|Arquitectura técnica]] · [[OWNERS|Responsables]] · [[ACTIVE_TASKS|Reservas de rutas]]
+[[00 - CENTRO DE CONTROL/Dashboard|Dashboard]] · [[03 - ARQUITECTURA TECNICA/Arquitectura-General|Arquitectura técnica]] · [[12 - RECURSOS Y REFERENCIAS/ForgeGUI|ForgeGUI]] · [[OWNERS|Responsables]] · [[ACTIVE_TASKS|Reservas de rutas]]

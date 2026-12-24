@@ -1400,7 +1400,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 
 **Criterios de aceptación:**
 
-- [ ] ForgeGUI documentado como herramienta del estudio y con nota canónica de flujo, costes, permisos y seguridad.
-- [ ] Configuración MCP del proyecto sin credenciales (`${FORGEGUI_API_KEY}`) y guía de instalación/verificación/rollback.
-- [ ] Herramienta local `game/tools/forgegui.py` con manifiesto de ejemplo, comprobada sin dependencias externas.
-- [ ] `python game/tools/build.py --check` y pruebas de la herramienta en verde; sin rutas solapadas con ART-018 ni ART-019.
+- [x] ForgeGUI documentado como herramienta del estudio y con nota canónica de flujo, costes, permisos y seguridad.
+- [x] Configuración MCP del proyecto sin credenciales (`${FORGEGUI_API_KEY}`) y guía de instalación/verificación/rollback.
+- [x] Herramienta local `game/tools/forgegui.py` con manifiesto de ejemplo, comprobada sin dependencias externas.
+- [x] `python game/tools/build.py --check` y pruebas de la herramienta en verde; sin rutas solapadas con ART-018 ni ART-019.
+
+**Resultado (2026-12-23):** añadidos `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md`, `.claude/forgegui-setup.md`, `.mcp.json` (v1.9.7, `${FORGEGUI_API_KEY}`), `game/tools/forgegui.py`, `game/tools/forgegui_manifest.example.json`, fila en [[Recursos-y-Referencias]], sección en `game/README.md` e ignorados locales en `.gitignore`. Verificaciones ejecutadas: validador con el ejemplo (3 assets, 0 errores, 2 avisos) y con un manifiesto malicioso/erróneo (9 errores detectados, código de salida 1), `build.py --check` (27 scripts, 113 `require`, sin errores) y comprobación de reservas sin solapamiento. **No** se instaló el plugin, no se cargó ninguna API key, no se gastaron créditos ni se generó, subió o importó ningún asset. Pendiente: Jhonn y Zadiel revisan la integración y deciden si se usa el plugin oficial o `.mcp.json`; al liberar ART-018 y ART-019, reflejar ForgeGUI en `art/Pipeline-de-Arte.md`, `12 - RECURSOS Y REFERENCIAS/Memoria-de-Area.md`, [[Changelog]] y [[Registro-de-Decisiones]].

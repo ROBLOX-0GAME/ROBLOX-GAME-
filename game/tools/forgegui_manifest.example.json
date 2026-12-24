@@ -1,0 +1,30 @@
+{
+  "place_id": 84500108687089,
+  "universe_id": 10778093657,
+  "assets": [
+    {
+      "name": "mdl_reloj_lunamaster_forgegui",
+      "kind": "Model",
+      "source": "art/export/modelos/rlj_lunamaster.fbx",
+      "target": "ReplicatedStorage/Assets",
+      "asset_id": 0,
+      "triangles": 2272,
+      "max_triangles": 3000
+    },
+    {
+      "name": "ico_monedas_forgegui",
+      "kind": "Image",
+      "source": "art/texturas/export/ico_monedas.png",
+      "target": "ReplicatedStorage/Assets",
+      "asset_id": 0
+    },
+    {
+      "name": "sfx_boton_forgegui",
+      "kind": "Audio",
+      "source": "art/audio/export/sfx_boton.ogg",
+      "target": "ReplicatedStorage/Assets",
+      "asset_id": 83644407334698,
+      "audio_permission": true
+    }
+  ]
+}

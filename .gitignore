@@ -14,6 +14,10 @@
 __pycache__/
 .claude/tarea-activa
 
+# Trabajo local con ForgeGUI (manifestos propios y credenciales de entorno)
+.claude/forgegui.local.*
+game/tools/forgegui_manifest.local.json
+
 # Arte (ART-001): copias automáticas y temporales
 *.blend1
 *.blend@
