@@ -1455,4 +1455,26 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] Aviso global Mítico+ agrupado, compacto y de 3 s, con diseño para una o varias piezas simultáneas.
 - [x] Plan de implementación por fases, dependencias de reservas (ART-018/ART-019) y puntos exactos que requieren aprobación de Zadiel y Jhonn.
 
-**Resultado (2026-12-23):** creada `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md` como **propuesta abierta, no aprobada ni implementada**. Incluye los 4 textos literales y 5 beats de cinemática (abandono al entrar en el pueblo, caja de alta calidad con pieza aleatoria de rareza Ancestral–Atemporal, observación, NPC que señala el camino, inicio jugable), reglas de **5 piezas por casa** en contenedores amplios y distintos en **30 s**, capacidad **1→3 free-to-play** con 2 mejoras (100 y 1.000 monedas; 4.º slot a decidir) y aviso global **Mítico+ agrupado y compacto de 3 s**. Tabla de impacto frente a DEC-027, DEC-028, DEC-029 y código real, plan en 6 fases y 7 puntos para decisión de Zadiel y Jhonn. Verificaciones ejecutadas: todos los enlaces wiki de la nota resueltos y reservas sin solapamiento con ART-018 ni ART-019. No se modificó `game/src`, la place ni hubo gasto de ForgeGUI. Próximo paso: aprobación del equipo (nueva DEC), liberación de ART-018/ART-019 y ejecución por fases."})"})
+**Resultado (2026-12-23):** creada `02 - GAME DESIGN DOCUMENT/Propuesta-Arranque-y-Casas.md` como **propuesta abierta, no aprobada ni implementada**. Incluye los 4 textos literales y 5 beats de cinemática (abandono al entrar en el pueblo, caja de alta calidad con pieza aleatoria de rareza Ancestral–Atemporal, observación, NPC que señala el camino, inicio jugable), reglas de **5 piezas por casa** en contenedores amplios y distintos en **30 s**, capacidad **1→3 free-to-play** con 2 mejoras (100 y 1.000 monedas; 4.º slot a decidir) y aviso global **Mítico+ agrupado y compacto de 3 s**. Tabla de impacto frente a DEC-027, DEC-028, DEC-029 y código real, plan en 6 fases y 7 puntos para decisión de Zadiel y Jhonn. Verificaciones ejecutadas: todos los enlaces wiki de la nota resueltos y reservas sin solapamiento con ART-018 ni ART-019. No se modificó `game/src`, la place ni hubo gasto de ForgeGUI. Próximo paso: aprobación del equipo (nueva DEC), liberación de ART-018/ART-019 y ejecución por fases."
+
+### DOC-005 — Actualizar el prompt de arranque con el contexto de DOC-004
+
+- **ID:** DOC-005.
+- **Cuenta Claude:** Cuenta A (sesión actual).
+- **Responsable:** Jhonn y Zadiel (DEC-020).
+- **Revisor:** Jhonn y Zadiel (DEC-020).
+- **Área:** Documentación / gobierno / continuidad de sesión.
+- **Prioridad:** Alta.
+- **Estado:** En desarrollo.
+- **Flujo:** directo en `main` (DEC-009).
+- **Fecha de creación:** 2026-12-23.
+
+**Descripción:** encargo del equipo de aplicar al prompt de arranque que Claude leerá en la próxima sesión todo el contexto pendiente, incluyendo la propuesta abierta de DOC-004 (guion/cinemática de arranque, 5 piezas por casa en 30 s, capacidad free-to-play hasta 3 y aviso global Mítico+ compacto de 3 s) y sus puntos de aprobación, manteniendo el orden de conveniencia, la regla de preguntar antes de actuar y el uso de ForgeGUI. También se corrige un residuo de texto al final de este Backlog. No cambia decisiones del juego ni toca código.
+
+**Rutas:** `.claude/PROMPT_DE_ARRANQUE.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
+
+**Criterios de aceptación:**
+
+- [ ] Prompt actualizado con DOC-004 integrado en el orden de pendientes, sin presentar la propuesta como aprobada y con la referencia a su nota.
+- [ ] Se conservan la regla «pregunta antes de actuar», el bloque ForgeGUI y el resto de pendientes ordenados.
+- [ ] Residuo de texto del Backlog corregido y reserva sin solapamiento con ART-018 ni ART-019.
