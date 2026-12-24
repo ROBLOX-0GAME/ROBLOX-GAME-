@@ -1341,7 +1341,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn.
 - **Área:** Arte / efectos / sonido.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** Cancelada (reserva liberada el 2026-12-23 por Jhonn en DOC-006; trabajo pendiente, no completado ni aprobado).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-11-21.
 
@@ -1357,6 +1357,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [ ] Sonidos de §7.2 con permiso y 100 % *Success*.
 - [ ] Contrato de §7.3, revisión de renderizado y tarea DEV para Jhonn.
 
+**Nota de cierre de reserva (2026-12-23, DOC-006):** Jhonn liberó la reserva de ART-018 («Cancelada» en [[ACTIVE_TASKS]]) para desbloquear las rutas de arte. **No se da por terminada ni aprobada**: quedan pendientes la revisión de los bocetos por Jhonn, el contrato de §7.3, los iconos, `vfx_*` y los 14 sonidos nuevos, y su integración con ForgeGUI tras autorizar coste/permisos. Para reanudarla hace falta reservar de nuevo.
+
 ### ART-019 — Renovación visual dopamínica de la lobby, estaciones, plots y feedback en cliente
 
 - **ID:** ART-019.
@@ -1365,7 +1367,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Presentación visual / lobby / interfaz / efectos.
 - **Prioridad:** Alta.
-- **Estado:** En revisión (pendiente de prueba en Play en Studio y aprobación de DEC-032).
+- **Estado:** Cancelada (reserva liberada el 2026-12-23 por Jhonn en DOC-006; DEC-032 sigue como propuesta pendiente de prueba y aprobación).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-12.
 
@@ -1382,6 +1384,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] `python game/tools/build.py` sin errores (27 scripts, 113 `require` verificados; `.rbxlx` generado).
 - [ ] Propuesta DEC-032 aprobada por el equipo y prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).
 
+**Nota de cierre de reserva (2026-12-23, DOC-006):** Jhonn liberó la reserva de ART-019 («Cancelada» en [[ACTIVE_TASKS]]) para desbloquear las rutas de código y documentación. Los 6 scripts siguen en `main` **sin cargar en la place**; **DEC-032 no está aprobada** y la prueba §35 no se ha ejecutado. Zadiel y Jhonn deben decidir si se carga y prueba o se descarta, con nueva reserva.
+
 ### INFRA-009 — Integrar ForgeGUI en los archivos del juego
 
 - **ID:** INFRA-009.
@@ -1390,7 +1394,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Herramientas / recursos / pipeline de assets.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** Completada (reserva liberada el 2026-12-23; alineada con [[ACTIVE_TASKS]]).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-23.
 
