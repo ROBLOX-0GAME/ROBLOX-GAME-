@@ -1,5 +1,7 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
 local K=require(script.Parent.Kit)
-local L=require(game:GetService("ReplicatedStorage").Shared.PlayerLogic)
+local L=require(Shared.PlayerLogic)
 local Hud={}
 local shortcuts={
 	{"backpack","Backpack","B"},{"speed","Bolt","V"},{"rewards","Gift","P"},
@@ -12,7 +14,8 @@ function Hud.new(ctx)
 	dock.AnchorPoint=Vector2.new(1,.5)
 	dock.Position=UDim2.new(1,-11,.5,0)
 	local railScale=K.make("UIScale",dock)
-	K.make("UIListLayout",dock,{Padding=UDim.new(0,10),SortOrder=Enum.SortOrder.LayoutOrder})
+	local touch=game:GetService("UserInputService").TouchEnabled
+	local rail=K.grid(dock,62,62,10)
 	for i,spec in shortcuts do
 		local id,key,letter=table.unpack(spec)
 		local btn=K.icon(dock,key,K.at(0,0),K.at(62,62),true)
@@ -71,9 +74,22 @@ function Hud.new(ctx)
 	local function resize()
 		local v=gui.AbsoluteSize
 		local zoom=ctx.modals.zoom
-		railScale.Scale=math.max(.1,math.min(1.1*zoom,(v.Y-28)/426,v.X/650))
+		local compact=touch and v.Y<560
+		if compact then
+			dock.AnchorPoint=Vector2.new(1,0)
+			dock.Position=UDim2.new(1,-9,0,7)
+			dock.Size=K.at(136,208)
+			rail.FillDirectionMaxCells=2
+			railScale.Scale=math.max(.1,math.min(zoom,(v.Y-107)/206,v.X/820))
+		else
+			dock.AnchorPoint=Vector2.new(1,.5)
+			dock.Position=UDim2.new(1,-11,.5,touch and -55 or 0)
+			dock.Size=K.at(64,426)
+			rail.FillDirectionMaxCells=1
+			railScale.Scale=math.max(.1,math.min(1.1*zoom,(v.Y-(touch and 160 or 28))/426,v.X/520))
+		end
 		scale.Scale=math.max(.1,math.min(zoom,v.X/925,v.Y/480))
-		goalScale.Scale=math.max(.1,math.min(zoom,(v.X-2*(184*scale.Scale+23))/488))
+		goalScale.Scale=math.max(.1,math.min(zoom,(v.X-2*math.max(184*scale.Scale+23,compact and 136*railScale.Scale+16 or 0))/488))
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	resize()

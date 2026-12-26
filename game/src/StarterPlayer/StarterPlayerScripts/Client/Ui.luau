@@ -156,7 +156,6 @@ function Ui.playSound(key)
 	end
 end
 
--- Icono (DEV-014): ImageLabel si hay ID en Config.ICON_IDS
 local function addButtonFeel(item)
 	local scale = new("UIScale", { Scale = 1 })
 	scale.Parent = item

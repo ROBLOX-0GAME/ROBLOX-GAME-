@@ -1,4 +1,5 @@
-local Shared=game:GetService("ReplicatedStorage").Shared
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Tween=game:GetService("TweenService")
 local Data=require(Shared.GameData)
 local Config=require(Shared.Config)

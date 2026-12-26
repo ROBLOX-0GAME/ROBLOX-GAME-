@@ -1,6 +1,8 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Input=game:GetService("UserInputService")
 local player=game:GetService("Players").LocalPlayer
-local Config=require(game:GetService("ReplicatedStorage").Shared.Config)
+local Config=require(Shared.Config)
 local K=require(script.Parent.Kit)
 local Speed={}
 
