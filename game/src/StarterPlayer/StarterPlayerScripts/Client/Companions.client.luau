@@ -15,7 +15,7 @@ local scene = Instance.new("Folder")
 scene.Name = "Relojeria"
 scene.Parent = workspace
 local materials = {m = Enum.Material.Metal, n = Enum.Material.Neon}
-local shapes = {s = Enum.PartType.Ball, c = Enum.PartType.Cylinder, p = Enum.PartType.Cylinder}
+local shapes = {c = Enum.PartType.Cylinder, p = Enum.PartType.Cylinder}
 
 local function part(parent, name, frame, size, color, shape, style)
 	local p = Instance.new("Part")
@@ -26,6 +26,11 @@ local function part(parent, name, frame, size, color, shape, style)
 	p.Size, p.CFrame = size, frame
 	p.Color = Color3.fromHex(color)
 	p.Material = materials[style] or Enum.Material.SmoothPlastic
+	if shape == "s" then
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = p
+	end
 	p.Parent = parent
 end
 
@@ -108,7 +113,7 @@ local function showcase()
 	elseif #display == 0 then
 		for i, id in {"mouse","dragon","hawk"} do
 			local m = model(id,1.1,true)
-			m:PivotTo(base.CFrame * CFrame.new((i-2)*4.25,3.6,-3.3))
+			m:PivotTo(base.CFrame * CFrame.new((i-2)*4.25,4.10,-2.35))
 			table.insert(display,m)
 		end
 	end
