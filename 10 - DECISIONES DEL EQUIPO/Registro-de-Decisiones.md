@@ -398,3 +398,7 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
 - 2026-12-26. Zadiel confirma la revisión de ambos responsables y da luz verde a probar este bloque de DOC-004. Modifica la búsqueda de DEC-024, las mejoras nuevas de DEC-027 y el aviso de DEC-029. En cada reinicio se eligen cinco muebles distintos por casa. El dueño despierta a los 30 s y se avisa a los 20 s. Carga gratuita 1 → 2 → 3 por 100 y 1.000 monedas. Aviso Mítico+ agrupado de tres segundos.
 - Compatibilidad propuesta en ART-030. Se conserva una cuarta plaza ya adquirida. Sin pase nuevo ni cambios en bigBackpack. La narrativa y las recompensas iniciales siguen fuera de esta decisión.
 - DEC-032 autorizada para integración y prueba en Studio. Se permite preparar las mejoras visuales verificadas para una publicación futura con respaldo de rendimiento. No se autoriza publicar, cambiar permisos ni gastar.
+
+#### DEC-034 — Interfaz y recuperación de piezas
+- 2026-12-26. Zadiel indicó agrupar visualmente las pilas por compañero sin cambiar propiedad, permitir el desmontaje confirmado de relojes nuevos con devolución de sus piezas originales y mantener el control de movimiento en la base en unidades reales. No hay cambios en las probabilidades de ruleta, precios ni acceso a zonas.
+- Implementación UI-010 para revisión de Jhonn. Las recetas se conservan al exhibir y retirar. Reutilizar piezas no repite premios de fabricación. La atribución visual por mascota puede cambiar al adquirir otra mascota.

@@ -251,6 +251,7 @@ GameData.Settings = {
 	{ id = "effects", name = "Efectos visuales", kind = "toggle", default = 1 },
 	{ id = "scale", name = "Tamaño de la interfaz", kind = "choice", options = { "Pequeño", "Normal", "Grande" }, default = 2 },
 	-- DEC-024: velocidad al caminar por la base (la barra del botón «Velocidad» del HUD)
+	{ id = "lockSpeed", name = "Fijar velocidad", kind = "toggle", default = 0 },
 	{ id = "runSpeed", name = "Velocidad en la base", kind = "range", min = 16, max = 50, default = 50 },
 }
 

@@ -12,6 +12,7 @@
 local Config = require(script.Parent.Config)
 local GameData = require(script.Parent.GameData)
 
+local Interface = require(script.Parent.InterfaceLogic)
 local PlayerLogic = {}
 
 -- ---------------------------------------------------------------------------
@@ -28,6 +29,7 @@ function PlayerLogic.newData()
 		carriedCoins = 0, -- monedas que trae el botín (DEC-024); se cobran en la base
 		pieces = {}, -- [clave de pieza] = cantidad guardada (DEC-028: Caja, Calibre, Esfera, Manecillas)
 		carriedPieces = {}, -- [clave de pieza] = piezas de reloj robadas que llevas encima
+		recipes = {}, museumRecipes = {}, recovered = {},
 		watches = {}, -- [watchId] = cantidad en inventario
 		museum = {}, -- [watchId] = cantidad exhibida
 		upgrades = {}, -- [upgradeId] = nivel
@@ -136,6 +138,15 @@ function PlayerLogic.reconcile(data)
 		end
 	end
 	data.pieces = pieces
+	data.recipes = Interface.clean(data.recipes,data.watches,PlayerLogic)
+	data.museumRecipes = Interface.clean(data.museumRecipes,data.museum,PlayerLogic)
+	local recovered = {}
+	if type(data.recovered) == "table" then
+		for key,n in data.recovered do
+			if pieces[key] and type(n)=="number" and n>=1 then recovered[key]=math.min(pieces[key],math.floor(n)) end
+		end
+	end
+	data.recovered = recovered
 	data.carriedPieces = {} -- el botín no guardado se pierde al salir
 
 	local upgrades = {}
@@ -820,7 +831,14 @@ function PlayerLogic.craft(data, request)
 		return false, "Ya tienes el máximo de ese reloj.", false
 	end
 	local levelBefore = PlayerLogic.level(data)
+	local reused = 0
 	for key, amount in needed do
+		local n = math.min(amount,data.recovered[key] or 0)
+		reused += n
+		if n>0 then
+			local left=data.recovered[key]-n
+			data.recovered[key]=left>0 and left or nil
+		end
 		data.pieces[key] -= amount
 		if data.pieces[key] <= 0 then
 			data.pieces[key] = nil
@@ -833,17 +851,19 @@ function PlayerLogic.craft(data, request)
 		end
 	end
 	data.watches[info.key] = (data.watches[info.key] or 0) + 1
-	data.xp += info.xp
-	data.stats.crafted += 1
+	Interface.remember(data.recipes,info.key,table.concat(keys,","))
+	local earned = math.floor(info.xp*(#keys-reused)/#keys)
+	data.xp += earned
+	if reused==0 then data.stats.crafted += 1 end
 	local levelAfter = PlayerLogic.level(data)
-	local message = string.format("Armaste: %s (+%d XP)", info.name, info.xp)
+	local message = string.format("Armaste: %s (+%d XP)", info.name, earned)
 	if info.perfect then
-		message = string.format("¡Reloj perfecto! %s (+%d XP)", info.name, info.xp)
+		message = string.format("¡Reloj perfecto! %s (+%d XP)", info.name, earned)
 	end
 	if levelAfter > levelBefore then
 		message ..= string.format(" · ¡Subiste a nivel %d!", levelAfter)
 	end
-	return true, message, levelAfter > levelBefore, info.key
+	return true, message, levelAfter > levelBefore, info.key, earned
 end
 
 -- Elige una pieza al azar. roll es un número en [0, 1).
@@ -964,6 +984,7 @@ function PlayerLogic.buildView(data, now)
 		trainPerSecond = Config.TRAIN_RATE * PlayerLogic.treadmillMultiplier(data),
 		highestZone = PlayerLogic.highestZone(data),
 		watches = table.clone(data.watches),
+		recipes = Interface.nextRecipes(data),
 		museum = table.clone(data.museum),
 		upgrades = table.clone(data.upgrades),
 		pets = table.clone(data.pets),
@@ -1150,6 +1171,30 @@ function PlayerLogic.loseLoot(data)
 end
 
 -- Vende relojes (DEC-028: key es la clave del reloj con su rareza).
+-- El cliente confirma la receta mostrada. Solo se devuelve lo que registró el servidor.
+function PlayerLogic.dismantle(data,request)
+	if type(request)~="string" or #request>40 then return false,"Solicitud inválida." end
+	local index,recipe=request:match("^(%d+):(.+)$")
+	local id=GameData.WatchOrder[tonumber(index) or 0]
+	if not id then return false,"Modelo desconocido." end
+	local keys=string.split(recipe,",")
+	local info=PlayerLogic.assemblePreview(id,keys)
+	if not info then return false,"Receta inválida." end
+	local list=data.recipes[info.key]
+	if not list or list[#list]~=recipe or (data.watches[info.key] or 0)<1 then
+		return false,"Ese reloj ya no está disponible. Revisa la mochila."
+	end
+	if PlayerLogic.freeSpace(data)<#keys then return false,"Necesitas cuatro espacios libres." end
+	Interface.transfer(data.recipes,nil,info.key,1)
+	removeCount(data.watches,info.key,1)
+	for _,key in keys do
+		data.pieces[key]=(data.pieces[key] or 0)+1
+		data.recovered[key]=(data.recovered[key] or 0)+1
+	end
+	if info.watch.needsLegacy then data.parts.legacy=(data.parts.legacy or 0)+1 end
+	return true,"Recuperaste las piezas originales de "..info.watch.name.."."
+end
+
 function PlayerLogic.sell(data, key, amount)
 	local info = PlayerLogic.watchInfo(key)
 	if not info then
@@ -1163,6 +1208,7 @@ function PlayerLogic.sell(data, key, amount)
 		return false, "No tienes suficientes relojes de ese tipo."
 	end
 	local earned = math.floor(info.sell * amount * PlayerLogic.coinMultiplier(data))
+	Interface.transfer(data.recipes,nil,key,amount)
 	removeCount(data.watches, key, amount)
 	data.coins += earned
 	data.stats.sold += amount
@@ -1184,6 +1230,10 @@ function PlayerLogic.sellPiece(data, key, amount)
 	end
 	local earned = math.floor(PlayerLogic.pieceSellValue(key) * amount * PlayerLogic.coinMultiplier(data))
 	removeCount(data.pieces, key, amount)
+	if data.recovered[key] then
+		local left = data.recovered[key]-amount
+		data.recovered[key] = left>0 and left or nil
+	end
 	data.coins += earned
 	data.stats.earned += earned
 	return true, string.format("Vendiste %d × %s (%s) por %s monedas.", amount, info.name, info.rarityName, PlayerLogic.formatBig(earned))
@@ -1259,6 +1309,7 @@ function PlayerLogic.display(data, key)
 	if PlayerLogic.museumCount(data) >= PlayerLogic.museumSlots(data) then
 		return false, "No quedan vitrinas libres. Mejora tu plot o retira un reloj."
 	end
+	Interface.transfer(data.recipes,data.museumRecipes,key,1)
 	removeCount(data.watches, key, 1)
 	data.museum[key] = (data.museum[key] or 0) + 1
 	return true, string.format("%s exhibido en tu plot.", info.name)
@@ -1275,6 +1326,7 @@ function PlayerLogic.withdraw(data, key)
 	if (data.watches[key] or 0) >= Config.MAX_WATCHES_PER_TYPE then
 		return false, "Tu inventario de ese reloj está lleno."
 	end
+	Interface.transfer(data.museumRecipes,data.recipes,key,1)
 	removeCount(data.museum, key, 1)
 	data.watches[key] = (data.watches[key] or 0) + 1
 	return true, string.format("%s retirado de tu plot.", info.name)

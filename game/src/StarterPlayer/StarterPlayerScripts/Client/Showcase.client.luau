@@ -167,7 +167,7 @@ local function present(action,extra)
 					headline.Text=pet and "NUEVA MASCOTA" or (info.perfect and "RELOJ PERFECTO" or "RELOJ ARMADO")
 					headline.TextColor3=tint
 					name.Text=modelName
-					caption.Text=pet and rarity or (rarity.."   ·   +"..info.xp.." XP")
+					caption.Text=pet and rarity or (rarity.."   ·   +"..(extra.xp or info.xp).." XP")
 				end
 				local age=t-.93
 				local pop=math.min(1,age/.39)

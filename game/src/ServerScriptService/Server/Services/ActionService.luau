@@ -48,9 +48,9 @@ local ACTIONS = {
 	craft = {
 		plotPart = "workshop",
 		run = function(data, id)
-			local ok, message, _, key = PlayerLogic.craft(data, id)
+			local ok, message, _, key, xp = PlayerLogic.craft(data, id)
 			if not ok then return false, message end
-			return true, message, {watchKey = key}
+			return true, message, {watchKey = key, xp = xp}
 		end,
 	},
 	sell = {
@@ -154,8 +154,16 @@ local ACTIONS = {
 			return PlayerLogic.spinWheel(data, os.time(), random:NextNumber())
 		end,
 	},
+	dismantle = {
+		run = function(data,id) return PlayerLogic.dismantle(data,id) end,
+	},
 	setSetting = {
 		run = function(data, id, value)
+			if id=="runSpeed" then
+				if type(value)~="number" or value~=value or math.abs(value)==math.huge then return false,"Velocidad inválida." end
+				if data.settings.lockSpeed==1 then return false,"Desactiva Fijar velocidad primero." end
+				value=math.clamp(math.round(value),Config.BASE_WALKSPEED,math.max(Config.BASE_WALKSPEED,math.floor(math.min(PlayerLogic.walkSpeed(data),Config.LOBBY_MAX_WALKSPEED))))
+			end
 			return PlayerLogic.setSetting(data, id, value)
 		end,
 	},
