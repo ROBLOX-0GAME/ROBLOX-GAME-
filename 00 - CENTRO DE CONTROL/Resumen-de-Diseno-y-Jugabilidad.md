@@ -71,18 +71,18 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 
 ## 4. Sistemas, reglas y economía
 
-| Sistema | Regla vigente | Estado |
-|---|---|---|
-| Rarezas | **12**: Común → Atemporal (Mítico+ dispara aviso global) | DEC-028 aprobada |
-| Piezas | 4 clases × 18 relojes; 7 piezas antiguas solo durante el Cronómetro | DEC-028/031 aprobadas |
-| Mejoras con monedas | Vitrinas (4→12, 8 niveles) y Carga (1→4, 3 niveles); 100 y ×10; sin mejoras de velocidad, salto ni suerte | DEC-027 aprobada |
-| Entrenamiento | 30 niveles de caminadora ×2, calibrados con el mejor reloj (1.500T–1.950T) | DEC-027 aprobada |
-| Mascotas | Bonus de velocidad y monedas extra (¼ de su bonus de velocidad); 9 tipos + Mascota Suprema | DEC-027 aprobada |
-| Monetización | 15 pases (6 básicos + Dinero ×2 + 9 de entrenamiento ×2–×512) y 7 productos; IDs reales en `Config` | DEC-023 decidida por Jhonn, en revisión de Zadiel; DEC-030 aprobada |
-| VIP / offline | VIP: premios ×1,43, etiqueta `[VIP]` dorada, offline 8 h; todos: offline 4 h al 50 % | DEC-030 aprobada |
-| Persistencia | DataStore `BuildAWatch_PlayerData_v1` con bloqueo de sesión, autoguardado y recibos de compra | Implementado; **falta activar API Services en Studio** |
-| Seguridad / red | El servidor decide todo; remotos `State`, `Notify`, `OpenPanel`, `Action`, `Sound`, `Announce`; límite de peticiones | Implementado |
-| Controles | Teclado, mando y táctil; HUD con `UIScale`, ajuste «Efectos visuales» y panel plegable | Implementado |
+| Sistema             | Regla vigente                                                                                                        | Estado                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Rarezas             | **12**: Común → Atemporal (Mítico+ dispara aviso global)                                                             | DEC-028 aprobada                                                    |
+| Piezas              | 4 clases × 18 relojes; 7 piezas antiguas solo durante el Cronómetro                                                  | DEC-028/031 aprobadas                                               |
+| Mejoras con monedas | Vitrinas (4→12, 8 niveles) y Carga (1→4, 3 niveles); 100 y ×10; sin mejoras de velocidad, salto ni suerte            | DEC-027 aprobada                                                    |
+| Entrenamiento       | 30 niveles de caminadora ×2, calibrados con el mejor reloj (1.500T–1.950T)                                           | DEC-027 aprobada                                                    |
+| Mascotas            | Bonus de velocidad y monedas extra (¼ de su bonus de velocidad); 9 tipos + Mascota Suprema                           | DEC-027 aprobada                                                    |
+| Monetización        | 15 pases (6 básicos + Dinero ×2 + 9 de entrenamiento ×2–×512) y 7 productos; IDs reales en `Config`                  | DEC-023 decidida por Jhonn, en revisión de Zadiel; DEC-030 aprobada |
+| VIP / offline       | VIP: premios ×1,43, etiqueta `[VIP]` dorada, offline 8 h; todos: offline 4 h al 50 %                                 | DEC-030 aprobada                                                    |
+| Persistencia        | DataStore `BuildAWatch_PlayerData_v1` con bloqueo de sesión, autoguardado y recibos de compra                        | Implementado; **falta activar API Services en Studio**              |
+| Seguridad / red     | El servidor decide todo; remotos `State`, `Notify`, `OpenPanel`, `Action`, `Sound`, `Announce`; límite de peticiones | Implementado                                                        |
+| Controles           | Teclado, mando y táctil; HUD con `UIScale`, ajuste «Efectos visuales» y panel plegable                               | Implementado                                                        |
 
 **ForgeGUI** (INFRA-009) se usa para generar/preparar assets nuevos **respetando** este contrato (`pz_<reloj>_<clase>`, `mdl_reloj_*`, presupuesto de triángulos, permisos `Use` de audio). Ver [[ForgeGUI]] y `.claude/forgegui-setup.md`; nunca gastar créditos ni publicar sin OK de Zadiel y Jhonn.
 
