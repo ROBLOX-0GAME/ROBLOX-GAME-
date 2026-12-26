@@ -216,7 +216,16 @@ local function spawnSpot(house, spot)
 	item.Parent = house.model
 	if isPiece then
 		local info = PlayerLogic.pieceInfo(key)
-		AssetLibrary.dress(item, string.format("pz_%s_%s", info.watchId, info.classId)) -- arte (ART-018)
+		local model = AssetLibrary.dress(item, string.format("pz_%s_%s", info.watchId, info.classId), {
+			facing = spot.container.CFrame.LookVector,
+		})
+		if model and model:IsA("Model") then
+			local _,size = model:GetBoundingBox()
+			local scale = 1.58 / math.max(size.X,size.Y,size.Z,.01)
+			model:ScaleTo(model:GetScale()*math.clamp(scale,.8,3))
+			local center = model:GetBoundingBox()
+			model:PivotTo(model:GetPivot() + (item.Position - center.Position))
+		end
 	else
 		AssetLibrary.dress(item, AssetLibrary.PART_ASSETS[partId]) -- arte (DEV-014)
 	end

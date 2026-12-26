@@ -510,9 +510,17 @@ local function updateOwnership()
 	for _, other in Players:GetPlayers() do
 		local pets = other.Character and other.Character:FindFirstChild("Mascotas")
 		if pets then
-			for _, gui in pets:GetDescendants() do
-				if gui:IsA("BillboardGui") then
-					gui.Enabled = other == player
+			local seen = {}
+			for _, ball in pets:GetChildren() do
+				local gui = ball:FindFirstChildWhichIsA("BillboardGui")
+				if gui then
+					local name = ball.Name
+					gui.Enabled = other == player and not seen[name] and not player:GetAttribute("HouseWakeAt")
+					if gui.Enabled then
+						seen[name] = true
+						gui.Size = UDim2.fromOffset(108,20)
+						gui.StudsOffset = Vector3.new(0,2.05,0)
+					end
 				end
 			end
 		end

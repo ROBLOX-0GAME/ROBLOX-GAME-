@@ -135,9 +135,10 @@ local function makeSign(parent, title, subtitle, height, maxDistance, iconId, ac
 	local accent = accentColor or SIGN_SUBTEXT
 	local billboard = Instance.new("BillboardGui")
 	billboard.Name = "Cartel"
-	billboard.Size = UDim2.fromOffset(270, 78)
+	local compact = parent.Name=="CartelBase" or parent.Name=="Mostrador" or parent.Name=="Puerta"
+	billboard.Size = compact and UDim2.fromOffset(168,48) or UDim2.fromOffset(218,62)
 	billboard.StudsOffset = Vector3.new(0, height, 0)
-	billboard.MaxDistance = maxDistance or 140
+	billboard.MaxDistance = compact and math.min(maxDistance or 40,40) or maxDistance or 140
 	billboard.LightInfluence = 0 -- se lee igual de día, de noche y con sombras
 	billboard.Parent = parent
 
@@ -174,7 +175,7 @@ local function makeSign(parent, title, subtitle, height, maxDistance, iconId, ac
 	if iconId and iconId ~= 0 then
 		local iconBg = Instance.new("Frame")
 		iconBg.Name = "FondoIcono"
-		iconBg.Size = UDim2.fromScale(0.24, 0.88)
+		iconBg.Size = UDim2.fromScale(0.88, 0.88)
 		iconBg.SizeConstraint = Enum.SizeConstraint.RelativeYY
 		iconBg.Position = UDim2.fromScale(0, 0.06)
 		iconBg.BackgroundColor3 = Color3.fromRGB(34, 40, 58)
@@ -192,7 +193,7 @@ local function makeSign(parent, title, subtitle, height, maxDistance, iconId, ac
 		icon.Size = UDim2.fromScale(0.84, 0.84)
 		icon.Position = UDim2.fromScale(0.08, 0.08)
 		icon.Parent = iconBg
-		textLeft = 0.27
+		textLeft = 0.26
 	end
 
 	local titleLabel = Instance.new("TextLabel")

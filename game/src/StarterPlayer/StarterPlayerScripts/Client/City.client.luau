@@ -49,11 +49,34 @@ local function part(parent,kind,tone,size,frame,color)
 	return p
 end
 
+-- Cuatro esferas sincronizadas con la hora UTC del servidor, sin replicar piezas.
+local hands={}
+local function tickClock()
+	local now=workspace:GetServerTimeNow()
+	for hand,v in hands do
+		if not hand.Parent then hands[hand]=nil continue end
+		local angle=(now%v.period)*math.pi*2/v.period
+		hand.CFrame=v.center*R(0,0,angle)*C(0,v.offset,0)*R(0,0,math.pi/2)
+	end
+end
+task.spawn(function()
+	while script.Parent do
+		tickClock()
+		task.wait(script.Parent:GetAttribute("ReducirDetalle") and 1 or .25)
+	end
+end)
+
 local function draw(parent,key,frame,tint,scale)
 	scale = scale or 1
 	for _,row in catalog.models[key] do
 		local kind,tone,x,y,z,w,h,d,a = table.unpack(row)
-		part(parent,kind,tone,V(w,h,d)*scale,frame*C(x*scale,y*scale,z*scale)*R(0,0,math.rad(a)),tint)
+		local obj=part(parent,kind,tone,V(w,h,d)*scale,frame*C(x*scale,y*scale,z*scale)*R(0,0,math.rad(a)),tint)
+		if key=="tower" and kind=="quill" and tone=="gold" then
+			local minute=x>0
+			obj.Name=minute and "Minutero" or "Horario"
+			obj.Size=V(minute and 3.12 or 2.2,minute and .26 or .4,.13)
+			hands[obj]={center=frame*C(0,18.68,minute and -5.69 or -5.53),offset=minute and 1.28 or .83,period=minute and 3600 or 43200}
+		end
 	end
 end
 

@@ -244,9 +244,25 @@ local function hide(p, state)
 end
 
 local function refresh()
-	local folder = player.Character and player.Character:FindFirstChild("Mascotas")
+	local visible={}
+	local mine=player.Character and player.Character:FindFirstChild("Mascotas")
+	if mine then visible[mine]=true end
+	local camera=workspace.CurrentCamera
+	if camera and not script.Parent:GetAttribute("ReducirDetalle") then
+		local nearby={}
+		for _,other in game:GetService("Players"):GetPlayers() do
+			if other==player or not other.Character then continue end
+			local pets=other.Character:FindFirstChild("Mascotas")
+			local root=other.Character:FindFirstChild("HumanoidRootPart")
+			if not root or not pets then continue end
+			local distance=(root.Position-camera.CFrame.Position).Magnitude
+			if distance<55 then table.insert(nearby,{pets,distance}) end
+		end
+		table.sort(nearby,function(a,b) return a[2]<b[2] end)
+		for i=1,math.min(#nearby,2) do visible[nearby[i][1]]=true end
+	end
 	for ball, state in followers do
-		if not folder or ball.Parent ~= folder then
+		if not visible[ball.Parent] then
 			state.connection:Disconnect()
 			for p, old in state.previous do
 				if p.Parent then p.LocalTransparencyModifier = old end
@@ -255,17 +271,18 @@ local function refresh()
 			followers[ball] = nil
 		end
 	end
-	if not folder then return end
+	for folder in visible do
 	for _, ball in folder:GetChildren() do
 		local id = ids[ball.Name]
 		if id and ball:IsA("BasePart") and not followers[ball] then
-			local visual, trails, hinges = model(id,.95,false)
+			local visual, trails, hinges = model(id,folder==mine and .95 or .82,false)
 			local state = {visual = visual, trails = trails, hinges = hinges, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
 			state.visual:PivotTo(ball.CFrame)
 			hide(ball,state)
 			for _, p in ball:GetDescendants() do hide(p,state) end
 			state.connection = ball.DescendantAdded:Connect(function(p) hide(p,state) end)
 			followers[ball] = state
+		end
 		end
 	end
 end
@@ -309,7 +326,8 @@ run.PreRender:Connect(function(dt)
 			local delta = ball.Position - state.last
 			state.last = ball.Position
 			local jump = delta.Magnitude > 12
-			local moving = not script.Parent:GetAttribute("SinEfectos") and not script.Parent:GetAttribute("ReducirDetalle") and not jump and Vector3.new(delta.X,0,delta.Z).Magnitude > 3*dt
+			local quiet = script.Parent:GetAttribute("SinEfectos") or script.Parent:GetAttribute("ReducirDetalle")
+			local moving = not quiet and not jump and Vector3.new(delta.X,0,delta.Z).Magnitude > 3*dt
 			for _, trail in state.trails do
 				if jump then trail:Clear() end
 				if moving ~= trail.Enabled then trail.Enabled = moving end
@@ -320,6 +338,13 @@ run.PreRender:Connect(function(dt)
 			state.spin = ((state.spin or 0)+dt*(moving and 1.8 or .8)) % (2*math.pi)
 			local pose = ball.CFrame * CFrame.new(0,lift,0) * CFrame.Angles(0,0,bank)
 			state.visual:PivotTo(pose)
+			if state.quiet ~= quiet then
+				state.quiet=quiet
+				for _,emitter in state.visual:GetDescendants() do
+					if emitter:IsA("ParticleEmitter") then emitter.Enabled=not quiet end
+				end
+			end
+			if quiet then continue end
 			for _,h in state.hinges do
 				local motion
 				if h.wing then
