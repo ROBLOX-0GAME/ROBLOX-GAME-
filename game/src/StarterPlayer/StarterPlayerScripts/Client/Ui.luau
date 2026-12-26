@@ -1717,6 +1717,7 @@ function Ui.init(remote)
 		return properties
 	end
 	ContextActionService:BindAction("AbrirMochila", function(_, inputState)
+		if UserInputService:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
 		if inputState == Enum.UserInputState.Begin then
 			toggleBackpack()
 		end
@@ -1739,7 +1740,8 @@ function Ui.init(remote)
 	for keyCode in shortcuts do
 		table.insert(keys, keyCode)
 	end
-	ContextActionService:BindAction("AtajosHud", function(_, inputState, input)
+	ContextActionService:BindActionAtPriority("AtajosHud", function(_, inputState, input)
+		if UserInputService:GetFocusedTextBox() then return Enum.ContextActionResult.Pass end
 		local isDPad = input.KeyCode.Name:sub(1, 4) == "DPad"
 		if isDPad and openPanelId then
 			return Enum.ContextActionResult.Pass
@@ -1748,7 +1750,7 @@ function Ui.init(remote)
 			togglePanel(shortcuts[input.KeyCode])
 		end
 		return Enum.ContextActionResult.Sink
-	end, false, table.unpack(keys))
+	end, false, Enum.ContextActionPriority.High.Value+1, table.unpack(keys))
 	watchDistance()
 end
 

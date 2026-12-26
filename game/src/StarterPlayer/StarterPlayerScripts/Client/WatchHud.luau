@@ -97,6 +97,12 @@ function Hud.new(ctx)
 		end
 		self.badges.rewards.Visible=pending
 		self.badges.spin.Visible=s.spin.canFree or s.spin.extra>0
+		if self.spinDay~=os.date("!%Y%j") then
+			self.spinDay=os.date("!%Y%j")
+			task.delay(s.spin.untilTomorrow,function()
+				if self.badges.spin.Parent then self.badges.spin.Visible=true end
+			end)
+		end
 		self.badges.backpack.Visible=s.freeSpace==0 or next(s.capsules)~=nil
 	end
 	return self

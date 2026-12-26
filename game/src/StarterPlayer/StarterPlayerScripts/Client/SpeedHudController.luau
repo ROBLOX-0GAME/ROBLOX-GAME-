@@ -83,7 +83,7 @@ function Speed.new(ctx)
 	task.spawn(function()
 		while bar.Parent do
 			local h=player.Character and player.Character:FindFirstChildOfClass("Humanoid")
-			actual.Text=string.format("%.1f /s",h and h.WalkSpeed or current)
+			actual.Text=string.format("%.1f u/s",h and h.WalkSpeed or current)
 			task.wait(.25)
 		end
 	end)

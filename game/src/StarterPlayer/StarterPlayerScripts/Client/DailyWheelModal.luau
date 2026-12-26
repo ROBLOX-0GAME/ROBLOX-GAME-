@@ -56,7 +56,10 @@ function Wheel.new(ctx)
 	end
 	function self:update(state)
 		self.data=state.spin
-		self.resetAt=os.time()+state.spin.untilTomorrow
+		if self.data~=self.previous then
+			self.resetAt=os.time()+state.spin.untilTomorrow
+			self.previous=self.data
+		end
 		refresh()
 	end
 	spin.Activated:Connect(function()

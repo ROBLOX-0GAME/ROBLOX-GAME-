@@ -63,7 +63,7 @@ function Bag.new(ctx)
 				K.text(b,pet and pet.name or "Inventario común",54,2,226,42,18,K.gold,true)
 				K.text(b,pet and pet.rarity or "",285,2,125,42,15,K.muted)
 				K.text(b,pet and string.format("×%.2f",1+s.petBonuses[id]) or "",420,2,96,42,17,K.teal)
-				K.text(b,#group.keys.." tipos",531,2,172,42,15)
+				K.text(b,#group.keys..(#group.keys==1 and " tipo" or " tipos"),531,2,172,42,15)
 				K.text(b,self.fold[id] and "+" or "−",728,2,44,42,23,K.gold)
 				if self.fold[id] or #group.keys==0 then continue end
 				local g=grid(#group.keys)

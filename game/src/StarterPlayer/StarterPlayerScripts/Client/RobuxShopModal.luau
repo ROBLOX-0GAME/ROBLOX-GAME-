@@ -28,7 +28,7 @@ function Shop.new(ctx)
 	purchase(hero,"supremePet",true,14,303,184)
 	local pages={}
 	for i,name in {"Pases","Productos","Mascotas"} do
-		pages[i]=K.frame(box,name,246,117,594,360)
+		pages[i]=K.frame(box,name.."Panel",246,117,594,360)
 	end
 	self.choose=K.tabs(box,{"Pases","Productos","Mascotas"},20,68,818,function(index)
 		for i,page in pages do page.Visible=i==index end

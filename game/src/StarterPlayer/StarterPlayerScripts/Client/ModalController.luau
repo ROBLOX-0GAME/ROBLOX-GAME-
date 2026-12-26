@@ -10,7 +10,13 @@ function Controller.new(gui,close)
 	local shade=K.make("TextButton",gui,{Name="FondoModal",Text="",BackgroundColor3=Color3.fromHex("030913"),
 		Size=K.fill,BorderSizePixel=0,Visible=false,Selectable=false,AutoButtonColor=false,ZIndex=30})
 	self.shade=shade
-	shade.Activated:Connect(close)
+	shade.Activated:Connect(function(input)
+		local w=self.current
+		if not w then return end
+		local delta=Vector2.new(input.Position.X,input.Position.Y)-w.box.AbsolutePosition
+		local size=w.box.AbsoluteSize
+		if delta.X<0 or delta.Y<0 or delta.X>size.X or delta.Y>size.Y then close() end
+	end)
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() self:resize() end)
 	GuiService.MenuOpened:Connect(function() if self.current then close() end end)
 	Context:BindActionAtPriority("CerrarVentana",function(_,phase)
@@ -80,7 +86,8 @@ function Controller:show(id)
 	self.motion:Play()
 	self.fade:Play()
 	if Input.GamepadEnabled then
-		GuiService.SelectedObject=w.box:FindFirstChild("Girar",true) or w.close
+		local button=w.box:FindFirstChild("Girar",true)
+		GuiService.SelectedObject=button and button.Selectable and button or w.close
 	end
 end
 return Controller
