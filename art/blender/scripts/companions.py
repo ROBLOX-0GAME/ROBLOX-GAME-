@@ -254,7 +254,9 @@ scene.collection.objects.link(group)
 group.location=(19,0,0)
 navy,blue,rim='122044','203B68','F7BC52'
 piece('Panel',navy,0,0,-4.66,13.9,4.82,.17,shape='soft')
-piece('Terciopelo',navy,0,1.98,-1.6,13.9,7.8,.16)
+piece('Terciopelo',navy,0,2.74,-1.6,14.8,9.2,.16)
+piece('Repisa',blue,0,2.77,-3.18,13.95,.18,3.45)
+piece('Labio',rim,0,2.76,-4.92,13.96,.12,.075)
 for y,c,h in [(-2.18,rim,.12),(-1.97,blue,.19),(2.05,rim,.085),(2.28,blue,.29),(2.52,rim,.15)]:
     piece('Moldura',c,0,y,-4.81,13.97,h,.19)
 for s in (-1,1):
@@ -276,11 +278,11 @@ for s in (-1,1):
 for j in (-1,0,1):
     x=j*4.25
     piece('Medallón',blue,x,3.98,-1.72,3.75,3.75,.08,shape='c')
-    piece('Roseta',brass,x,3.98,-1.79,3.47,3.47,.07,shape='gear')
+    piece('Roseta','D89741',x,3.98,-1.79,3.47,3.47,.07,shape='gear')
     piece('Cielo',navy,x,3.98,-1.86,2.97,2.97,.08,shape='c')
     for side in (-1,1):
         piece('Estrella',milk,x+side*1.24,4.42,-1.95,.095,.25,.06,shape='gem',style='n')
-piece('Caja',gold,0,0,-4.93,3.55,3.55,.18,shape='gear')
+piece('Corona dentada',gold,0,0,-4.93,3.55,3.55,.18,shape='gear')
 for z,c,r in [(-5.01,rim,2.97),(-5.09,blue,2.75),(-5.15,navy,2.21)]:
     piece('Reloj',c,0,0,z,r,r,.12,shape='c')
 for i in range(12):
@@ -288,7 +290,8 @@ for i in range(12):
     piece('Marca',milk,1.21*sin(a),1.21*cos(a),-5.19,.072,.2,.045,-30*i)
 for s in (-1,1):
     piece('Minutero',gold,.34*s,.27,-5.24,.107,.99,.085,-52*s)
-piece('Eje',ice,0,0,-5.32,.38,.38,.16,shape='gem',style='n')
+piece('Segundero',ice,0,.42,-5.30,.035,1.23,.035,style='n')
+piece('Eje',ice,0,0,-5.36,.38,.38,.16,shape='gem',style='n')
 
 def aim(obj):
     obj.rotation_euler=(Vector((0,0,.2))-obj.location).to_track_quat('-Z','Y').to_euler()
