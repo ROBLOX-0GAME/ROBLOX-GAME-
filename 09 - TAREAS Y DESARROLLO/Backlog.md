@@ -1528,3 +1528,11 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Aceptación** Escena editable en Blender y previsualización con torre, caja de ART-020, guía animado y señal hacia la salida. Propuesta para [[Propuesta-Arranque-y-Casas]], sin cambiar el juego.
 
 **Resultado** Blender 5.3 abrió la escena autónoma de 427 objetos. Render PNG y MP4 de 148 cuadros a 12 fps, con lectura de los cuadros 1, 76 y 148 del vídeo. Recogida simulada, sin audio ni integración en Studio. Diseño y tiempos sujetos a revisión.
+
+### ART-022 — Integrar la plaza del legado en Studio y retirar Corte Lunar
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
+- **Estado** En desarrollo
+- **Rutas** game/src/StarterPlayer/StarterPlayerScripts/Client/Intro.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/LegacyScene.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/LegacyGeometry.luau · art/blender/scripts/export_legacy.py · 06 - INTERFAZ Y EXPERIENCIA/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md
+- **Studio** Place 84500108687089, StarterPlayer.StarterPlayerScripts.CorteLunar y Client.{Intro,LegacyScene,LegacyGeometry}.
+- **Aceptación** Retirar la animación anterior, mostrar ART-021 en Studio con salida y repetición, verificar en Play y conservar el flujo de entrega sin publicar ni aprobar DOC-004.
