@@ -1509,3 +1509,11 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] `.claude/PROMPT_DE_ARRANQUE.md` actualizado para reflejar que no hay reservas bloqueantes y que el estado de la documentación ya está al día.
 
 **Resultado (2026-12-23):** por encargo explícito de Jhonn, **ART-018 y ART-019 pasaron a «Cancelada»** en [[ACTIVE_TASKS]]: sus rutas quedan libres, sin dar por completado ni aprobado el trabajo pendiente (bocetos, contrato §7.3, iconos, `vfx_*` y 14 sonidos; carga de los 6 scripts en Studio, prueba §35 y DEC-032). Se corrigió además el estado desalineado de INFRA-009 en el Backlog. Actualizados [[Estado-del-Proyecto]] (foto al 2026-12-23: versión 37, 27 scripts, 12 zonas, 53/53 en v35), [[Dashboard]], [[Resumen-de-Diseno-y-Jugabilidad]] (orden real `claimLegacy` → `introDone` → tutorial y DOC-004 como propuesta), `game/README.md`, [[Registro-de-Decisiones]] §5 (propuestas abiertas, sin aprobar nada), [[Plan-de-Pruebas]] §36, [[Pipeline-de-Arte]] §10, memorias de área de 05, 06 y 12, [[Changelog]] §33–34 y `.claude/PROMPT_DE_ARRANQUE.md` (DOC-006). Verificaciones ejecutadas: todos los enlaces wiki de los 14 archivos resueltos, `check_file_reservations.py` sin reservas bloqueantes ni solapamientos y `python game/tools/build.py --check` (27 scripts, 113 `require`, sin errores; 1 aviso preexistente en `Intro.luau:33`). **No** se modificó `game/src`, la place ni se ejecutaron pruebas en Studio/Play; no se aprobaron DEC-025, DEC-032, DEC-023 ni DOC-004. Próximo paso: que Zadiel y Jhonn decidan ART-019/DEC-032 y los 7 puntos de DOC-004, y abran tarea con nueva reserva para continuar.
+
+### ART-020 — Prototipo visual de la caja del legado
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
+- **Estado** En desarrollo
+- **Objetivo** Explorar en Blender los planos B y C de [[Propuesta-Arranque-y-Casas]] §1.3 con consulta gratuita a ForgeGUI. Sin aprobar DOC-004 ni integrar en Studio.
+- **Rutas** art/blender/fuentes/CajaLegado.blend · art/referencias/CajaLegado.png · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md
+- **Aceptación** Escena editable con tapa articulada, pieza de Herencia visible y render para revisión.
