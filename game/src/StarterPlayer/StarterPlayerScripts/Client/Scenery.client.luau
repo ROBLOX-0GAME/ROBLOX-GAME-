@@ -2,7 +2,8 @@
 local run = game:GetService("RunService")
 if not run:IsStudio() then return end
 local tags = game:GetService("CollectionService")
-local Shared = game:GetService("ReplicatedStorage"):WaitForChild("Shared")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
 local data = require(Shared:WaitForChild("GameData"))
 local map = workspace:WaitForChild("Mapa")
 local zones = map:WaitForChild("Zonas")

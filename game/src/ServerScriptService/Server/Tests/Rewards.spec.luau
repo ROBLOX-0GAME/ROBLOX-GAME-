@@ -1,5 +1,6 @@
 -- ART-029. Datos de prueba aislados. No se escriben perfiles ni se simulan recibos.
-local shared = game:GetService("ReplicatedStorage").Shared
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local shared = ReplicatedStorage.Shared
 local logic = require(shared.PlayerLogic)
 local data = require(shared.GameData)
 local config = require(shared.Config)
@@ -47,9 +48,36 @@ return function(t)
 			end
 			local info=logic.assemblePreview(id,keys)
 			t.ok(info and info.perfect,id)
-			local ok=logic.craft(d,i..":"..table.concat(keys,","))
+			local ok,_,_,key=logic.craft(d,i..":"..table.concat(keys,","))
 			t.ok(ok,id)
+			t.eq(key,info.key,"clave confirmada")
 			t.eq(d.watches[info.key],1,"reloj entregado")
 		end
+	end)
+	t.test("El perfil conserva premios y descarta el botín en tránsito",function()
+		local http=game:GetService("HttpService")
+		local d=logic.newData()
+		local key=logic.watchKey("pocket",4,0)
+		d.watches[key]=2
+		d.pets.mouse=3
+		d.equipped.mouse=3
+		d.capsules.gold=1
+		d.carriedCoins=325
+		d.carried[logic.pieceKey("pocket",1,4)]=1
+		local restored=logic.reconcile(http:JSONDecode(http:JSONEncode(d)))
+		t.eq(restored.watches[key],2,"relojes")
+		t.eq(restored.equipped.mouse,math.min(config.MAX_EQUIPPED_PETS,3),"equipadas")
+		t.eq(restored.capsules.gold,1,"cápsulas")
+		t.eq(restored.carriedCoins,0,"monedas en tránsito")
+		t.eq(next(restored.carried),nil,"botín en tránsito")
+	end)
+	t.test("Sin piezas no se presenta un reloj",function()
+		local d=logic.newData()
+		local keys={}
+		for slot=1,4 do keys[slot]=logic.pieceKey("pocket",slot,1) end
+		local ok,_,_,key=logic.craft(d,data.WatchIndex.pocket..":"..table.concat(keys,","))
+		t.eq(ok,false,"falta el inventario")
+		t.eq(key,nil,"clave ausente")
+		t.eq(next(d.watches),nil,"sin entrega")
 	end)
 end

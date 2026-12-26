@@ -843,7 +843,7 @@ function PlayerLogic.craft(data, request)
 	if levelAfter > levelBefore then
 		message ..= string.format(" · ¡Subiste a nivel %d!", levelAfter)
 	end
-	return true, message, levelAfter > levelBefore
+	return true, message, levelAfter > levelBefore, info.key
 end
 
 -- Elige una pieza al azar. roll es un número en [0, 1).

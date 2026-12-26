@@ -2,7 +2,8 @@
 local run = game:GetService("RunService")
 if not run:IsStudio() then return end
 local gui = game.Players.LocalPlayer:WaitForChild("PlayerGui")
-local shared = game.ReplicatedStorage:WaitForChild("Shared")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local shared = ReplicatedStorage:WaitForChild("Shared")
 local data = require(shared:WaitForChild("GameData"))
 local logic = require(shared:WaitForChild("PlayerLogic"))
 local assets = require(shared:WaitForChild("AssetLibrary"))
@@ -127,7 +128,7 @@ local function present(action,extra)
 			first,second,lock=rig(view,"gear",tint),rig(view,"gear",tint),rig(view,"rotor",tint)
 		end
 		local reward=pet and factory:Invoke(extra.petId) or watchModel(info.id,view,tint)
-		reward.Parent=nil
+		reward.Parent=screen
 		local stars={}
 		for j=1,12+math.min(level,10) do
 			stars[j]=new("Frame",stage,{AnchorPoint=Vector2.new(.5,.5),Rotation=45,
@@ -156,7 +157,12 @@ local function present(action,extra)
 					shown=true
 					first:Destroy() second:Destroy() lock:Destroy()
 					reward.Parent=view
-					dial:Destroy()
+					for _,face in dial:GetChildren() do
+						if face:IsA("BasePart") then
+							face.Color=tint:Lerp(palette.ink,.74)
+							face.Transparency=.28
+						end
+					end
 					headline.Text=pet and "NUEVA MASCOTA" or (info.perfect and "RELOJ PERFECTO" or "RELOJ ARMADO")
 					headline.TextColor3=tint
 					name.Text=modelName

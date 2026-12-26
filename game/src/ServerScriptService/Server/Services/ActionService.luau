@@ -48,12 +48,9 @@ local ACTIONS = {
 	craft = {
 		plotPart = "workshop",
 		run = function(data, id)
-			local ok, message = PlayerLogic.craft(data, id)
+			local ok, message, _, key = PlayerLogic.craft(data, id)
 			if not ok then return false, message end
-			local index, list = id:match("^(%d+):(.+)$")
-			local target = GameData.WatchOrder[tonumber(index)]
-			local info = PlayerLogic.assemblePreview(target, string.split(list, ","))
-			return true, message, {watchKey = info.key}
+			return true, message, {watchKey = key}
 		end,
 	},
 	sell = {

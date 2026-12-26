@@ -1,4 +1,5 @@
-local L = require(game:GetService("ReplicatedStorage").Shared.PlayerLogic)
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local L = require(ReplicatedStorage.Shared.PlayerLogic)
 
 return function(t)
 	local key = L.pieceKey("royal", 2, 4)
