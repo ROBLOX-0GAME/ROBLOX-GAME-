@@ -1597,5 +1597,5 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Estado** En desarrollo
-- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/world_finish.py · art/blender/fuentes/CiudadRelojera.blend · art/referencias/CiudadRelojera.png · game/src/StarterPlayer/StarterPlayerScripts/Client/City.client.luau
+- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/world_finish.py · art/blender/fuentes/CiudadRelojera.blend · art/referencias/CiudadRelojera.png · game/src/StarterPlayer/StarterPlayerScripts/Client/City.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau
 - **Objetivo** Unificar plaza, estaciones, talleres, casas, accesos a las doce zonas y menús con la estética de relojería. Probar en PC y móvil simulado sin modificar reglas ni publicar.
