@@ -1592,3 +1592,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Integrar mallas de Blender en las nueve mascotas con EditableMesh. Verificar siluetas, estelas, vitrina y alternativa sin acceso a mallas.
 
 **Resultado** Siete mallas compartidas de Blender, nueve mascotas, mostrador y reloj con segundero. Pruebas locales de seguimiento y respaldo 9/9. En iPhone 17 Pro simulado se observaron seis estelas con tres mascotas de prueba. Sin publicar, pendiente revisión de Zadiel y Jhonn.
+
+### ART-028 — Ciudad relojera
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/world_finish.py · art/blender/fuentes/CiudadRelojera.blend · art/referencias/CiudadRelojera.png · game/src/StarterPlayer/StarterPlayerScripts/Client/City.client.luau
+- **Objetivo** Unificar plaza, estaciones, talleres, casas, accesos a las doce zonas y menús con la estética de relojería. Probar en PC y móvil simulado sin modificar reglas ni publicar.
