@@ -1565,3 +1565,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Comprobar en Studio el saldo y la mochila tras entregar, perder y volver a recoger botín. Añadir pruebas de regresión a RunTests y registrar resultados en el plan de pruebas.
 
 **Resultado** 55 pruebas correctas y cero fallidas. Ver [[Plan-de-Pruebas]] §40. Sin cambios de mecánicas.
+
+### ART-025 — Mascotas de relojería
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/companions.py · art/blender/fuentes/MascotasRelojeras.blend · art/referencias/MascotasRelojeras.png · game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau
+- **Objetivo** Presentar las nueve mascotas existentes en Blender y probar su apariencia en Studio según las cinco referencias de c458abc. Conservar nombres, rarezas, equipamiento y bonificaciones.
