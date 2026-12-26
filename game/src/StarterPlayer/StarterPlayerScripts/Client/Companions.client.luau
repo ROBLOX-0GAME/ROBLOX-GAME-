@@ -53,7 +53,7 @@ local function model(id, scale, display)
 	if display then
 		for i, color in {"AE602B","FFCA52","263255"} do
 			local radius = i == 2 and 2.9 or 2.7
-			part(m,"Peana",CFrame.new(0,-1.16+i*.12,0)*CFrame.Angles(0,0,math.pi/2),
+			part(m,"Peana",CFrame.new(0,-1.015+i*.12,0)*CFrame.Angles(0,0,math.pi/2),
 				Vector3.new(.12,radius,radius),color,"p","m")
 		end
 	end
@@ -112,8 +112,8 @@ local function showcase()
 		table.clear(display)
 	elseif #display == 0 then
 		for i, id in {"mouse","dragon","hawk"} do
-			local m = model(id,1.1,true)
-			m:PivotTo(base.CFrame * CFrame.new((i-2)*4.25,4.10,-2.35))
+			local m = model(id,.88,true)
+			m:PivotTo(base.CFrame * CFrame.new((i-2)*4.25,3.955,-2.92))
 			table.insert(display,m)
 		end
 	end
