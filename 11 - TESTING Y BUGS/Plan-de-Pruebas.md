@@ -571,3 +571,11 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 - Play en PC y simulador iPhone 17 Pro horizontal (874 × 402). RunTests 53 correctas y 0 fallidas en ambos. Revisados el acceso al taller, la torre, los puestos y el portal en PC. Apertura de Mochila y Ajustes en ambas vistas y Premios en móvil. Cierre del menú comprobado en PC. Restaurado el simulador a default.
 - Se corrigieron la intersección entre dinero y objetivo, el sentido de los chevrones y el solapamiento de Ajustes con el salto táctil. Los seis plots conservaron sus tres ProximityPrompt principales. De 2017 piezas nuevas, todas ancladas y ninguna con CanCollide, CanTouch o CanQuery.
 - build.py --check sin errores, 116 require verificados. Persiste el aviso previo de Intro.luau:35. Falta medir rendimiento en móvil físico y revisar con varios jugadores y tamaños de interfaz. Sin publicación ni aprobación de la propuesta.
+
+## 39. ART-024 · Casas y ambientación de las doce zonas · 2026-12-25
+
+- Place 84500108687089 guardada en Studio v70 sin publicar. Se comprobó la coincidencia de Districts y DistrictsGeometry con el repositorio.
+- Play en PC e iPhone 17 Pro simulado en horizontal. RunTests 53 correctas, cero fallidas en ambos. Se restableció el simulador a default.
+- Se desplazó la cámara por las dos filas de cada zona, sin trasladar al personaje. Aparecieron las 48 casas y se contaron 144 objetos PiezaRobable con 144 ProximityPrompt. Máximo observado de ocho modelos de detalle activos. Ninguna pieza decorativa de las casas con colisión, contacto, consulta o sin anclar. Ningún centro de pieza decorativa en el volumen central comprobado de la puerta.
+- Se apartaron las farolas decorativas cercanas al eje de los accesos. Comprobación final en móvil y PC sobre 446 farolas, ninguna a menos de seis studs en Z del centro de las entradas. Verificada visualmente la Zona Residencial en móvil.
+- build.py --check sin errores, 118 require verificados y aviso previo de Intro.luau:35. No se probó el recorrido corriendo, una persecución real, el rendimiento en teléfono físico ni el multijugador.

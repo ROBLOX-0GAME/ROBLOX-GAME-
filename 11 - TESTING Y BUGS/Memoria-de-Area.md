@@ -28,3 +28,5 @@
 - 2026-12-25 · ART-022 · Zadiel / revisión Jhonn. [[Plan-de-Pruebas]] §37 recoge el reemplazo de Corte Lunar en Studio, 53/53 en PC y simulador de iPhone, salida y repetición, y validación local del lote pendiente de ART-018. No se probó un perfil nuevo ni la renovación de ART-019. Ver [[Backlog]].
 
 - 2026-12-25 · [[Plan-de-Pruebas]] §38 recoge la prueba visual ART-023 (v68), controles en PC y simulador de iPhone, 53/53, y comprobación de las piezas decorativas. Pendiente rendimiento en dispositivo físico y multijugador.
+
+- 2026-12-25 · ART-024 · [[Plan-de-Pruebas]] §39. Recorrido de cámara en PC y móvil simulado, 48 casas, 144 avisos, 53/53. Revisión de farolas y accesos. Quedan las pruebas de persecución, carga en móvil físico y multijugador.
