@@ -2395,7 +2395,10 @@ local function onAnnounce(info)
 		local n = info.count or 1
 		local title = n == 1 and rarity.message or string.format("¡%d PIEZAS RARAS!", n)
 		local where = string.format("Casa %d · zona %d", info.houseIndex or 1, info.zoneIndex or 1)
-		local detail = n == 1 and info.part or (info.part .. " + " .. info.second)
+		local function short(part)
+			return string.match(part, "^(.-) de ") or part
+		end
+		local detail = n == 1 and info.part or (short(info.part) .. " + " .. short(info.second))
 		if n > 2 then detail ..= string.format(" y %d más", n - 2) end
 		if n > 1 then where = info.mixed and "varias zonas" or ("zona " .. info.zoneIndex) end
 		showBanner(title, detail .. " · " .. where, rarity.color, rarity.stroke, rarity.rainbow, Config.RARE_BANNER_SECONDS)

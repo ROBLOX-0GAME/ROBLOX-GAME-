@@ -1,4 +1,4 @@
--- ART-024. Decoración de Studio, sin modificar la simulación de HouseService.
+-- ART-024. Decoración local, sin modificar la simulación de HouseService.
 local run = game:GetService("RunService")
 -- ART-030. La decoración es local y no cambia la física del servidor.
 

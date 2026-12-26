@@ -1,6 +1,6 @@
 # Código Roblox con Rojo
 
-Código fuente de BUILD A WATCH! (mecánicas, DEV-001 a DEV-027 y arte aplicado hasta ART-019). **Place oficial:** `84500108687089` («Reloj creation oficial 1»), universo `10778093657`, **versión 37 guardada y sin publicar**. Git guarda el código y la configuración; Roblox Studio conserva el place, el mundo y los assets. Los 6 scripts de ART-019 están en `main` pero **todavía no están cargados en la place** (DEC-032 pendiente de aprobación y prueba §35).
+Código fuente de BUILD A WATCH! Place oficial `84500108687089`, universo `10778093657`. Studio contiene la integración ART-030 sin publicar. Git conserva el código, los diseños y las fuentes de Blender.
 
 ## Coordinación de edición entre los dos Claude Code
 
@@ -52,7 +52,7 @@ Lo que se cambie dentro de Studio debe copiarse a `game/src`; si no, se pierde a
 2. Fabricar relojes en el Taller, venderlos en la Tienda o exhibirlos en vitrinas del plot, que dan ingreso pasivo (DEC-030).
 3. Velocidad = (base + mejoras + entrenamiento en caminadoras) × mascotas × pase.
 4. Jefe cooperativo: el **Cronómetro Maestro**.
-5. Historia inicial con la **Pieza del Legado** y tutorial. **Propuesta abierta:** [[Propuesta-Arranque-y-Casas]] (DOC-004) plantea cambiar el guion, 5 piezas/casa en 30 s, carga F2P hasta 3 y aviso Mítico+ de 3 s; **no está aprobada ni implementada**.
+5. Historia inicial con la **Pieza del Legado** y tutorial. DOC-004 queda abierto en la parte narrativa. DEC-033 cubre casas, carga y avisos.
 6. Pases y productos con Robux; sus IDs van en `Config` y siguen en 0 hasta crearse y configurarse.
 
 Reglas: el servidor decide todo, las reglas nuevas van en `PlayerLogic` con su prueba, y cada paso se registra en [[Changelog]].

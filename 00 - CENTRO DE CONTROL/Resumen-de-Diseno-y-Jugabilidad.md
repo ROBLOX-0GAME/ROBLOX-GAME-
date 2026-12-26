@@ -15,7 +15,7 @@
 | Place oficial | **84500108687089** («Reloj creation oficial 1»), universo **10778093657**, **sin publicar** |
 | Dueño / colaborador | Jhonn (`Lubu465`) · Zadiel (`zadiel799`) en Team Create |
 | Equipo | Zadiel y Jhonn deciden y revisan **todo** (DEC-020, aprobada); Cuenta B sin asignar |
-| Código | `game/src` (27 scripts Luau, Rojo 7.7.1); última place guardada documentada: **versión 37** |
+| Código | `game/src` · integración ART-030 guardada en Studio sin publicar |
 | Herramienta de assets | **ForgeGUI** integrada en INFRA-009 ([[ForgeGUI]]), sujeta a aprobación de coste y permisos |
 
 **Premisa (narrativa propuesta, DEV-011):** el jugador queda huérfano, crece con una pasión por la relojería y al cumplir 18 años llega a una ciudad donde los relojes valen fortunas; recibe una **Pieza del Legado** (Espiral Celestial, Corona de Zafiro Real o Rotor de Diamantes Arcoíris, al azar) y busca superarse y ayudar a su familia. Tono: superación, éxito con humildad. *Los textos de la cinemática y el canon narrativo siguen como propuesta.*
@@ -65,7 +65,7 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 ### Dirección visual (qué es canon y qué no)
 
 - **Aprobado:** low-poly colorido con paleta común (DEC-016), relojes y piezas PBR (DEC-018), iluminación `Future` + bloom suave (DEC-022).
-- **Propuestas aplicadas en código a falta de aprobación:** DEC-025 («taller de relojería fantástico»: carbón, marfil, latón, oro, cian; carteles por contexto y efectos breves) y **DEC-032** («Taller de Relojería Vibrante»: plaza escalonada, chevrones animados, pads y emblemas 3D, marcos de plot por dueño, popups y HUD con gradientes; ART-019, pendiente de cargar en la place y probar en Play).
+- **Propuestas aplicadas en código a falta de aprobación:** DEC-025 («taller de relojería fantástico»: carbón, marfil, latón, oro, cian; carteles por contexto y efectos breves) y **DEC-032** («Taller de Relojería Vibrante»: plaza escalonada, chevrones animados, pads y emblemas 3D, marcos de plot por dueño, popups y HUD con gradientes; ART-019 integrado en ART-030).
 
 ---
 
@@ -90,8 +90,8 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 
 ## 5. Qué NO está aprobado todavía (para no presentarlo como canon)
 
-- **[[Propuesta-Arranque-y-Casas]] (DOC-004):** guion/cinemática de arranque, **5 piezas por casa en 30 s**, **carga free-to-play hasta 3** (modifica DEC-027) y **aviso Mítico+ compacto de 3 s** (modifica DEC-029). Abierta con 7 puntos para Zadiel y Jhonn; **no aprobada ni implementada**.
-- **DEC-025** y **DEC-032** (dirección visual): aplicadas en código, pendientes de aprobación; ART-019 tiene la reserva liberada (DOC-006) y sus 6 scripts siguen sin cargarse en la place ni probarse en Play.
+- **[[Propuesta-Arranque-y-Casas]]**. Guion y recompensa de arranque siguen abiertos. Casas, carga y avisos implementados en ART-030 según DEC-033.
+- **DEC-025 y DEC-032**. Dirección artística en revisión. Los seis scripts de ART-019 se integraron en ART-030.
 - **DEC-023** (precios y pases): decidida por Jhonn, pendiente de revisión de Zadiel; `MAX_TRAINED` limita hoy los pases altos.
 - **Cifras de balance** de DEC-003 a DEC-015 y la narrativa/personajes: propuestas documentales; lo jugable hoy se rige por las decisiones aprobadas arriba.
 - **ART-018** (piezas, iconos, `vfx_*` y 14 sonidos nuevos): reserva liberada en DOC-006; bocetos pendientes de revisión de Jhonn y contrato §7.3 sin completar.

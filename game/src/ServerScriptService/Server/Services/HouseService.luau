@@ -63,20 +63,22 @@ end
 
 -- Una renovación produce un único resumen. No tapar el aviso de cierre.
 local pending
-local function flush()
+local announceAt=0
+local function flush(now)
 	if not pending then return end
 	if workspace:GetAttribute("RaceOpen") == false then
-		task.delay(1,flush)
-		return
+		-- El aviso de reapertura usa la misma tarjeta durante cuatro segundos.
+		announceAt=now+4.3
+	elseif now>=announceAt then
+		local batch=pending
+		pending=nil
+		Net.announce(batch)
 	end
-	local batch = pending
-	pending = nil
-	Net.announce(batch)
 end
 local function announce(house,name,rarity)
 	if not pending then
 		pending = {kind="rarePart",count=1,part=name,rarity=rarity,zoneIndex=house.zoneIndex,houseIndex=house.index}
-		task.delay(.65,flush)
+		announceAt=os.clock()+.65
 	else
 		pending.count += 1
 		pending.second = pending.second or name
@@ -86,7 +88,10 @@ local function announce(house,name,rarity)
 		end
 	end
 end
-local function clearTimer(player)
+local visiting={}
+local function clearTimer(player,house)
+	if visiting[player]~=house then return end
+	visiting[player]=nil
 	player:SetAttribute("HouseWakeAt",nil)
 end
 
@@ -258,8 +263,9 @@ end
 
 -- DEC-029: renueva las piezas de todas las casas (al reiniciar la zona de carreras).
 function HouseService.resetAll()
+	pending=nil
 	for _, house in houses do
-		for player in house.visitors do clearTimer(player) end
+		for player in house.visitors do clearTimer(player,house) end
 		house.visitors = {}
 		distribute(house)
 		for _, spot in house.spots do
@@ -484,7 +490,7 @@ local function chase(house, player)
 
 	npc.model:Destroy()
 	house.visitors[player] = nil
-				clearTimer(player)
+	clearTimer(player,house)
 	house.chasing = nil
 end
 
@@ -502,6 +508,7 @@ end
 -- Config.OWNER_WAKE_SECONDS (DEC-024) y guarda el botín al llegar a la base.
 local function tick()
 	local now = os.clock()
+	flush(now)
 	local roots = {}
 	for _, player in Players:GetPlayers() do
 		roots[player] = getRoot(player)
@@ -511,12 +518,13 @@ local function tick()
 			local root = roots[player]
 			if not player.Parent or not root or not isInside(house, root.Position) then
 				house.visitors[player] = nil
-				clearTimer(player)
+				clearTimer(player,house)
 			end
 		end
 		for player, root in roots do
 			if isInside(house, root.Position) and not house.visitors[player] then
 				house.visitors[player] = now
+				visiting[player]=house
 				player:SetAttribute("HouseWakeAt",workspace:GetServerTimeNow()+Config.OWNER_WAKE_SECONDS)
 			end
 		end
