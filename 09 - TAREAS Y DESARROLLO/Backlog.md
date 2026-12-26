@@ -1513,7 +1513,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 ### ART-020 — Prototipo visual de la caja del legado
 
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
-- **Estado** En desarrollo
+- **Estado** Completada (prototipo)
 - **Objetivo** Explorar en Blender los planos B y C de [[Propuesta-Arranque-y-Casas]] §1.3 con consulta gratuita a ForgeGUI. Sin aprobar DOC-004 ni integrar en Studio.
 - **Rutas** art/blender/fuentes/CajaLegado.blend · art/referencias/CajaLegado.png · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md
 - **Aceptación** Escena editable con tapa articulada, pieza de Herencia visible y render para revisión.
+
+**Resultado** Se reabrió la escena en Blender 5.3, se comprobó la animación en los cuadros 1, 24, 44 y 72 y se revisó el render del 44. ForgeGUI aportó una referencia pública de Chest sin gastar créditos. Queda la revisión artística de Jhonn. Sin cambios en el juego.

@@ -38,3 +38,5 @@
 - Al cerrar tareas, anota decisión/estado, fecha, responsable, fuente y enlaces. Resume; no copies conversaciones.
 
 **Inicio:** 2026-11-19. **Actualización:** al cerrar una tarea del área.
+
+- 2026-12-25 · ART-020 · Zadiel / revisión de Jhonn · Cuenta A. Propuesta para [[Propuesta-Arranque-y-Casas]] §1.3, por solicitud de Zadiel de usar Blender y ForgeGUI. Modelado original en [Blender](../art/blender/fuentes/CajaLegado.blend) con [vista previa](../art/referencias/CajaLegado.png). Referencia de color y herrajes en el catálogo ForgeGUI, Chest (515f250f). Apertura de 72 cuadros a 24 fps con Corona de Zafiro Real como ejemplo. DOC-004 sigue abierta. Sin importación a Studio. Ver [[Backlog]] ART-020.
