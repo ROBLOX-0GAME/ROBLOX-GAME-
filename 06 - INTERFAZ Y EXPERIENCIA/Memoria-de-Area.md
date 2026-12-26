@@ -28,3 +28,4 @@
 - ART-022 · v65 · En teclado, mantener F para recoger el legado evita compartir E con la caminadora. El aviso nativo sigue disponible para el resto de entradas.
 
 - 2026-12-25 · ART-023 · Propuesta para revisión de Zadiel y Jhonn. Atelier.client.luau ajusta controles existentes, con atajos en escritorio y dos columnas en táctil. Objetivo bajo el estado en móvil para despejar el centro. Solo en Studio v68. Ver [[Plan-de-Pruebas]] §38.
+- 2026-12-26 · [[Backlog]] ART-029 · Zadiel / revisión Jhonn · Cuenta A. Showcase presenta cápsulas y relojes en 3D durante un máximo de 2,85 segundos con opción de omitir. Usa la respuesta del servidor y permite que la siguiente presentación reemplace la anterior. En el iPhone simulado se revisaron Dragón del Tiempo y Omigo Lunamaster. Solo Studio. Queda probar el toque en móvil físico.

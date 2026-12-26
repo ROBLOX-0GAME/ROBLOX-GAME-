@@ -43,3 +43,4 @@
 - Al cerrar tareas, anota decisión/estado, fecha, responsable, fuente y enlaces. Resume; no copies conversaciones.
 
 **Inicio:** 2026-11-19. **Actualización:** al cerrar una tarea del área.
+- 2026-12-26 · [[Backlog]] ART-029 · Zadiel / revisión Jhonn · Cuenta A. PlayerLogic.craft mantiene sus tres resultados previos y devuelve también la clave realmente asignada. ActionService incluye la clave al armar y los identificadores de mascota y cápsula al abrir o comprar con éxito. Comprobadas 25 entregas con datos simulados. El inventario de prueba conserva premios al serializar y reconciliar. Sin cambio de precios, probabilidades ni permisos. Ver [[Plan-de-Pruebas]] ART-029.

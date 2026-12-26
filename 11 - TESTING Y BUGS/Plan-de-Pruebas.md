@@ -587,3 +587,12 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 - El segundo viaje dejó una pieza y 10 monedas en tránsito. Con la carga llena, el intento de recoger otra pieza dejó el objeto en la casa. La captura vació el botín y conservó la pieza y las 10 monedas guardadas.
 - Al morir con otra pieza, solo se perdió la carga pendiente. Tras reaparecer se conservaron la pieza y las 10 monedas anteriores. Se restauró el acceso al perfil original.
 - RunTests pasó de 53 a 55 correctas, cero fallidas, con Loot.spec cargado temporalmente en Play. Sin publicación. Quedan multijugador y móvil físico.
+
+### ART-029 · Presentación y escenario · 2026-12-26
+
+- Zadiel · Revisión de Jhonn · Cuenta A. Place 84500108687089 guardada sin publicar. Dispositivo predeterminado restaurado tras la prueba.
+- RunTests en PC y en iPhone 17 Pro simulado dio 64 correctas y cero fallidas por sesión. Incluye Loot y Rewards. La prueba de perfil serializa JSON y ejecuta reconcile en memoria. No verifica persistencia entre servidores.
+- Copia temporal de ActionService en Play con perfil y dependencias simulados. 18 armados, cuatro aperturas y tres compras con monedas entregaron la clave correspondiente. Los reintentos sin piezas, cápsulas o saldo no entregaron premios. La Cósmica rechazó monedas. Sin compras de Robux.
+- Eventos de presentación simulados en PC. Se validaron los nombres de 18 relojes y nueve mascotas y la eliminación de la pantalla al terminar. Las nueve mascotas pasaron de reposo a estela y de vuelta a reposo. Tres anclas temporales activaron seis estelas en PC y móvil simulado.
+- El recorrido de cámara en móvil simulado detectó 48 interiores, máximo dos simultáneos. Ninguna pieza de Scenery de la muestra final tenía colisión, consulta o toque activos. Tres emisores visibles en Casa1. Se verificó el movimiento de la bota con un dueño de prueba desplazado por script. El ensayo con MoveTo por sí solo no confirmó la marcha. Pendiente observar una persecución real con varios clientes.
+- build.py --check validó 129 require y avisó del módulo dinámico en Intro.luau. auditar_recursos.py verificó 30 archivos locales sin ID directo en Config. Falta verificar permisos y reproducción de recursos en Roblox, persistencia remota, compras, VIP, rendimiento físico y multijugador.
