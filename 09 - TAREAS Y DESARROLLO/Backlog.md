@@ -1583,3 +1583,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Aumentar las mascotas, suavizar la geometría, enriquecer sus siluetas y probar estelas al correr y efectos de rareza en Studio.
 
 **Resultado** Acompañantes locales 25 % más grandes, contornos curvos, mecanismo dorsal, destellos y estelas. Nueve simulaciones de movimiento correctas y 53 pruebas de Studio sin fallos. Propuesta guardada sin publicar. Pendiente revisión de Jhonn y Zadiel.
+
+### ART-027 — Mallas de relojería
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/companions.py · art/blender/fuentes/MascotasRelojeras.blend · art/referencias/MascotasRelojeras.png · game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau
+- **Objetivo** Integrar mallas de Blender en las nueve mascotas con EditableMesh. Verificar siluetas, estelas, vitrina y alternativa sin acceso a mallas.
