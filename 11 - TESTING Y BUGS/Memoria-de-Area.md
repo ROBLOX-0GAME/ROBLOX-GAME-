@@ -35,3 +35,5 @@
 - 2026-12-26 · [[Backlog]] ART-029 · Zadiel / revisión Jhonn · Cuenta A. Se integraron Loot.spec y Rewards.spec. 64/64 correctas en PC y simulador de iPhone 17 Pro. Las pruebas aisladas no acreditan compras, guardado real ni multijugador. Resultados y alcance en [[Plan-de-Pruebas]] ART-029.
 
 - 2026-12-26 · [[Backlog]] ART-030 · Zadiel y revisión de Jhonn · Cuenta A. RunTests 67/67 en PC e iPhone 17 Pro simulado. Se corrigió un error de sintaxis en Interiors y se trasladó el envío agrupado al bucle permanente del servidor. Registro completo en [[Plan-de-Pruebas]].
+
+- 2026-12-26 · [[Backlog]] DEV-028 · Cuenta A · Zadiel y revisión de Jhonn. 75/75 en PC e iPhone simulado. Se usaron inventarios temporales para ensayar armado, vuelta y venta. Sin transacciones reales. Detalle en [[Plan-de-Pruebas]] DEV-028.

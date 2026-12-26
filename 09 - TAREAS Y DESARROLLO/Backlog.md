@@ -1620,7 +1620,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Resultado** [[Registro-de-Decisiones]] DEC-033 y prueba de DEC-032. La place se guardó en Studio sin publicar. Véanse [[Plan-de-Pruebas]] ART-030 y [mobiliario](../art/referencias/Mobiliario.png). Quedan abiertas la revisión artística, los permisos de subida y las validaciones con dispositivos y cuentas reales.
 
 ### DEV-028 — Primer reloj y guía de botín
-- **Estado** En desarrollo
+- **Estado** Completada (integración de prueba en Studio)
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-028
 - **Objetivo** Guiar la búsqueda y el regreso según el inventario, preparar marcos sin gastar piezas y comprobar el recorrido hasta la venta y exhibición sin modificar precios ni recompensas.
+
+- **Resultado** Guía de recogida y regreso, clases pendientes, preparación opcional y cotización de lotes con bonos. 75 pruebas en PC y 75 en móvil simulado. Ver [[Plan-de-Pruebas]] DEV-028. Revisión de uso con personas nuevas pendiente.
