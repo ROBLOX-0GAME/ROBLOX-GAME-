@@ -31,6 +31,7 @@ local AssetLibrary = require(Shared.AssetLibrary)
 local DataService = require(script.Parent.DataService)
 local Net = require(script.Parent.Net)
 local OwnerNpc = require(script.Parent.OwnerNpc)
+local Pursuit = require(script.Parent.Pursuit)
 local WorldService = require(script.Parent.WorldService)
 
 local HouseService = {}
@@ -108,8 +109,10 @@ local function isInside(house, position)
 		and position.Y <= house.max.Y
 end
 
-local function flatDistance(a, b)
-	return Vector3.new(a.X - b.X, 0, a.Z - b.Z).Magnitude
+local function cancelChase(house)
+	local chase = house.chasing
+	house.chasing = nil
+	if chase and chase.npc then chase.npc.model:Destroy() end
 end
 
 -- ---------------------------------------------------------------------------
@@ -215,7 +218,6 @@ local function spawnSpot(house, spot)
 		taken = true
 		item:Destroy()
 		spot.item = nil
-		house.thieves[player] = true
 		Net.notify(player, message, "ok")
 		Net.sound(player, "robar")
 		DataService.replicate(player)
@@ -269,6 +271,7 @@ end
 function HouseService.resetAll()
 	pending=nil
 	for _, house in houses do
+		cancelChase(house)
 		for player in house.visitors do clearTimer(player,house) end
 		house.visitors = {}
 		distribute(house)
@@ -369,7 +372,6 @@ local function buildHouse(parent, zoneIndex, zone, houseIndex, centerZ, side)
 		doorOutside = Vector3.new(frontX - side * 4, 0, centerZ),
 		spots = {},
 		bossSpots = {}, -- DEC-028: piezas antiguas durante el Cronómetro
-		thieves = {}, -- [Player] = true si robó en esta visita
 		visitors = {}, -- [Player] = os.clock() al entrar (DEC-024: el dueño despierta a los 30 s)
 		chasing = nil,
 	}
@@ -406,8 +408,8 @@ end
 -- ---------------------------------------------------------------------------
 
 -- El dueño despertó (DEC-024): persigue al jugador que se quedó demasiado en su casa.
-local function chase(house, player)
-	house.chasing = player
+local function chase(house, player, session)
+	local originalCharacter = player.Character
 	local zone = house.zone
 	local npc = OwnerNpc.create(
 		house.ownerName,
@@ -416,6 +418,10 @@ local function chase(house, player)
 		npcFolder,
 		"npc_dueno_z" .. math.min(house.zoneIndex, 5)
 	)
+	session.npc = npc
+	npc.model:SetAttribute("Objetivo",player.UserId)
+	npc.model:SetAttribute("Inicio",workspace:GetServerTimeNow()+Config.OWNER_REACTION_SECONDS)
+	local route = Pursuit.new(WorldService.ZonesFolder)
 	local outsideSpeed = PlayerLogic.ownerSpeed(house.zoneIndex)
 	npc.humanoid.WalkSpeed = Config.OWNER_HOUSE_SPEED
 	Net.notify(player, string.format("¡%s se despertó y te busca! Sal y corre a la base.", house.ownerName), "error")
@@ -423,11 +429,10 @@ local function chase(house, player)
 
 	task.wait(Config.OWNER_REACTION_SECONDS)
 	local started = os.clock()
-	local leftHouse = false
 	local result = "gone"
 	local data = nil
 
-	while true do
+	while house.chasing == session and npc.model.Parent and player.Character == originalCharacter do
 		data = DataService.get(player)
 		local root = getRoot(player)
 		local character = player.Character
@@ -442,38 +447,18 @@ local function chase(house, player)
 		else
 			npc.humanoid.WalkSpeed = outsideSpeed
 		end
-		if WorldService.isInHub(root.Position) then
-			result = "escaped"
-			break
+		local origin, target = npc.root.Position, root.Position
+		result = Pursuit.resolve(route,origin,target,os.clock()-started,WorldService.isInHub(target))
+		if result ~= "moving" then break end
+		local fallback
+		if isInside(house,origin) and not isInside(house,target) then
+			fallback = house.doorOutside
 		end
-		local distance = (root.Position - npc.root.Position).Magnitude
-		if distance <= Config.CATCH_DISTANCE then
-			result = "caught"
-			break
-		end
-		local elapsed = os.clock() - started
-		if distance > Config.CHASE_LOSE_DISTANCE or elapsed > Config.CHASE_MAX_SECONDS then
-			result = "escaped"
-			break
-		end
-		local inside = isInside(house, root.Position)
-		if inside or not leftHouse then
-			-- Dentro de la casa va directo al jugador; si el jugador ya salió, primero
-			-- sale por la puerta para no atascarse en las paredes.
-			if inside then
-				npc.humanoid:MoveTo(root.Position)
-			else
-				npc.humanoid:MoveTo(house.doorOutside)
-			end
-			if not inside and (flatDistance(npc.root.Position, house.doorOutside) < 3 or elapsed > 6) then
-				leftHouse = true
-			end
-		else
-			npc.humanoid:MoveTo(root.Position)
-		end
+		npc.humanoid:MoveTo(Pursuit.destination(route,origin,target,fallback))
 		task.wait(0.1)
 	end
 
+	if house.chasing ~= session then return end
 	if result == "caught" and data then
 		local lost = PlayerLogic.loseLoot(data)
 		if lost > 0 then
@@ -492,10 +477,20 @@ local function chase(house, player)
 		Net.notify(player, string.format("%s dejó de perseguirte y volvió a dormir.", house.ownerName), "info")
 	end
 
-	npc.model:Destroy()
-	house.visitors[player] = nil
-	clearTimer(player,house)
-	house.chasing = nil
+end
+
+local function startChase(house,player)
+	local session = { player = player }
+	house.chasing = session
+	task.spawn(function()
+		local ok,err = pcall(chase,house,player,session)
+		if house.chasing == session then
+			cancelChase(house)
+			house.visitors[player] = nil
+			clearTimer(player,house)
+		end
+		if not ok then warn("[Persecución]",err) end
+	end)
 end
 
 -- ¿En qué casa está una posición? (para la velocidad dentro de las casas, DEC-024)
@@ -535,8 +530,7 @@ local function tick()
 		if not house.chasing then
 			for player, enteredAt in house.visitors do
 				if now - enteredAt >= Config.OWNER_WAKE_SECONDS then
-					house.chasing = player
-					task.spawn(chase, house, player)
+					startChase(house,player)
 					break
 				end
 			end
