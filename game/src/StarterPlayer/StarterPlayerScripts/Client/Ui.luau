@@ -7,8 +7,7 @@
 	  - Cerrar menú: botón X del menú, botón B del mando o alejarse de la estación.
 	  - Con mando, al abrir un menú se selecciona el primer botón automáticamente.
 
-	La interfaz es provisional y funcional; la Cuenta B puede rediseñarla
-	manteniendo las llamadas a Ui.setState / Ui.openPanel / Ui.toast.
+	UI-010. Vistas de inventario, ruleta, marcha y tienda independientes.
 ]]
 
 local CollectionService = game:GetService("CollectionService")
@@ -63,7 +62,7 @@ local PANEL_TITLES = {
 }
 
 local HUD_PANELS = { backpack = true, robux = true, rewards = true, spin = true, settings = true, speed = true }
-local sliderDragging = false -- mientras se arrastra la barra de velocidad no se redibuja el menú
+local views, modals = {}, nil
 local state = nil
 local bossTimerLabel = nil -- etiqueta del menú del jefe que se actualiza cada medio segundo
 local lastBossKey = ""
@@ -158,19 +157,6 @@ function Ui.playSound(key)
 end
 
 -- Icono (DEV-014): ImageLabel si hay ID en Config.ICON_IDS
-local function iconImage(key, size)
-	local id = Config.ICON_IDS[key]
-	if not id or id == 0 then
-		return nil
-	end
-	local image = Instance.new("ImageLabel")
-	image.Name = "Icono"
-	image.BackgroundTransparency = 1
-	image.Image = "rbxassetid://" .. id
-	image.Size = UDim2.fromOffset(size, size)
-	return image
-end
-
 local function addButtonFeel(item)
 	local scale = new("UIScale", { Scale = 1 })
 	scale.Parent = item
@@ -317,7 +303,7 @@ local function request(action, id, amount)
 			task.spawn(actionHandler, action, result)
 		end
 	end
-	Ui.toast(result.message, kind)
+	if action~="spinWheel" or not result.ok then Ui.toast(result.message,kind) end
 	return result
 end
 
@@ -1032,121 +1018,6 @@ local function renderRewards()
 	addRow("Los premios por tiempo se reinician cada día. Las cápsulas van a tu Mochila.")
 end
 
-local function renderBackpack()
-	addHeader(string.format("Piezas %d/%d", state.partCount, state.capacity))
-	for _, partId in GameData.PartOrder do
-		local part = GameData.Parts[partId]
-		local owned = state.parts[partId] or 0
-		local buttons = nil
-		if partId == "legacy" then
-			if owned > 0 then
-				local variant = nil
-				for _, legacyPiece in GameData.LegacyPieces do
-					if legacyPiece.id == state.legacyVariant then
-						variant = legacyPiece
-					end
-				end
-				addRow(string.format(
-					"<b>%s</b> (herencia)\n<font color=\"#aaaab9\">%s Úsala en el Reloj del Legado o guárdala.</font>",
-					variant and variant.name or part.name,
-					variant and variant.desc or ""
-				))
-			end
-		elseif owned > 0 then
-			-- Tirar piezas libera espacio en cualquier lugar (BUG-001).
-			buttons = {
-				{
-					text = "Tirar 1",
-					onActivated = function()
-						request("discardPart", partId, 1)
-					end,
-				},
-				{
-					text = "Tirar todas",
-					onActivated = function()
-						request("discardPart", partId, math.min(owned, Config.MAX_SELL_AMOUNT))
-					end,
-				},
-			}
-		end
-		if partId ~= "legacy" then
-			addRow(string.format("<b>%s</b> × %d  <font color=\"#aaaab9\">(%s)</font>", part.name, owned, part.rarity), buttons)
-		end
-	end
-	-- DEC-028: piezas de reloj guardadas (se arman en la mesa del plot)
-	addHeader("Piezas de reloj")
-	local pieceList = {}
-	for key, amount in state.pieces or {} do
-		local info = PlayerLogic.pieceInfo(key)
-		if info and amount > 0 then
-			table.insert(pieceList, { amount = amount, info = info })
-		end
-	end
-	table.sort(pieceList, function(a, b)
-		if a.info.watchId ~= b.info.watchId then
-			return (GameData.WatchIndex[a.info.watchId] or 0) < (GameData.WatchIndex[b.info.watchId] or 0)
-		end
-		return a.info.classIndex < b.info.classIndex
-	end)
-	for _, entry in pieceList do
-		addRow(string.format("%s × %d  %s", entry.info.name, entry.amount, rarityTag(entry.info.rarityName)))
-	end
-	if #pieceList == 0 then
-		addRow("Aún no tienes piezas de reloj. Róbalas en las casas.")
-	end
-	addHeader("Relojes")
-	local anyWatch = false
-	for _, entry in sortedWatches(state.watches) do
-		anyWatch = true
-		addRow(string.format("<b>%s</b> × %d", entry.info.name, entry.amount))
-	end
-	if not anyWatch then
-		addRow("No tienes relojes armados.")
-	end
-	if state.carriedCount > 0 then
-		addHeader("Botín encima (aún no es tuyo)")
-		for _, partId in GameData.PartOrder do
-			local amount = state.carried[partId]
-			if amount then
-				addRow(
-					string.format(
-						"<b>%s</b> × %d — llévalo a la base para guardarlo",
-						GameData.Parts[partId].name,
-						amount
-					)
-				)
-			end
-		end
-		for key, amount in state.carriedPieces or {} do
-			local info = PlayerLogic.pieceInfo(key)
-			if info then
-				addRow(string.format("%s × %d  %s — llévalo a la base", info.name, amount, rarityTag(info.rarityName)))
-			end
-		end
-	end
-	addHeader("Cápsulas sin abrir")
-	local anyCapsule = false
-	for _, eggId in GameData.EggOrder do
-		local amount = state.capsules[eggId] or 0
-		if amount > 0 then
-			anyCapsule = true
-			addRow(string.format("<b>%s</b> × %d", GameData.Eggs[eggId].name, amount), {
-				{
-					text = "Abrir",
-					onActivated = function()
-						request("openCapsule", eggId)
-					end,
-				},
-			})
-		end
-	end
-	if not anyCapsule then
-		addRow("No tienes cápsulas. Gánalas en «Premios» o cómpralas en el Criadero.")
-	end
-	addPetRows()
-	addRow("Consejo: si la mochila se llena, vende piezas en la Tienda o tira las que no necesites.")
-end
-
 -- Estado del jefe leído de los atributos de su estación (DEV-004)
 local function bossInfo()
 	local station = stationById("boss")
@@ -1232,128 +1103,6 @@ local function renderBoss()
 end
 
 -- Tienda Robux (DEV-006). Los IDs en 0 se muestran como «Próximamente».
-local function renderRobux()
-	addHeader("Pases (compra única, para siempre)")
-	for _, passKey in GameData.GamePassOrder do
-		local pass = GameData.GamePasses[passKey]
-		local owned = state.passes[passKey] == true
-		local available = (Config.GAMEPASS_IDS[passKey] or 0) ~= 0
-		local text = "Comprar"
-		if owned then
-			text = "Lo tienes"
-		elseif not available then
-			text = "Próximamente"
-		end
-		addRow(string.format("<b>%s</b> · %s R$\n%s", pass.name, tostring(pass.robux or "?"), pass.desc), {
-			{
-				text = text,
-				enabled = available and not owned,
-				onActivated = function()
-					request("buyPass", passKey)
-				end,
-			},
-		})
-	end
-	addHeader("Productos (se pueden comprar varias veces)")
-	for _, productKey in GameData.ProductOrder do
-		local product = GameData.Products[productKey]
-		local available = (Config.PRODUCT_IDS[productKey] or 0) ~= 0
-		local text = "Comprar"
-		if not available then
-			text = "Próximamente"
-		end
-		addRow(string.format("<b>%s</b> · %s R$\n%s", product.name, tostring(product.robux or "?"), product.desc), {
-			{
-				text = text,
-				enabled = available,
-				onActivated = function()
-					request("buyProduct", productKey)
-				end,
-			},
-		})
-	end
-	addRow("Las compras las procesa Roblox. Las cápsulas muestran sus probabilidades en el Criadero.")
-end
-
--- Ruleta diaria (DEV-013)
-local spinLabel = nil
-local spinning = false
-local lastSpinText = nil -- se conserva aunque el menú se redibuje
-
-local function renderSpin()
-	local spin = state.spin
-	local status = "¡Giro gratis disponible!"
-	if not spin.canFree then
-		status = "Próximo giro gratis en " .. formatTime(spin.untilTomorrow)
-	end
-	addHeader(string.format("%s · giros extra: %d", status, spin.extra))
-	rowOrder += 1
-	spinLabel = label(lastSpinText or "<b>¿Qué te tocará?</b>", 26, COLORS.accent, {
-		LayoutOrder = rowOrder,
-		TextXAlignment = Enum.TextXAlignment.Center,
-	})
-	spinLabel.Parent = panelList
-	local canSpin = spin.canFree or spin.extra > 0
-	local productAvailable = (Config.PRODUCT_IDS.extraSpin or 0) ~= 0
-	local extraText = "Giro extra (próximamente)"
-	if productAvailable then
-		extraText = "Giro extra (Robux)"
-	end
-	addRow("Gira una vez al día gratis. Los giros extra se compran con Robux.", {
-		{
-			text = "Girar",
-			enabled = canSpin and not spinning,
-			onActivated = function()
-				if spinning or not canSpin then
-					return
-				end
-				spinning = true
-				Ui.playSound("ruleta")
-				-- Animación: recorre los premios y se detiene en el que decide el servidor.
-				local finished = false
-				task.spawn(function()
-					local index = 1
-					while not finished do
-						index = index % #GameData.SpinPrizes + 1
-						if spinLabel and spinLabel.Parent then
-							spinLabel.Text = "<b>" .. GameData.SpinPrizes[index].label .. "</b>"
-						end
-						task.wait(0.08)
-					end
-				end)
-				task.wait(1.2)
-				local result = request("spinWheel", "spin")
-				finished = true
-				spinning = false
-				if result and result.ok and result.extra and GameData.SpinPrizes[result.extra] then
-					lastSpinText = "<b>🎉 " .. GameData.SpinPrizes[result.extra].label .. "</b>"
-				else
-					lastSpinText = nil
-				end
-				if spinLabel and spinLabel.Parent then
-					spinLabel.Text = lastSpinText or "<b>¿Qué te tocará?</b>"
-				end
-			end,
-		},
-		{
-			text = extraText,
-			enabled = productAvailable,
-			onActivated = function()
-				request("buyProduct", "extraSpin")
-			end,
-		},
-	})
-	addHeader("Premios y probabilidades")
-	local total = 0
-	for _, prize in GameData.SpinPrizes do
-		total += prize.weight
-	end
-	for _, prize in GameData.SpinPrizes do
-		addRow(string.format("%s — <b>%.0f%%</b>", prize.label, prize.weight / total * 100))
-	end
-end
-
--- Ajustes (DEV-013)
 local replayIntroHandler = nil
 
 local function renderSettings()
@@ -1449,181 +1198,16 @@ local function bossKey()
 	return string.format("%s|%d|%d|%d", tostring(info.active), info.points, info.goal, info.mine)
 end
 
--- Velocidad (DEC-024): tu velocidad, la de cada lugar y la barra para elegir la de la base.
-local function nextZone()
-	for index, zone in GameData.Zones do
-		if state.speed < zone.minSpeed then
-			return index, zone
-		end
-	end
-	return nil, nil
-end
-
-local function renderSpeed()
-	addHeader(string.format("Tu velocidad: %s", PlayerLogic.formatBig(state.speed)))
-	local zoneIndex, zone = nextZone()
-	if zone then
-		addRow(string.format(
-			"Siguiente zona: <b>%d · %s</b> — necesitas <b>%s</b> (te faltan %s).",
-			zoneIndex,
-			zone.name,
-			PlayerLogic.formatBig(zone.minSpeed),
-			PlayerLogic.formatBig(zone.minSpeed - state.speed)
-		))
-	else
-		addRow(string.format(
-			"¡Abriste las 12 zonas! Con <b>%s</b> se abrirá un mundo nuevo en una próxima actualización.",
-			PlayerLogic.formatBig(GameData.NEXT_WORLD_SPEED)
-		))
-	end
-	addRow(string.format(
-		"Corres a <b>%.0f</b> en las zonas · <b>%d</b> dentro de las casas · entrenas <b>+%s/s</b> en tu caminadora.",
-		state.walkSpeed,
-		math.min(state.walkSpeed, Config.HOUSE_WALKSPEED),
-		PlayerLogic.formatBig(state.trainPerSecond)
-	))
-
-	-- Barra deslizante: velocidad al caminar por la base (16 a 50, o tu máximo si es menor)
-	local setting
-	for _, item in GameData.Settings do
-		if item.id == "runSpeed" then
-			setting = item
-		end
-	end
-	local minValue = setting.min
-	local maxValue = math.max(minValue, math.min(setting.max, math.floor(state.walkSpeed)))
-	local value = math.clamp(state.settings.runSpeed or setting.default, minValue, maxValue)
-
-	local row = addRow(string.format("<b>Velocidad en la base</b> (de %d a %d)", minValue, maxValue))
-	local valueLabel = label(string.format("<b>%d</b>", value), 22, COLORS.accent, { LayoutOrder = 2 })
-	valueLabel.Parent = row
-	local track = new("Frame", {
-		Name = "Barra",
-		Size = UDim2.new(1, -20, 0, 14),
-		BackgroundColor3 = COLORS.buttonOff,
-		LayoutOrder = 3,
-		Active = true,
-	}, { corner(7) })
-	local fill = new("Frame", {
-		Size = UDim2.fromScale(0, 1),
-		BackgroundColor3 = COLORS.accent,
-	}, { corner(7) })
-	fill.Parent = track
-	local knob = new("Frame", {
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0, 0.5),
-		Size = UDim2.fromOffset(28, 28),
-		BackgroundColor3 = COLORS.text,
-		ZIndex = 2,
-	}, { corner(14) })
-	knob.Parent = track
-	track.Parent = row
-
-	local function show(newValue)
-		value = math.clamp(math.floor(newValue + 0.5), minValue, maxValue)
-		local fraction = 0
-		if maxValue > minValue then
-			fraction = (value - minValue) / (maxValue - minValue)
-		end
-		fill.Size = UDim2.fromScale(fraction, 1)
-		knob.Position = UDim2.fromScale(fraction, 0.5)
-		valueLabel.Text = string.format("<b>%d</b>", value)
-	end
-	local function save()
-		if value ~= state.settings.runSpeed then
-			request("setSetting", "runSpeed", value)
-		end
-	end
-	local function fromInput(x)
-		local width = track.AbsoluteSize.X
-		if width <= 0 then
-			return
-		end
-		show(minValue + (maxValue - minValue) * math.clamp((x - track.AbsolutePosition.X) / width, 0, 1))
-	end
-	show(value)
-
-	track.InputBegan:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-			sliderDragging = true
-			fromInput(input.Position.X)
-		end
-	end)
-	local moveConnection, endConnection
-	moveConnection = UserInputService.InputChanged:Connect(function(input)
-		if not track.Parent then
-			moveConnection:Disconnect()
-			return
-		end
-		if
-			sliderDragging
-			and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch)
-		then
-			fromInput(input.Position.X)
-		end
-	end)
-	endConnection = UserInputService.InputEnded:Connect(function(input)
-		if not track.Parent then
-			endConnection:Disconnect()
-			return
-		end
-		if
-			sliderDragging
-			and (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch)
-		then
-			sliderDragging = false
-			save()
-		end
-	end)
-
-	-- Botones para mando y para ajustes rápidos
-	addRow("Ajuste rápido:", {
-		{
-			text = "−5",
-			onActivated = function()
-				show(value - 5)
-				save()
-			end,
-		},
-		{
-			text = "+5",
-			onActivated = function()
-				show(value + 5)
-				save()
-			end,
-		},
-		{
-			text = "Lento (16)",
-			onActivated = function()
-				show(minValue)
-				save()
-			end,
-		},
-		{
-			text = "Máximo",
-			onActivated = function()
-				show(maxValue)
-				save()
-			end,
-		},
-	})
-	addRow("La barra cambia tu velocidad en la base. En las zonas corres siempre a tu máximo y dentro de las casas a 40 o menos.")
-end
-
 local RENDERERS = {
-	speed = renderSpeed,
 	workshop = renderWorkshop,
 	shop = renderShop,
 	plot = function()
 		renderMuseum()
 		renderPlotUpgrades()
 	end,
-	backpack = renderBackpack,
 	boss = renderBoss,
 	pets = renderPets,
-	robux = renderRobux,
 	rewards = renderRewards,
-	spin = renderSpin,
 	settings = renderSettings,
 	carry = renderCarry,
 }
@@ -1670,28 +1254,28 @@ function render(keepSelection)
 end
 
 function Ui.closePanel()
-	openPanelId = nil
-	panel.Visible = false
-	GuiService.SelectedObject = nil
-	ContextActionService:UnbindAction("CerrarMenu")
+	local active=views[openPanelId]
+	if active and active.reset then active:reset() end
+	openPanelId=nil
+	modals:hide()
 end
 
-function Ui.openPanel(panelId)
-	if not RENDERERS[panelId] or not state then
-		return
+function Ui.openPanel(panelId,focus)
+	local view=views[panelId]
+	if not state or not (view or RENDERERS[panelId]) then return end
+	local previous=views[openPanelId]
+	if previous and previous.reset then previous:reset() end
+	if panelId=="workshop" and #bench.slots==0 then bench.target=Gameplay.suggestTarget(state) end
+	openPanelId=panelId
+	if view then
+		view:update(state)
+		if focus=="bigBackpack" and panelId=="robux" then view:focusBackpack() end
+		modals:show(panelId)
+	else
+		panelList.CanvasPosition=Vector2.zero
+		modals:show("Menu")
+		render(false)
 	end
-	if panelId == "workshop" and #bench.slots == 0 then
-		bench.target = Gameplay.suggestTarget(state)
-	end
-	openPanelId = panelId
-	panel.Visible = true
-	render(false)
-	ContextActionService:BindAction("CerrarMenu", function(_, inputState)
-		if inputState == Enum.UserInputState.Begin then
-			Ui.closePanel()
-		end
-		return Enum.ContextActionResult.Sink
-	end, false, Enum.KeyCode.ButtonB)
 end
 
 local function togglePanel(panelId)
@@ -1711,26 +1295,6 @@ end
 -- de botones a la derecha. Se escala según la pantalla y el ajuste «Tamaño».
 -- ---------------------------------------------------------------------------
 
-local SCALE_SETTING = { 0.85, 1, 1.18 }
-
-local function updateScale()
-	if not hud.scale then
-		return
-	end
-	local camera = Workspace.CurrentCamera
-	local viewport = (camera and camera.ViewportSize) or Vector2.new(1280, 720)
-	local base = math.clamp(math.min(viewport.X, viewport.Y) / 720, 0.65, 1.25)
-	-- En consola (TV, sin táctil ni teclado) se agranda para leerse a distancia.
-	if UserInputService.GamepadEnabled and not UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled then
-		base *= 1.15
-	end
-	local choice = 2
-	if state and state.settings then
-		choice = state.settings.scale or 2
-	end
-	hud.scale.Scale = base * (SCALE_SETTING[choice] or 1)
-end
-
 local function rewardsPending()
 	if not state then
 		return false
@@ -1746,104 +1310,11 @@ local function rewardsPending()
 	return false
 end
 
-local lastHudCoins = nil
-local lastHudSpeed = nil
-
-local function pulseStat(scaleObj)
-	if not scaleObj then
-		return
-	end
-	scaleObj.Scale = 1.1
-	TweenService:Create(scaleObj, TweenInfo.new(0.22, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Scale = 1 })
-		:Play()
-end
-
 local routeId,routeText,neededSlots
 local function updateHud()
-	if not state then
-		return
-	end
-	updateScale()
-	hud.coins.Text = string.format("<b>%s</b>", formatNumber(state.coins))
-	if lastHudCoins ~= nil and state.coins > lastHudCoins then
-		pulseStat(hud.coinsScale)
-	end
-	lastHudCoins = state.coins
-	hud.level.Text = string.format("Nivel <b>%d</b>", state.level)
-	local fraction = 1
-	if state.levelNeed > 0 then
-		fraction = math.clamp(state.levelXp / state.levelNeed, 0, 1)
-		hud.xpText.Text = string.format("%d / %d XP", state.levelXp, state.levelNeed)
-	else
-		hud.xpText.Text = "Nivel máximo"
-	end
-	hud.xpFill.Size = UDim2.fromScale(fraction, 1)
-	-- DEC-024: la velocidad es una estadística; se muestra abreviada y con su velocidad física
-	hud.speed.Text = string.format(
-		"<b>Velocidad %s</b>  (corres a %.0f)",
-		PlayerLogic.formatBig(state.speed),
-		state.walkSpeed
-	)
-	if lastHudSpeed ~= nil and state.speed > lastHudSpeed then
-		pulseStat(hud.speedScale)
-	end
-	lastHudSpeed = state.speed
-	local reached = GameData.Zones[state.highestZone]
-	local following = GameData.Zones[state.highestZone + 1]
-	if following then
-		hud.zone.Text = string.format(
-			"Zona máx.: %s · siguiente: %s",
-			reached and reached.name or "ninguna",
-			PlayerLogic.formatBig(following.minSpeed)
-		)
-	else
-		hud.zone.Text = "Zona máx.: " .. (reached and reached.name or "ninguna")
-	end
-	hud.carry.Text = string.format(
-		"Carga %d/%d · Mochila %d/%d",
-		state.carriedCount,
-		state.carryCapacity,
-		state.partCount + state.carriedCount,
-		state.capacity
-	)
-	if state.carriedCount > 0 then
-		hud.loot.Visible = true
-		local value = math.floor(state.carriedCoins * state.coinMultiplier)
-		local reward = value > 0 and (" · +" .. formatNumber(value) .. " al guardar") or ""
-		local full = state.carriedCount >= state.carryCapacity or state.freeSpace <= 0
-		hud.loot.Text = (full and "<b>Carga llena · Vuelve a la base</b>" or "<b>Botín en riesgo</b>") .. reward
-	else
-		hud.loot.Visible = false
-	end
-	hud.museum.Text = string.format(
-		"Plot +%.1f/min · suerte +%.1f%%",
-		state.museumIncomePerMinute,
-		state.plotLuck * 100
-	)
-
-	local tutorial = state.tutorial
-	if tutorial then
-		hud.objectiveCard.Visible = true
-		hud.objective.Text = string.format(
-			"<b>Objetivo %d/%d</b> · %s (%d/%d) · <font color=\"#aaaab9\">premio %d</font>",
-			tutorial.index,
-			tutorial.total,
-			routeText or tutorial.text,
-			tutorial.progress,
-			tutorial.target,
-			tutorial.reward
-		)
-	else
-		hud.objectiveCard.Visible = false
-	end
-
-	hud.badges.rewards.Visible = rewardsPending()
-	hud.badges.spin.Visible = state.spin.canFree or state.spin.extra > 0
+	hud:update(state,routeText,rewardsPending())
+	views.speed:update(state)
 end
-
--- ---------------------------------------------------------------------------
--- Guía del tutorial: una línea luminosa del personaje al destino (DEV-002)
--- ---------------------------------------------------------------------------
 
 local guide = { beam = nil, from = nil, to = nil, target = nil }
 
@@ -1995,307 +1466,37 @@ local function updateGuide()
 	guide.beam.Enabled = horizontal.Magnitude > (routeId == "house" and 3 or 6)
 end
 
-local function card(name, props)
-	local frame = new("Frame", {
-		Name = name,
-		Size = UDim2.fromOffset(240, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundColor3 = COLORS.panel,
-		BackgroundTransparency = 0.12,
-	}, {
-		corner(12),
-		padding(9),
-		new("UIStroke", { Color = COLORS.brass, Thickness = 1.8, Transparency = 0.15 }), -- ART-019: borde más nítido
-		new("UIGradient", {
-			Rotation = 90,
-			Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(205, 212, 232)),
-		}),
-		new("UIListLayout", { Padding = UDim.new(0, 3), SortOrder = Enum.SortOrder.LayoutOrder }),
-	})
-	for key, value in props or {} do
-		frame[key] = value
-	end
-	return frame
-end
-
-local RAIL_BUTTONS = {
-	{ id = "backpack", text = "Mochila", key = "B", icon = "mochila" },
-	{ id = "speed", text = "Velocidad", key = "V", icon = "velocidad" }, -- DEC-024
-	{ id = "rewards", text = "Premios", key = "P", icon = "premios" },
-	{ id = "spin", text = "Ruleta", key = "R", icon = "ruleta" },
-	{ id = "robux", text = "Robux", key = "M", icon = "robux" },
-	{ id = "settings", text = "Ajustes", key = "O", icon = "ajustes" },
-}
-
 local function buildHud()
-	gui = new("ScreenGui", {
-		Name = "BuildAWatchUI",
-		ResetOnSpawn = false,
-		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+	local K=require(script.Parent.Kit)
+	gui=new("ScreenGui",{
+		Name = "BuildAWatchUI", ResetOnSpawn=false, ZIndexBehavior=Enum.ZIndexBehavior.Sibling,
 	})
-	hud.scale = new("UIScale", { Scale = 1 })
-	hud.scale.Parent = gui
-
-	-- Columna izquierda: dinero y nivel; velocidad, carga y plot
-	local left = new("Frame", {
-		Name = "Izquierda",
-		Position = UDim2.fromOffset(10, 10),
-		Size = UDim2.fromOffset(240, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
-	}, {
-		new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
-	})
-
-	local money = card("Dinero", { LayoutOrder = 1 })
-	hud.coins = label("", 24, COLORS.accent, { LayoutOrder = 1 })
-	hud.coinsScale = new("UIScale", { Scale = 1 })
-	hud.coinsScale.Parent = hud.coins
-	local coinIcon = iconImage("monedas", 26)
-	if coinIcon then
-		coinIcon.AnchorPoint = Vector2.new(1, 0)
-		coinIcon.Position = UDim2.new(1, 0, 0, 0)
-		coinIcon.Parent = hud.coins
-	end
-	hud.level = label("", 15, COLORS.text, { LayoutOrder = 2 })
-	local xpBar = new("Frame", {
-		Size = UDim2.new(1, 0, 0, 15),
-		BackgroundColor3 = COLORS.row,
-		LayoutOrder = 3,
-	}, {
-		corner(7),
-		new("UIStroke", { Color = COLORS.brass, Thickness = 1, Transparency = 0.45 }),
-	})
-	hud.xpFill = new("Frame", { Size = UDim2.fromScale(0, 1), BackgroundColor3 = COLORS.ok }, {
-		corner(7),
-		new("UIGradient", {
-			Color = ColorSequence.new(Color3.fromRGB(98, 224, 140), Color3.fromRGB(64, 200, 225)),
-		}),
-	})
-	hud.xpFill.Parent = xpBar
-	hud.xpText = new("TextLabel", {
-		Size = UDim2.fromScale(1, 1),
-		BackgroundTransparency = 1,
-		Font = Enum.Font.GothamMedium,
-		TextSize = 11,
-		TextColor3 = COLORS.text,
-		Text = "",
-		ZIndex = 2,
-	})
-	hud.xpText.Parent = xpBar
-	for _, item in { hud.coins, hud.level, xpBar } do
-		item.Parent = money
-	end
-	money.Parent = left
-
-	local info = card("Estado", { LayoutOrder = 2 })
-	hud.speed = label("", 16, COLORS.text, { LayoutOrder = 1 })
-	hud.speedScale = new("UIScale", { Scale = 1 })
-	hud.speedScale.Parent = hud.speed
-	hud.zone = label("", 13, COLORS.muted, { LayoutOrder = 2 })
-	hud.carry = label("", 13, COLORS.muted, { LayoutOrder = 3 })
-	hud.training = label("", 13, COLORS.ok, { LayoutOrder = 4, Visible = false })
-	hud.loot = label("", 13, COLORS.error, { LayoutOrder = 5, Visible = false })
-	hud.museum = label("", 13, COLORS.muted, { LayoutOrder = 6 })
-	for _, item in { hud.speed, hud.zone, hud.carry, hud.training, hud.loot, hud.museum } do
-		item.Parent = info
-	end
-	-- ART-016: panel plegable. Plegado deja solo la velocidad (y el entrenamiento o el botín
-	-- cuando aparecen); en pantallas táctiles empieza plegado para dejar sitio al juego.
-	local foldButton = new("TextButton", {
-		Name = "Plegar",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromOffset(26, 22),
-		BackgroundColor3 = COLORS.row,
-		Font = Enum.Font.GothamBold,
-		TextSize = 14,
-		TextColor3 = COLORS.text,
-		Text = "-",
-		Selectable = true,
-	}, { corner(6) })
-	local function setFolded(folded)
-		hud.statusFolded = folded
-		for _, item in { hud.zone, hud.carry, hud.museum } do
-			item.Visible = not folded
-		end
-		foldButton.Text = folded and "+" or "-" -- Gotham no tiene ▾/▸ (salían como «□»)
-	end
-	foldButton.Activated:Connect(function()
-		Ui.playSound("boton")
-		setFolded(not hud.statusFolded)
-	end)
-	foldButton.Parent = hud.speed
-	setFolded(UserInputService.TouchEnabled and not UserInputService.KeyboardEnabled)
-	info.Parent = left
-	left.Parent = gui
-
-	-- Arriba al centro: objetivo del tutorial y notificaciones debajo
-	local top = new("Frame", {
-		Name = "Centro",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 10),
-		Size = UDim2.new(0.5, 0, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
-	}, {
-		new("UISizeConstraint", { MinSize = Vector2.new(260, 0), MaxSize = Vector2.new(460, 4000) }),
-		new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
-	})
-	hud.objectiveCard = card("Objetivo", { LayoutOrder = 1, Size = UDim2.new(1, 0, 0, 0), Visible = false })
-	hud.objective = label("", 14, COLORS.accent, { LayoutOrder = 1 })
-	hud.objective.Parent = hud.objectiveCard
-	hud.objectiveCard.Parent = top
-	toastList = new("Frame", {
-		Name = "Notificaciones",
-		LayoutOrder = 2,
-		Size = UDim2.new(1, 0, 0, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
-	}, {
-		new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
-	})
-	toastList.Parent = top
-	top.Parent = gui
-
-	-- Derecha: barra de botones (a media altura: no tapa el salto táctil)
-	local rail = new("Frame", {
-		Name = "Botones",
-		AnchorPoint = Vector2.new(1, 0.5),
-		Position = UDim2.new(1, -10, 0.42, 0),
-		Size = UDim2.fromOffset(120, 0),
-		AutomaticSize = Enum.AutomaticSize.Y,
-		BackgroundTransparency = 1,
-	}, {
-		new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }),
-	})
-	local showKeys = UserInputService.KeyboardEnabled and not UserInputService.TouchEnabled
-	hud.badges = {}
-	for index, info in RAIL_BUTTONS do
-		local text = info.text
-		if showKeys then
-			text ..= " [" .. info.key .. "]"
-		end
-		local item = button(text, true, function()
-			togglePanel(info.id)
-		end)
-		item.Name = "Boton" .. info.text
-		item.LayoutOrder = index
-		item.Size = UDim2.fromOffset(120, 44)
-		-- ART-015: carbón con borde de latón (antes bloques azules); el icono da el color
-		item.BackgroundColor3 = COLORS.panel
-		item.BackgroundTransparency = 0.1
-		local stroke = item:FindFirstChildOfClass("UIStroke")
-		if stroke then
-			stroke.Color = COLORS.brass
-			stroke.Thickness = 2
-			stroke.Transparency = 0.1
-		end
-		local icon = iconImage(info.icon, 30)
-		if icon then
-			icon.AnchorPoint = Vector2.new(0, 0.5)
-			icon.Position = UDim2.new(0, 6, 0.5, 0)
-			icon.Parent = item
-			item.TextXAlignment = Enum.TextXAlignment.Right
-			new("UIPadding", { PaddingRight = UDim.new(0, 8) }).Parent = item
-		end
-		local badge = new("TextLabel", {
-			Name = "Aviso",
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.new(1, -4, 0, 4),
-			Size = UDim2.fromOffset(20, 20),
-			BackgroundColor3 = COLORS.error,
-			Font = Enum.Font.GothamBold,
-			Text = "!",
-			TextSize = 14,
-			TextColor3 = COLORS.text,
-			Visible = false,
-			ZIndex = 3,
-		}, { corner(10) })
-		badge.Parent = item
-		hud.badges[info.id] = badge
-		item.Parent = rail
-	end
-	rail.Parent = gui
-
-	-- Menú central
-	panel = new("Frame", {
-		Name = "Menu",
-		AnchorPoint = Vector2.new(0.5, 0.5),
-		Position = UDim2.fromScale(0.5, 0.52),
-		Size = UDim2.fromScale(0.92, 0.72),
-		BackgroundColor3 = COLORS.panel,
-		Visible = false,
-		ZIndex = 5,
-	}, {
-		corner(14),
-		new("UIStroke", { Color = COLORS.brass, Thickness = 2.5, Transparency = 0.1 }),
-		new("UIGradient", {
-			Rotation = 90,
-			Color = ColorSequence.new(Color3.fromRGB(255, 255, 255), Color3.fromRGB(210, 216, 232)),
-		}),
-		new("UISizeConstraint", { MaxSize = Vector2.new(580, 480) }),
-	})
-	new("Frame", {
-		Name = "LineaCabecera",
-		Position = UDim2.fromOffset(12, 48),
-		Size = UDim2.new(1, -24, 0, 2),
-		BackgroundColor3 = COLORS.accent,
-		BackgroundTransparency = 0.35,
-		BorderSizePixel = 0,
-		ZIndex = 6,
-	}).Parent = panel
-	panelTitle = new("TextLabel", {
-		Position = UDim2.fromOffset(14, 8),
-		Size = UDim2.new(1, -72, 0, 36),
-		BackgroundTransparency = 1,
-		Font = Enum.Font.GothamBold,
-		TextSize = 20,
-		TextColor3 = COLORS.text,
-		TextXAlignment = Enum.TextXAlignment.Left,
-		TextTruncate = Enum.TextTruncate.AtEnd,
-		Text = "",
-	})
-	panelTitle.Parent = panel
-	local closeButton = new("TextButton", {
-		Name = "Cerrar",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.new(1, -8, 0, 8),
-		Size = UDim2.fromOffset(40, 36),
-		BackgroundColor3 = COLORS.error,
-		Font = Enum.Font.GothamBold,
-		Text = "X",
-		TextSize = 18,
-		TextColor3 = COLORS.text,
-	}, { corner(8) })
-	closeButton.Activated:Connect(Ui.closePanel)
-	closeButton.Parent = panel
-	panelList = new("ScrollingFrame", {
-		Position = UDim2.fromOffset(0, 50),
-		Size = UDim2.new(1, 0, 1, -56),
-		BackgroundTransparency = 1,
-		BorderSizePixel = 0,
-		CanvasSize = UDim2.new(),
-		AutomaticCanvasSize = Enum.AutomaticSize.Y,
-		ScrollBarThickness = 6,
-		ScrollingDirection = Enum.ScrollingDirection.Y,
-	}, {
-		padding(10),
-		new("UIListLayout", { Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder }),
-	})
-	panelList.Parent = panel
-	panel.Parent = gui
-
-	gui.Parent = player:WaitForChild("PlayerGui")
-	local camera = Workspace.CurrentCamera
-	if camera then
-		camera:GetPropertyChangedSignal("ViewportSize"):Connect(updateScale)
-	end
-	updateScale()
+	modals=require(script.Parent.ModalController).new(gui,Ui.closePanel)
+	panel=modals:window("Menu","","Blueprint",626,482)
+	panelTitle=modals.windows.Menu.heading
+	panelList=K.scroll(panel,6,60,614,410)
+	padding(10).Parent=panelList
+	K.make("UIListLayout",panelList,{Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder})
+	toastList=K.frame(gui,"Avisos",0,0,318,0)
+	toastList.AnchorPoint=Vector2.new(.5,0)
+	toastList.Position=UDim2.new(.5,0,0,54)
+	toastList.ZIndex=45
+	K.make("UIListLayout",toastList,{Padding=UDim.new(0,5)})
+	local toastScale=K.make("UIScale",toastList)
+	local function resize() toastScale.Scale=math.clamp(gui.AbsoluteSize.X/1060,.62,1) end
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+	local ctx={gui=gui,modals=modals,open=Ui.openPanel,toggle=togglePanel,request=request,
+		sound=Ui.playSound,toast=Ui.toast,fmt=formatNumber}
+	views.spin=require(script.Parent.DailyWheelModal).new(ctx)
+	views.robux=require(script.Parent.RobuxShopModal).new(ctx)
+	views.backpack=require(script.Parent.BackpackModal).new(ctx)
+	views.speed=require(script.Parent.SpeedHudController).new(ctx)
+	hud=require(script.Parent.WatchHud).new(ctx)
+	gui.Parent=player:WaitForChild("PlayerGui")
+	resize()
+	modals:resize()
 end
 
--- Cada medio segundo: guía, puertas (por si aparecieron con streaming) y
--- cierre del menú si el jugador se aleja de la estación.
 local function watchDistance()
 	task.spawn(function()
 		while true do
@@ -2556,7 +1757,9 @@ function Ui.setState(newState)
 	routeId,routeText,neededSlots = Gameplay.objective(state)
 	updateHud()
 	updateGates()
-	if openPanelId and not sliderDragging then
+	if views[openPanelId] then
+		if openPanelId~="speed" then views[openPanelId]:update(state) end
+	elseif openPanelId then
 		render(true)
 	end
 end

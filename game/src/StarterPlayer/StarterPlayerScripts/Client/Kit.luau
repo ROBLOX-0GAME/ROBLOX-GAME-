@@ -1,7 +1,10 @@
 -- UI-010. Medidas en el lienzo de diseño. ModalController escala el conjunto.
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local Assets=require(ReplicatedStorage.Shared.UIAssets)
-local K={icon=Assets.icon,at=UDim2.fromOffset,fill=UDim2.fromScale(1,1)}
+local K={}
+K.icon=Assets.icon
+K.at=UDim2.fromOffset
+K.fill=UDim2.fromScale(1,1)
 local hex=Color3.fromHex
 K.ink=hex("0C192A")
 K.panel=hex("132941")

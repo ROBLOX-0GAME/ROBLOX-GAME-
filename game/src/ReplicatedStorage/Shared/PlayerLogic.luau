@@ -1834,7 +1834,19 @@ function PlayerLogic.getSetting(data, settingId)
 	return nil
 end
 
+function PlayerLogic.speedLimit(data)
+	return math.max(Config.BASE_WALKSPEED,math.floor(math.min(PlayerLogic.walkSpeed(data),Config.LOBBY_MAX_WALKSPEED)))
+end
+
 function PlayerLogic.setSetting(data, settingId, value)
+	if settingId=="runSpeed" then
+		if data.settings.lockSpeed==1 then return false,"Desactiva Fijar velocidad primero." end
+		if type(value)=="number" and value>=Config.BASE_WALKSPEED and value<=Config.LOBBY_MAX_WALKSPEED then
+			value=math.min(value,PlayerLogic.speedLimit(data))
+		end
+	elseif settingId=="lockSpeed" and value==1 then
+		data.settings.runSpeed=math.floor(PlayerLogic.lobbySpeed(data))
+	end
 	for _, setting in GameData.Settings do
 		if setting.id == settingId then
 			if not PlayerLogic.validSetting(setting, value) then

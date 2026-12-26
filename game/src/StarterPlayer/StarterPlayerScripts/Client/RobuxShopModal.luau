@@ -72,6 +72,14 @@ function Shop.new(ctx)
 		purchase(panel,key,false,14,303,264)
 	end
 	self.choose(1)
+	function self:focusBackpack()
+		self.choose(1)
+		local list=pages[1].Contenido
+		list.CanvasPosition=Vector2.zero
+		local card=list.bigBackpack
+		card.UIStroke.Color=K.gold
+		task.delay(3,function() card.UIStroke.Color=K.edge end)
+	end
 	function self:update(s)
 		for key,p in self.passes do
 			local owned=s.passes[key]==true
