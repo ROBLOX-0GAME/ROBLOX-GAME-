@@ -5,8 +5,8 @@ local L=require(Shared.PlayerLogic)
 local I=require(Shared.InterfaceLogic)
 local K=require(script.Parent.Kit)
 local Bag={}
-local pets={phoenix="ChronoPhoenix",titan="QuartzTitan",chronolord="TimeLord",supreme="SupremePet",mouse="Settings",cat="Star",hawk="Blueprint",fox="GoldCapsule",dragon="Bolt"}
-local pieceIcons={"PartsCrate","Settings","Blueprint","SpeedDial"}
+local pets={phoenix="ChronoPhoenix",titan="QuartzTitan",chronolord="TimeLord",supreme="SupremePet",mouse="Mouse",cat="Cat",hawk="Hawk",fox="Fox",dragon="Dragon"}
+local pieceIcons={"Case","Movement","Dial","Hands"}
 
 function Bag.new(ctx)
 	local box=ctx.modals:window("backpack","Mochila","Backpack",850,490)

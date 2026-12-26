@@ -1101,7 +1101,7 @@ local function renderBoss()
 	end
 end
 
--- Tienda Robux (DEV-006). Los IDs en 0 se muestran como «Próximamente».
+-- Ajustes y repetición de la introducción.
 local replayIntroHandler = nil
 
 local function renderSettings()

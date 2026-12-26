@@ -15,7 +15,7 @@ def source(name):
     def tex(x,y):
         i = (w*(h-1-min(h-1,max(0,int(y*h/520))))+min(w-1,max(0,int(x*w/520))))*4
         r,g,b = (round(c*255) for c in a[i:i+3])
-        if min(r,g,b)>232:
+        if a[i+3]<.35 or (name.endswith('.jpeg') and min(r,g,b)>232):
             return 0
         return max(1,((r>>3)<<10)+((g>>3)<<5)+(b>>3))
     return tex
@@ -39,13 +39,20 @@ def icon(tex,key,x,y,s,size,radius=.13):
         if a*a+b*b>radius*radius:return 0
         return tex(x+(u-.5)*s,y+(v-.5)*s)
     return key,size,size,sample
+pets=source('art/referencias/MascotasRelojeras.png')
+def portrait(key,x,y,span):
+    return icon(lambda u,v:pets(u*520/1400,v*520/1220),key,x,y,span,52,.2)
+companions=[portrait('Mouse',248,235,330),portrait('Cat',700,235,330),portrait('Fox',1160,235,330),
+            portrait('Hawk',245,603,370),portrait('Dragon',700,603,370)]
+parts=[icon(source('art/texturas/export/ico_pz_'+name+'.png'),key,260,260,396,48)
+       for key,name in [('Case','caja'),('Movement','calibre'),('Dial','esfera'),('Hands','manecillas')]]
 dock=source('ui3.jpeg')
 hud=source('ui4.jpeg')
-save('UIDockArt',[icon(dock,key,[110,260,410][i%3],[179,342][i//3],136,88)
+save('UIDockArt',companions+[icon(dock,key,[110,260,410][i%3],[179,342][i//3],136,88)
     for i,key in enumerate(['Backpack','Bolt','Gift','Wheel','Robux','Settings'])]+
     [icon(hud,key,x,201,102,54,.24) for key,x in [('Coin',76),('Star',196),('Blueprint',451)]])
 cards=source('UI2.jpeg')
-save('UICardArt',[icon(cards,key,[71,197,323,449][i%4],[189,330][i//4],119,86)
+save('UICardArt',parts+[icon(cards,key,[71,197,323,449][i%4],[189,330][i//4],119,86)
     for i,key in enumerate(['SupremePet','GoldCapsule','CosmicCapsule','ChronoPhoenix','QuartzTitan','TimeLord','SpeedDial','PartsCrate'])])
 wheel=source('ui6.jpeg')
 def bezel(u,v):

@@ -11,7 +11,8 @@ for _,data in {require(script.Parent.UIDockArt),require(script.Parent.UICardArt)
 	require(script.Parent.UIFaceArt),require(script.Parent.UIWheelArt)} do
 	for name,row in data do sources[name]=row end
 end
-local fallback={Backpack="mochila",Bolt="velocidad",Gift="premios",Wheel="ruleta",Robux="robux",Settings="ajustes",
+local fallback={Mouse="premios",Cat="premios",Fox="premios",Hawk="premios",Dragon="premios",
+	Case="carga",Movement="ajustes",Dial="ruleta",Hands="velocidad",Backpack="mochila",Bolt="velocidad",Gift="premios",Wheel="ruleta",Robux="robux",Settings="ajustes",
 	PartsCrate="carga",Star="premios",Blueprint="ruleta",SpeedDial="velocidad",Coin="monedas",
 	SupremePet="premios",GoldCapsule="premios",CosmicCapsule="premios",TimeLord="ruleta",QuartzTitan="carga",ChronoPhoenix="velocidad"}
 local cache={}

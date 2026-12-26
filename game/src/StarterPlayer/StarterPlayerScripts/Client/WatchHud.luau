@@ -113,8 +113,8 @@ function Hud.new(ctx)
 		end
 		self.badges.rewards.Visible=pending
 		self.badges.spin.Visible=s.spin.canFree or s.spin.extra>0
-		if self.spinDay~=os.date("!%Y%j") then
-			self.spinDay=os.date("!%Y%j")
+		if self.spinDay~=math.floor(os.time()/86400) then
+			self.spinDay=math.floor(os.time()/86400)
 			task.delay(s.spin.untilTomorrow,function()
 				if self.badges.spin.Parent then self.badges.spin.Visible=true end
 			end)

@@ -5,7 +5,7 @@ local Config=require(Shared.Config)
 local K=require(script.Parent.Kit)
 local Shop={}
 local icons={phoenix="ChronoPhoenix",titan="QuartzTitan",chronolord="TimeLord",supremePet="SupremePet",
-	fox="GoldCapsule",hawk="Blueprint",dragon="Bolt",moneyX2="Coin",bigBackpack="Backpack",petSlot="SupremePet",
+	fox="Fox",hawk="Hawk",dragon="Dragon",moneyX2="Coin",bigBackpack="Backpack",petSlot="SupremePet",
 	vip="Star",extraSpin="Wheel",coinsSmall="Coin",coinsMedium="PartsCrate",coinsLarge="Gift"}
 function Shop.new(ctx)
 	local box=ctx.modals:window("robux","Tienda Robux","Robux",858,496)

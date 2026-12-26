@@ -56,10 +56,9 @@ function Wheel.new(ctx)
 		K.enable(buy,not self.busy and (Config.PRODUCT_IDS.extraSpin or 0)>0,K.blue)
 	end
 	function self:update(state)
-		self.data=state.spin
-		if self.data~=self.previous then
+		if self.data~=state.spin then
+			self.data=state.spin
 			self.resetAt=os.time()+state.spin.untilTomorrow
-			self.previous=self.data
 		end
 		refresh()
 	end
