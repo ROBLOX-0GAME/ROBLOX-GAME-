@@ -92,4 +92,9 @@ function Gameplay.objective(state)
 	return step.guide,step.text
 end
 
+-- Redondear una sola vez sobre el lote, como en PlayerLogic.sell.
+function Gameplay.saleQuote(base,amount,multiplier)
+	return math.floor(base * amount * multiplier)
+end
+
 return Gameplay

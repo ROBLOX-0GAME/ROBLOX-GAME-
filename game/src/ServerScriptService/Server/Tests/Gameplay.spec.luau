@@ -118,4 +118,24 @@ return function(t)
 			t.ok(L.assemblePreview(id,keys).perfect,id)
 		end
 	end)
+	t.test("Los importes del lote coinciden con el servidor con mascotas equipadas",function()
+		local d=L.newData()
+		d.pets.mouse=3
+		d.equipped.mouse=3
+		local w=L.watchKey("pocket",1,0)
+		local k=L.pieceKey("pocket",1,1)
+		d.watches[w]=3
+		d.pieces[k]=3
+		d.parts.gear=3
+		for _,case in {
+			{L.sell,w,L.watchInfo(w).sell},
+			{L.sellPiece,k,L.pieceSellValue(k)},
+			{L.sellPart,"gear",D.Parts.gear.sell},
+		} do
+			local before=d.coins
+			local shown=G.saleQuote(case[3],3,L.buildView(d).coinMultiplier)
+			t.ok(case[1](d,case[2],3),"venta del lote")
+			t.eq(d.coins-before,shown,"cobro de "..case[2])
+		end
+	end)
 end

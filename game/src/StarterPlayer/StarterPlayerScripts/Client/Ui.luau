@@ -574,8 +574,8 @@ local function renderWorkshop()
 				"Resultado: <b>%s</b> · %s · vende %s · exhibido +%s/min · suerte +%.2f%%%s",
 				info.name,
 				rarityTag(info.rarityName),
-				formatNumber(info.sell),
-				PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(info.key)),
+				formatNumber(Gameplay.saleQuote(info.sell,1,state.coinMultiplier)),
+				PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(info.key) * state.coinMultiplier),
 				info.luck * 100,
 				info.perfect and "  <b>✦ ¡Reloj perfecto!</b>" or ""
 			), {
@@ -667,26 +667,35 @@ local function renderWorkshop()
 	end
 end
 
+-- El servidor sigue comprobando existencias, distancia y precio al vender.
+local function saleRow(name,owned,price,action,key)
+	local count = math.min(owned,Config.MAX_SELL_AMOUNT)
+	local single = formatNumber(Gameplay.saleQuote(price,1,state.coinMultiplier))
+	local description = string.format("%s × %d · %s monedas c/u",name,owned,single)
+	local buttons = {{
+		text = "Vender 1",
+		onActivated = function() request(action,key,1) end,
+	}}
+	if count > 1 then
+		local total = formatNumber(Gameplay.saleQuote(price,count,state.coinMultiplier))
+		description ..= string.format(" · Lote de %d por %s",count,total)
+		table.insert(buttons,{
+			text = "Vender "..count,
+			onActivated = function() request(action,key,count) end,
+		})
+	end
+	addRow(description,buttons)
+end
+
 local function renderShop()
 	addHeader("Vender relojes")
+	if state.coinMultiplier > 1 then
+		addRow("Los importes ya incluyen tus bonos de monedas.")
+	end
 	local any = false
 	for _, entry in sortedWatches(state.watches) do
 		any = true
-		local key, owned = entry.key, entry.amount
-		addRow(string.format("<b>%s</b> × %d  ·  %s monedas c/u", entry.info.name, owned, formatNumber(entry.info.sell)), {
-			{
-				text = "Vender 1",
-				onActivated = function()
-					request("sell", key, 1)
-				end,
-			},
-			{
-				text = "Vender todos",
-				onActivated = function()
-					request("sell", key, math.min(owned, Config.MAX_SELL_AMOUNT))
-				end,
-			},
-		})
+		saleRow("<b>"..entry.info.name.."</b>",entry.amount,entry.info.sell,"sell",entry.key)
 	end
 	if not any then
 		addRow("No tienes relojes. Ármalos en la mesa de tu plot.")
@@ -703,27 +712,8 @@ local function renderShop()
 		return a.info.rarity > b.info.rarity
 	end)
 	for _, entry in pieceList do
-		local key, owned = entry.key, entry.amount
-		addRow(string.format(
-			"%s × %d  %s · %s c/u",
-			entry.info.name,
-			owned,
-			rarityTag(entry.info.rarityName),
-			formatNumber(PlayerLogic.pieceSellValue(key))
-		), {
-			{
-				text = "Vender 1",
-				onActivated = function()
-					request("sellPiece", key, 1)
-				end,
-			},
-			{
-				text = "Vender todas",
-				onActivated = function()
-					request("sellPiece", key, math.min(owned, Config.MAX_SELL_AMOUNT))
-				end,
-			},
-		})
+		local name = entry.info.name.." "..rarityTag(entry.info.rarityName)
+		saleRow(name,entry.amount,PlayerLogic.pieceSellValue(entry.key),"sellPiece",entry.key)
 	end
 	if #pieceList == 0 then
 		addRow("No tienes piezas de reloj sueltas.")
@@ -736,20 +726,7 @@ local function renderShop()
 		if owned > 0 and not GameData.Parts[partId].protected then
 			anyPart = true
 			local part = GameData.Parts[partId]
-			addRow(string.format("<b>%s</b> × %d  ·  %d monedas c/u", part.name, owned, part.sell), {
-				{
-					text = "Vender 1",
-					onActivated = function()
-						request("sellPart", partId, 1)
-					end,
-				},
-				{
-					text = "Vender todas",
-					onActivated = function()
-						request("sellPart", partId, math.min(owned, Config.MAX_SELL_AMOUNT))
-					end,
-				},
-			})
+			saleRow("<b>"..part.name.."</b>",owned,part.sell,"sellPart",partId)
 		end
 	end
 	if not anyPart then
@@ -837,7 +814,7 @@ local function renderMuseum()
 	for _, entry in sortedWatches(state.museum) do -- DEC-028: relojes con rareza
 		anyDisplayed = true
 		local key = entry.key
-		addRow(string.format("<b>%s</b> × %d exhibido  ·  +%s/min c/u", entry.info.name, entry.amount, PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key))), {
+		addRow(string.format("<b>%s</b> × %d exhibido  ·  +%s/min c/u", entry.info.name, entry.amount, PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key) * state.coinMultiplier)), {
 			{
 				text = "Retirar",
 				onActivated = function()
@@ -856,7 +833,7 @@ local function renderMuseum()
 	for _, entry in sortedWatches(state.watches) do
 		anyOwned = true
 		local key = entry.key
-		addRow(string.format("<b>%s</b> × %d  ·  vende %s o exhibe por +%s/min", entry.info.name, entry.amount, formatNumber(entry.info.sell), PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key))), {
+		addRow(string.format("<b>%s</b> × %d  ·  vende %s o exhibe por +%s/min", entry.info.name, entry.amount, formatNumber(Gameplay.saleQuote(entry.info.sell,1,state.coinMultiplier)), PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key) * state.coinMultiplier)), {
 			{
 				text = "Exhibir",
 				enabled = hasSpace,
