@@ -91,6 +91,7 @@ local function part(parent, name, frame, size, color, shape, style)
 		mesh.Parent = p
 	end
 	p.Parent = parent
+	return p
 end
 
 -- El reloj dorsal usa el color de la gema de cada especie.
@@ -170,9 +171,10 @@ local function rounded(m, id, cf, size, color, style)
 	end
 end
 
-local function model(id, scale, display)
+local function model(id, scale, display, preview)
 	local m = Instance.new("Model")
 	m.Name = id
+	local hinges = {}
 	for _, row in catalog[id] do
 		local shape, color, style, x, y, z, w, h, d, angle = table.unpack(row)
 		local cf = CFrame.new(x*scale, y*scale, z*scale) * CFrame.Angles(0,0,math.rad(angle))
@@ -190,7 +192,20 @@ local function model(id, scale, display)
 		if shape == "r" and not prototypes.r then
 			rounded(m,id,cf,size*scale,color,style)
 		else
-			part(m,id,cf,size*scale,color,shape,style)
+			local piece = part(m,id,cf,size*scale,color,shape,style)
+			if not preview and not display and id ~= "_stand" then
+				local side = x < 0 and -1 or 1
+				local wing = shape == "quill" and math.abs(x) > .85
+				local key = shape == "ring" and y > 1.2
+				local halo = shape == "halo"
+				local rotor = shape == "gear" and z > .6
+				if wing or key or halo or rotor then
+					local pivot = wing and CFrame.new(.89*side*scale,.27*scale,0)
+						or key and CFrame.new(0,1.31*scale,z*scale) or cf
+					table.insert(hinges,{part=piece,pivot=pivot,
+						rel=pivot:ToObjectSpace(cf), side=side, wing=wing, key=key, halo=halo})
+				end
+			end
 		end
 	end
 	if display then
@@ -200,12 +215,23 @@ local function model(id, scale, display)
 				Vector3.new(.12,radius,radius),color,"p","m")
 		end
 	end
+	if preview then
+		m.WorldPivot = CFrame.identity
+		return m
+	end
 	local trails
 	if id ~= "_stand" then trails = effects(m,id,scale,display) end
 	m.WorldPivot = CFrame.identity
 	m.Parent = scene
-	return m, trails
+	return m, trails, hinges
 end
+
+local factory = Instance.new("BindableFunction")
+factory.Name = "MiniaturaMascota"
+factory.OnInvoke = function(id)
+	if data.Pets[id] and catalog[id] then return model(id,1,false,true) end
+end
+factory.Parent = script.Parent
 
 -- Conservar las soldaduras y el rótulo de PetService. Solo ocultar la malla local.
 local followers = {}
@@ -232,8 +258,8 @@ local function refresh()
 	for _, ball in folder:GetChildren() do
 		local id = ids[ball.Name]
 		if id and ball:IsA("BasePart") and not followers[ball] then
-			local visual, trails = model(id,.95,false)
-			local state = {visual = visual, trails = trails, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
+			local visual, trails, hinges = model(id,.95,false)
+			local state = {visual = visual, trails = trails, hinges = hinges, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
 			state.visual:PivotTo(ball.CFrame)
 			hide(ball,state)
 			for _, p in ball:GetDescendants() do hide(p,state) end
@@ -290,7 +316,22 @@ run.PreRender:Connect(function(dt)
 			local phase = t*2.8 + state.phase
 			local lift = math.sin(phase)*.085
 			local bank = math.sin(phase*.5)*.045
-			state.visual:PivotTo(ball.CFrame * CFrame.new(0,lift,0) * CFrame.Angles(0,0,bank))
+			state.spin = ((state.spin or 0)+dt*(moving and 1.8 or .8)) % (2*math.pi)
+			local pose = ball.CFrame * CFrame.new(0,lift,0) * CFrame.Angles(0,0,bank)
+			state.visual:PivotTo(pose)
+			for _,h in state.hinges do
+				local motion
+				if h.wing then
+					motion = CFrame.Angles(0,h.side*.12*math.cos(phase*2),h.side*.21*math.sin(phase*2))
+				elseif h.key then
+					motion = CFrame.Angles(0,t*1.6,0)
+				elseif h.halo then
+					motion = CFrame.new(0,.07*math.sin(phase),0)
+				else
+					motion = CFrame.Angles(0,0,state.spin)
+				end
+				h.part.CFrame = pose*h.pivot*motion*h.rel
+			end
 		end
 	end
 end)
