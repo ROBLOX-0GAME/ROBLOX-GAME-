@@ -1547,3 +1547,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Prototipo en Studio de fachadas, paisaje y HUD para la vista de llegada. Conservar acciones y colisiones, comprobar en PC y móvil sin publicar.
 
 **Resultado** Se guardó la versión 68 en Roblox sin publicar. Talleres, paisaje, torre, camino y puestos, HUD y menús en Play con Atelier y AtelierGeometry. Los seis scripts de ART-019 siguen sin cambios en Studio. Revisión visual de Jhonn y Zadiel antes de habilitar fuera de Studio. Ver [[Plan-de-Pruebas]] §38.
+
+### ART-024 — Identidad visual de las doce zonas
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
+- **Estado** En desarrollo
+- **Rutas** game/src/StarterPlayer/StarterPlayerScripts/Client/Districts.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/DistrictsGeometry.luau · art/blender/scripts/districts.py · art/blender/fuentes/CasasZonas.blend · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md
+- **Objetivo** Diseñar en Blender doce variantes de casa y ambientación por zona. Integrar como prueba visual de Studio, manteniendo accesos, botín, colisiones y reglas. Verificar en Play.
