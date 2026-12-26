@@ -60,6 +60,14 @@ local function prepareMeshes()
 		prototypes[key] = result
 		count += 1
 	end
+	-- Compartir las mallas locales con City sin consumir otro presupuesto de EditableMesh.
+	local library = Instance.new("Folder")
+	library.Name = "MallasRelojeras"
+	for name, template in prototypes do
+		template.Name = name
+		template.Parent = library
+	end
+	library.Parent = script.Parent
 	scene:SetAttribute("Prototipos",count)
 	catalog._geometry = nil
 end

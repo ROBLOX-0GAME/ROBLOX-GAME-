@@ -14,19 +14,13 @@ scene = b.context.scene
 palette = dict(ink='102443', ocean='1B4161', brass='C57838', gold='F4BA4C',
                ivory='FFF1CC', glow='8DFBFF', accent='098D8F', dark='133B5D',
                glass='59D8D5', oak='7A3B28', berry='E64F53')
-geometry, models, mats = {}, {}, {}
+models, mats = {}, {}
 # Reutilizar los mismos perfiles del Criadero. Exportar en coordenadas de Roblox.
 with b.data.libraries.load(str(source)) as (src,dst):
     dst.meshes = ['gear','ring','gem','quill','soft','r']
 shapes = {m.name:m for m in dst.meshes}
-def xyz(v):
-    return [round(q,4) for q in (v.x,v.z,v.y)]
-for key,m in shapes.items():
+for m in shapes.values():
     m.materials.clear()
-    m.calc_loop_triangles()
-    geometry[key] = dict(v=[xyz(v.co) for v in m.vertices],
-                         n=[xyz(v.normal) for v in m.vertices] if key in ('r','soft') else [],
-                         t=[[a+1,c+1,b+1] for a,b,c in (f.vertices for f in m.loop_triangles)])
 for kind in ('box','coin','orb'):
     if kind=='box':
         b.ops.mesh.primitive_cube_add(size=1)
@@ -252,6 +246,6 @@ scene.view_settings.look='AgX - Medium High Contrast'
 b.ops.wm.save_as_mainfile(filepath=str(root/'art/blender/fuentes/CiudadRelojera.blend'),compress=True)
 before,rest=client.read_text(encoding='utf-8').split('[==[',1)
 after=rest.split(']==]',1)[1]
-data=dict(palette=palette,models=models,geometry=geometry)
+data=dict(palette=palette,models=models)
 client.write_text(before+'[==['+json.dumps(data,separators=(',',':'))+']==]'+after,encoding='utf-8')
 b.ops.render.render(write_still=True)
