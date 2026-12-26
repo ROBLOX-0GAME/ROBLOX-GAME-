@@ -43,10 +43,10 @@ function Hud.new(ctx)
 		return K.text(f,"",45,1,131,36,17,color,true),f
 	end
 	local coins=stat("Coin",1,K.gold)
-	local level,card=stat("Star",2,K.text)
+	local level,card=stat("Star",2,K.white)
 	local xp=K.frame(card,"XP",45,32,128,3,K.ink,2)
 	local fill=K.frame(xp,"Progreso",0,0,0,3,K.teal,2)
-	local carry=stat("PartsCrate",3,K.text)
+	local carry=stat("PartsCrate",3,K.white)
 	local speed=stat("Bolt",4,K.teal)
 	local objective=K.frame(gui,"Objetivo",0,0,488,40,K.panel,11,K.brass)
 	objective.Position=UDim2.new(.5,0,0,9)

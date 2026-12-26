@@ -14,7 +14,7 @@ K.blue=hex("206597")
 K.gold=hex("FFCF70")
 K.brass=hex("AB8143")
 K.teal=hex("56E5E7")
-K.text=hex("F4F7FF")
+K.white=hex("F4F7FF")
 K.muted=hex("B5C9DE")
 K.green=hex("16795D")
 K.red=hex("B73944")
@@ -42,14 +42,14 @@ function K.frame(p,n,x,y,w,h,c,r,edge)
 end
 function K.text(p,t,x,y,w,h,fontSize,color,left)
 	local v=K.make("TextLabel",p,{Name="Texto",Text=t,Position=K.at(x,y),Size=K.at(w,h),
-		TextColor3=color or K.text,BackgroundTransparency=1,Font=Enum.Font.GothamBold,
+		TextColor3=color or K.white,BackgroundTransparency=1,Font=Enum.Font.GothamBold,
 		TextScaled=true,TextXAlignment=left and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center})
 	K.make("UITextSizeConstraint",v,{MaxTextSize=fontSize,MinTextSize=5})
 	return v
 end
 function K.button(p,t,x,y,w,h,color,cb)
 	local v=K.make("TextButton",p,{Name=t,Text=t,Position=K.at(x,y),Size=K.at(w,h),TextScaled=true,
-		TextColor3=K.text,Font=Enum.Font.GothamBold,BackgroundColor3=color or K.blue,AutoButtonColor=true})
+		TextColor3=K.white,Font=Enum.Font.GothamBold,BackgroundColor3=color or K.blue,AutoButtonColor=true})
 	K.trim(v,9,K.edge)
 	K.make("UITextSizeConstraint",v,{MaxTextSize=17,MinTextSize=6})
 	K.make("UIPadding",v,{PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,6)})
@@ -59,7 +59,7 @@ end
 function K.enable(b,on,c)
 	b.Active,b.Selectable=on,on
 	b.BackgroundColor3=on and (c or K.green) or K.card
-	b.TextColor3=on and K.text or K.muted
+	b.TextColor3=on and K.white or K.muted
 end
 function K.image(p,key,x,y,size)
 	return K.icon(p,key,K.at(x,y),K.at(size,size))

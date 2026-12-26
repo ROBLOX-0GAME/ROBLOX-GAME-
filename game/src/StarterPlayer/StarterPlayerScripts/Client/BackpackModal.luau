@@ -112,7 +112,7 @@ function Bag.new(ctx)
 						table.insert(pieces,p.name.." ("..p.rarityName..")")
 					end
 					if info.watch.needsLegacy then table.insert(pieces,"Herencia") end
-					local desc=K.text(r,"Se consume 1 reloj. Recuperas "..table.concat(pieces,", ")..".",12,57,551,98,15,K.text,true)
+					local desc=K.text(r,"Se consume 1 reloj. Recuperas "..table.concat(pieces,", ")..".",12,57,551,98,15,K.white,true)
 					desc.TextWrapped=true
 					local confirm=K.button(r,s.freeSpace>=4 and "Confirmar" or "Faltan espacios",578,86,210,46,K.red,function()
 						self.selected=nil
