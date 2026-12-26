@@ -1626,3 +1626,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Guiar la búsqueda y el regreso según el inventario, preparar marcos sin gastar piezas y comprobar el recorrido hasta la venta y exhibición sin modificar precios ni recompensas.
 
 - **Resultado** Guía de recogida y regreso, clases pendientes, preparación opcional y cotización de lotes con bonos. 75 pruebas en PC y 75 en móvil simulado. Ver [[Plan-de-Pruebas]] DEV-028. Revisión de uso con personas nuevas pendiente.
+
+### DEV-029 — Persecuciones y cobertura
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-029
+- **Objetivo** Impedir capturas a través de paredes, rodear obstáculos y avisar del peligro hasta la salida. Comprobar escape, captura y reinicio en Studio sin cambiar la economía ni publicar.
