@@ -1628,7 +1628,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Resultado** Guía de recogida y regreso, clases pendientes, preparación opcional y cotización de lotes con bonos. 75 pruebas en PC y 75 en móvil simulado. Ver [[Plan-de-Pruebas]] DEV-028. Revisión de uso con personas nuevas pendiente.
 
 ### DEV-029 — Persecuciones y cobertura
-- **Estado** En desarrollo
+- **Estado** Completada (integración y pruebas en Studio)
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-029
 - **Objetivo** Impedir capturas a través de paredes, rodear obstáculos y avisar del peligro hasta la salida. Comprobar escape, captura y reinicio en Studio sin cambiar la economía ni publicar.
+
+- **Resultado** Capturas con cobertura, navegación por puertas, indicador de peligro y cancelación al reiniciar. Place guardada sin publicar. Ver [[Plan-de-Pruebas]] DEV-029.
