@@ -160,7 +160,11 @@ local function districts()
 				-- La primera barrera está justo detrás de la salida.
 				local frame = C(0,0,z+2.2)
 				if n==1 then
-					for _,s in {-1,1} do draw(f,"banner",frame*C(s*18,0,0),color,.76) end
+					for _,s in {-1,1} do
+						local at=frame*C(s*18,0,0)
+						draw(f,"banner",at,color,.76)
+						sign(f,at*C(0,5.28,-.53),3.82,1.28,"01")
+					end
 				else
 					draw(f,"gate",frame,color)
 					sign(f,frame*C(0,17,-1.41),13.83,1.66,string.format("%02d  ·  %s",n,info.name))
@@ -261,10 +265,10 @@ local function icon(owner,key,tone)
 	view.LightDirection=V(.5,-.75,.6)
 	local camera=Instance.new("Camera")
 	camera.FieldOfView=34
-	camera.CFrame=C.lookAt(V(1.72,1.22,-6.35),V(0,.11,0))
+	camera.CFrame=CFrame.lookAt(V(1.72,1.22,-6.35),V(0,.11,0))
 	camera.Parent=view
 	view.CurrentCamera=camera
-	draw(view,"capsule",C.identity,tone)
+	draw(view,"capsule",CFrame.identity,tone)
 	view.Parent=owner
 end
 local function style(row)
