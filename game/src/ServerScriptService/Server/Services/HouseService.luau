@@ -46,8 +46,49 @@ local HOUSE_HEIGHT = 12
 local DOOR_WIDTH = 8
 local DOOR_HEIGHT = 9
 local HOUSE_OFFSET_X = 48 -- distancia del camino al centro de la casa
--- Posición de las 3 piezas: { hacia el fondo, a lo largo de Z }
-local SPOT_OFFSETS = { { 7, -7 }, { 7, 7 }, { -3, -8 } }
+-- DEC-033. Dos muebles por pared, dejando libre la entrada y el centro.
+local FURNITURE = {
+	{8,-6,"Armario"}, {8,6,"Relojera"}, {3,-9,"Comoda"}, {3,9,"Estufa"},
+	{-3,9,"Armario"}, {-3,-9,"Relojera"}, {-9,7,"Comoda"}, {-9,-7,"Estufa"},
+}
+local function distribute(house)
+	local indices = table.clone(house.furniture)
+	for i,spot in house.spots do
+		local k = random:NextInteger(i,#indices)
+		indices[i],indices[k] = indices[k],indices[i]
+		spot.container = indices[i]
+		spot.position = spot.container.Position + Vector3.new(0,1.98,0)
+	end
+end
+
+-- Una renovación produce un único resumen. No tapar el aviso de cierre.
+local pending
+local function flush()
+	if not pending then return end
+	if workspace:GetAttribute("RaceOpen") == false then
+		task.delay(1,flush)
+		return
+	end
+	local batch = pending
+	pending = nil
+	Net.announce(batch)
+end
+local function announce(house,name,rarity)
+	if not pending then
+		pending = {kind="rarePart",count=1,part=name,rarity=rarity,zoneIndex=house.zoneIndex,houseIndex=house.index}
+		task.delay(.65,flush)
+	else
+		pending.count += 1
+		pending.second = pending.second or name
+		pending.mixed = pending.mixed or pending.zoneIndex ~= house.zoneIndex
+		if GameData.RarityIndex[rarity] > GameData.RarityIndex[pending.rarity] then
+			pending.rarity = rarity
+		end
+	end
+end
+local function clearTimer(player)
+	player:SetAttribute("HouseWakeAt",nil)
+end
 
 local function getRoot(player)
 	local character = player.Character
@@ -120,6 +161,7 @@ local function spawnSpot(house, spot)
 		light.Parent = item
 	end
 	item.Position = spot.position
+	if isPiece then item:SetAttribute("Mueble",spot.container.Name) end
 	-- Presentación (ART-015): el cliente resalta las piezas Raras o mejores (Client/Vfx)
 	item:SetAttribute("Rarity", rarityName)
 	CollectionService:AddTag(item, "PiezaRobable")
@@ -128,18 +170,18 @@ local function spawnSpot(house, spot)
 	prompt.ActionText = "Robar"
 	prompt.ObjectText = string.format("%s (%s)", name, rarityName)
 	prompt.HoldDuration = holdTime
-	prompt.MaxActivationDistance = 8
+	prompt.MaxActivationDistance = isPiece and 5 or 8
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = item
 
 	local taken = false
 	prompt.Triggered:Connect(function(player)
-		if taken then
+		if taken or spot.item ~= item then
 			return
 		end
 		local data = DataService.get(player)
 		local root = getRoot(player)
-		if not data or not root or (root.Position - item.Position).Magnitude > Config.INTERACT_DISTANCE then
+		if not data or not root or not isInside(house,root.Position) or (root.Position - item.Position).Magnitude > Config.INTERACT_DISTANCE then
 			return
 		end
 		-- Defensa en el servidor: la puerta de velocidad se abre en el cliente.
@@ -182,13 +224,7 @@ local function spawnSpot(house, spot)
 
 	-- DEC-029: aviso a todo el servidor si la pieza es Mítica o superior
 	if rarityIndex >= Config.ANNOUNCE_MIN_RARITY then
-		Net.announce({
-			kind = "rarePart",
-			rarity = rarityName,
-			part = name,
-			zone = house.zone.name,
-			zoneIndex = house.zoneIndex,
-		})
+		announce(house,name,rarityName)
 	end
 end
 
@@ -214,7 +250,9 @@ end
 -- DEC-029: renueva las piezas de todas las casas (al reiniciar la zona de carreras).
 function HouseService.resetAll()
 	for _, house in houses do
+		for player in house.visitors do clearTimer(player) end
 		house.visitors = {}
+		distribute(house)
 		for _, spot in house.spots do
 			if spot.item then
 				spot.item:Destroy()
@@ -304,6 +342,8 @@ local function buildHouse(parent, zoneIndex, zone, houseIndex, centerZ, side)
 		zone = zone,
 		model = model,
 		ownerName = ownerName,
+		index = houseIndex,
+		furniture = {},
 		min = Vector3.new(centerX - HOUSE_WIDTH / 2, -5, centerZ - HOUSE_DEPTH / 2),
 		max = Vector3.new(centerX + HOUSE_WIDTH / 2, HOUSE_HEIGHT, centerZ + HOUSE_DEPTH / 2),
 		ownerSpawn = Vector3.new(centerX + side * 6, 0, centerZ),
@@ -311,28 +351,28 @@ local function buildHouse(parent, zoneIndex, zone, houseIndex, centerZ, side)
 		spots = {},
 		bossSpots = {}, -- DEC-028: piezas antiguas durante el Cronómetro
 		thieves = {}, -- [Player] = true si robó en esta visita
-		visitors = {}, -- [Player] = os.clock() al entrar (DEC-024: el dueño despierta a los 15 s)
+		visitors = {}, -- [Player] = os.clock() al entrar (DEC-024: el dueño despierta a los 30 s)
 		chasing = nil,
 	}
 
 	-- Arte (DEV-014): la casa mira hacia el camino (la puerta da a -side en X)
 	AssetLibrary.dress(model, zone.houseAsset or ("mdl_casa_z" .. zoneIndex), { facing = Vector3.new(-side, 0, 0) })
 
-	for _, offset in SPOT_OFFSETS do
-		local position = Vector3.new(centerX + side * offset[1], 0, centerZ + offset[2])
-		local pedestal = makePart({
-			Name = "Pedestal",
-			Size = Vector3.new(2.4, 2, 2.4),
-			Position = position + Vector3.new(0, 1, 0),
-			Color = Color3.fromRGB(110, 80, 55),
-			Material = Enum.Material.Wood,
+	for index,offset in FURNITURE do
+		local position = Vector3.new(centerX + side * offset[1],1.54,centerZ + offset[2])
+		local facing = math.abs(offset[1]) > 6 and Vector3.new(-math.sign(offset[1])*side,0,0) or Vector3.new(0,0,-math.sign(offset[2]))
+		local base = makePart({
+			Name = "Mueble"..index, Size = Vector3.new(3.75,1.88,1.75),
+			Position = position, Color = Color3.fromRGB(91,51,39), Material = Enum.Material.Wood,
 		})
-		pedestal.Parent = model
-		AssetLibrary.dress(pedestal, "mdl_pedestal")
-		local spot = { position = position + Vector3.new(0, 2.9, 0), item = nil }
-		table.insert(house.spots, spot)
-		spawnSpot(house, spot)
+		base.CFrame = CFrame.lookAt(position,position+facing)
+		base:SetAttribute("Tipo",offset[3])
+		base.Parent = model
+		table.insert(house.furniture,base)
 	end
+	for _=1,5 do table.insert(house.spots,{}) end
+	distribute(house)
+	for _,spot in house.spots do spawnSpot(house,spot) end
 	-- Hueco para las piezas antiguas del Cronómetro, en el centro de la casa
 	for _ = 1, Config.BOSS_PARTS_PER_HOUSE do
 		table.insert(house.bossSpots, { kind = "boss", position = Vector3.new(centerX, 1.5, centerZ), item = nil })
@@ -435,6 +475,7 @@ local function chase(house, player)
 
 	npc.model:Destroy()
 	house.visitors[player] = nil
+				clearTimer(player)
 	house.chasing = nil
 end
 
@@ -461,11 +502,13 @@ local function tick()
 			local root = roots[player]
 			if not player.Parent or not root or not isInside(house, root.Position) then
 				house.visitors[player] = nil
+				clearTimer(player)
 			end
 		end
 		for player, root in roots do
 			if isInside(house, root.Position) and not house.visitors[player] then
 				house.visitors[player] = now
+				player:SetAttribute("HouseWakeAt",workspace:GetServerTimeNow()+Config.OWNER_WAKE_SECONDS)
 			end
 		end
 		if not house.chasing then

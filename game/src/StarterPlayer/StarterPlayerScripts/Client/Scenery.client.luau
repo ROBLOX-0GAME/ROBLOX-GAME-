@@ -31,6 +31,7 @@ local function piece(m,shape,color,size,cf)
 	return p
 end
 
+local furniture = game:GetService("HttpService"):JSONDecode([==[{"palette":{"ink":"102443","ocean":"1B4161","brass":"C57838","gold":"F4BA4C","ivory":"FFF1CC","glow":"8DFBFF","accent":"098D8F","dark":"133B5D","glass":"59D8D5","oak":"7A3B28","berry":"E64F53"},"models":{"Comoda":[["soft","oak",0,0,0,3.81,1.94,1.8,0],["soft","ink",0,-0.78,0,4,0.29,1.98,0],["soft","gold",0,0.83,0,4.08,0.22,2.03,0],["soft","dark",0,0.98,0,4.16,0.15,2.08,0],["soft","brass",-1.8,0,-0.92,0.22,1.63,0.19,0],["soft","brass",1.8,0,-0.92,0.22,1.63,0.19,0],["soft","accent",0,-0.33,-0.96,3.26,0.59,0.15,0],["gem","gold",-0.9,-0.33,-1.11,0.27,0.27,0.23,0],["gem","gold",0.9,-0.33,-1.11,0.27,0.27,0.23,0],["soft","accent",0,0.35,-0.96,3.26,0.59,0.15,0],["gem","gold",-0.9,0.35,-1.11,0.27,0.27,0.23,0],["gem","gold",0.9,0.35,-1.11,0.27,0.27,0.23,0]],"Armario":[["soft","oak",0,0,0,3.81,1.94,1.8,0],["soft","ink",0,-0.78,0,4,0.29,1.98,0],["soft","gold",0,0.83,0,4.08,0.22,2.03,0],["soft","dark",0,0.98,0,4.16,0.15,2.08,0],["soft","brass",-1.8,0,-0.92,0.22,1.63,0.19,0],["soft","brass",1.8,0,-0.92,0.22,1.63,0.19,0],["soft","accent",-0.81,0,-1,1.52,1.34,0.18,0],["gem","gold",-0.3,0,-1.17,0.28,0.36,0.24,0],["soft","oak",-1.73,2.12,0,0.28,2.24,1.8,0],["soft","accent",0.81,0,-1,1.52,1.34,0.18,0],["gem","gold",0.3,0,-1.17,0.28,0.36,0.24,0],["soft","oak",1.73,2.12,0,0.28,2.24,1.8,0],["soft","oak",0,2.12,0.84,3.33,2.24,0.19,0],["soft","brass",0,3.28,0,4.06,0.25,2.05,0],["gear","gold",0,3.33,-1,0.77,0.77,0.14,0]],"Relojera":[["soft","oak",0,0,0,3.81,1.94,1.8,0],["soft","ink",0,-0.78,0,4,0.29,1.98,0],["soft","gold",0,0.83,0,4.08,0.22,2.03,0],["soft","dark",0,0.98,0,4.16,0.15,2.08,0],["soft","brass",-1.8,0,-0.92,0.22,1.63,0.19,0],["soft","brass",1.8,0,-0.92,0.22,1.63,0.19,0],["gear","brass",-1.04,0,-0.98,1.05,1.05,0.21,0],["gem","glow",-1.04,0,-1.14,0.34,0.34,0.19,0],["gear","brass",1.04,0,-0.98,1.05,1.05,0.21,0],["gem","glow",1.04,0,-1.14,0.34,0.34,0.19,0],["gear","gold",0,0,-1.14,1.38,1.38,0.21,0],["gem","accent",0,0,-1.32,0.7,0.7,0.27,0]],"Estufa":[["soft","oak",0,0,0,3.81,1.94,1.8,0],["soft","ink",0,-0.78,0,4,0.29,1.98,0],["soft","gold",0,0.83,0,4.08,0.22,2.03,0],["soft","dark",0,0.98,0,4.16,0.15,2.08,0],["soft","brass",-1.8,0,-0.92,0.22,1.63,0.19,0],["soft","brass",1.8,0,-0.92,0.22,1.63,0.19,0],["soft","ink",0,0,-0.99,2.9,1.24,0.18,0],["quill","berry",-1.02,-0.13,-1.12,0.17,0.78,0.1,0],["quill","glow",-0.68,-0.13,-1.12,0.17,0.61,0.1,0],["quill","berry",-0.34,-0.13,-1.12,0.17,0.78,0.1,0],["quill","glow",0.0,-0.13,-1.12,0.17,0.61,0.1,0],["quill","berry",0.34,-0.13,-1.12,0.17,0.78,0.1,0],["quill","glow",0.68,-0.13,-1.12,0.17,0.61,0.1,0],["quill","berry",1.02,-0.13,-1.12,0.17,0.78,0.1,0],["soft","gold",0,0.55,-1.15,2.56,0.11,0.18,0],["soft","ink",1.49,1.67,0.61,0.48,1.76,0.46,0],["soft","brass",1.49,2.52,0.61,0.63,0.23,0.6,0]]}}]==])
 local function decorate(h,floor,door)
 	local room=group(rooms,h.Parent.Name.."_"..h.Name)
 	local pos=floor.Position*V(1,0,1)
@@ -72,10 +73,15 @@ local function decorate(h,floor,door)
 			end
 		end
 	end
-	for _,pedestal in h:GetChildren() do
-		if pedestal.Name=="Pedestal" then
-			piece(room,"soft",gold,V(2.57,.15,2.57),pedestal.CFrame*C(0,.97,0))
-			piece(room,"soft",accent,V(2.62,.29,2.62),pedestal.CFrame*C(0,-.23,0))
+	for _,base in h:GetChildren() do
+		local kind=base:GetAttribute("Tipo")
+		local rows=kind and furniture.models[kind]
+		if not rows then continue end
+		for _,row in rows do
+			local shape,tone,x,y,z,w,b,d,a=table.unpack(row)
+			local color=tone=="accent" and accent or hex(furniture.palette[tone])
+			local obj=piece(room,shape,color,V(w,b,d),base.CFrame*C(x,y,z)*R(0,0,math.rad(a)))
+			if tone=="glow" then obj.Material=Enum.Material.Neon end
 		end
 	end
 	return room
