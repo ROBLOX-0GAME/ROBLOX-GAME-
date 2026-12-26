@@ -1574,3 +1574,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Presentar las nueve mascotas existentes en Blender y probar su apariencia en Studio según las cinco referencias de c458abc. Conservar nombres, rarezas, equipamiento y bonificaciones.
 
 **Resultado** Nueve diseños en Blender y propuesta guardada en Studio sin publicar. Seguimiento con anclas simuladas 9/9. Pruebas de Studio 53 correctas, cero fallidas. Loot.spec de QA-001 no estaba en la sesión. Revisión visual pendiente de Jhonn y Zadiel.
+
+### ART-026 — Volumen y estelas de mascotas
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/companions.py · art/blender/fuentes/MascotasRelojeras.blend · art/referencias/MascotasRelojeras.png · game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau
+- **Objetivo** Aumentar las mascotas, suavizar la geometría, enriquecer sus siluetas y probar estelas al correr y efectos de rareza en Studio.
