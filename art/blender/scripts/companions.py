@@ -96,7 +96,8 @@ def piece(name,c,x,y,z,w,h,d,a=0,shape='b',style=''):
     elif name in ('Pata','Puño','Hombrera','Ceja','Hocico','Cola','Oreja','Interior','Corona') and shape=='b':
         shape='soft'
     if name!='Peana':
-        catalog[k].append([shape,c,style,*[round(v,3) for v in (x,y,z,w,h,d,a)]])
+        key = 'second' if name == 'Segundero' else shape
+        catalog[k].append([key,c,style,*[round(v,3) for v in (x,y,z,w,h,d,a)]])
     if shape in templates:
         o=bpy.data.objects.new(name,templates[shape])
         scene.collection.objects.link(o)
