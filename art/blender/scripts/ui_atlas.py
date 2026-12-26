@@ -56,7 +56,7 @@ def bezel(u,v):
 def pointer(u,v):
     x=(u-.5)*75
     if abs(x)>min(35,4+56*(1-v)):return 0
-    return wheel(259+x,41+107*v)
+    return wheel(259+x,48+112*v)
 save('UIWheelArt',[('Bezel',241,241,bezel),('Pointer',54,78,pointer)])
 def face(u,v):
     x,y=u-.5,v-.5
@@ -66,6 +66,6 @@ def face(u,v):
     # Siete sectores, uno por premio. Evitar los dos sectores ocultos por el puntero.
     n=math.atan2(x,-y)*7/math.tau
     slot=math.floor(n+.5)
-    a=([2,3,4,6,7,9,10][slot%7]+.5+n-slot)*math.tau/12
+    a=([2,3,4,6,7,9,10][slot%7]+n-slot)*math.tau/12
     return wheel(259+r*math.sin(a),263-r*math.cos(a))
 save('UIFaceArt',[('WheelDisc',240,240,face)])

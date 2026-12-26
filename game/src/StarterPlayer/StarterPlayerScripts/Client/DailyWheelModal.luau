@@ -32,7 +32,7 @@ function Wheel.new(ctx)
 		cards[i]=card
 	end
 	K.image(base,"Bezel",0,0,350)
-	local needle=K.icon(base,"Pointer",K.at(144,-9),K.at(62,88))
+	local needle=K.icon(base,"Pointer",K.at(144,-1),K.at(62,88))
 	if not needle:GetAttribute("Loaded") then K.text(base,"▼",145,0,60,48,38,K.gold) end
 	local count=K.frame(grid,"Extras",0,0,191,54,K.ink,9,K.brass)
 	count.LayoutOrder=99
@@ -46,7 +46,7 @@ function Wheel.new(ctx)
 	local function refresh()
 		if not self.data then return end
 		local s=self.data
-		local left=math.max(0,self.reset-os.time())
+		local left=math.max(0,self.resetAt-os.time())
 		local ready=s.canFree or left==0
 		extras.Text="Giros extra   ×"..s.extra
 		spin.Text=self.busy and "Girando…" or ready and "Girar · Gratis" or s.extra>0 and "Usar giro" or "Mañana"
@@ -56,7 +56,7 @@ function Wheel.new(ctx)
 	end
 	function self:update(state)
 		self.data=state.spin
-		self.reset=os.time()+state.spin.untilTomorrow
+		self.resetAt=os.time()+state.spin.untilTomorrow
 		refresh()
 	end
 	spin.Activated:Connect(function()
