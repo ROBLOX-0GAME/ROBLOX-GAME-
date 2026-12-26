@@ -21,7 +21,13 @@ Ui.init(actionRemote)
 Intro.init(Ui.request)
 Ui.onReplayIntro(Intro.replay)
 Vfx.init()
-Ui.onAction(Vfx.onAction)
+Ui.onAction(function(action, result)
+	local reveal = script.Parent:FindFirstChild("PresentarPremio")
+	if reveal and result.ok and type(result.extra) == "table" then
+		reveal:Fire(action, result.extra)
+	end
+	Vfx.onAction(action, result)
+end)
 
 stateRemote.OnClientEvent:Connect(function(state)
 	Ui.setState(state)

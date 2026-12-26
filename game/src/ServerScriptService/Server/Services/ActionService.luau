@@ -2,7 +2,7 @@
 	ActionService — única puerta de entrada de las acciones del cliente.
 
 	El cliente llama Remotes.Action:InvokeServer(acción, id, cantidad) y recibe
-	{ ok = boolean, message = string }. El servidor nunca confía en el cliente:
+	{ ok = boolean, message = string, extra = datos opcionales }. El servidor nunca confía en el cliente:
 	valida tipos, límite de solicitudes, distancia a la estación y reglas del
 	juego (PlayerLogic) antes de cambiar datos.
 ]]
@@ -49,7 +49,11 @@ local ACTIONS = {
 		plotPart = "workshop",
 		run = function(data, id)
 			local ok, message = PlayerLogic.craft(data, id)
-			return ok, message
+			if not ok then return false, message end
+			local index, list = id:match("^(%d+):(.+)$")
+			local target = GameData.WatchOrder[tonumber(index)]
+			local info = PlayerLogic.assemblePreview(target, string.split(list, ","))
+			return true, message, {watchKey = info.key}
 		end,
 	},
 	sell = {
@@ -90,8 +94,8 @@ local ACTIONS = {
 		station = "pets",
 		affectsCharacter = true,
 		run = function(data, id)
-			local ok, message = PlayerLogic.hatchEgg(data, id, random:NextNumber())
-			return ok, message
+			local ok, message, petId = PlayerLogic.hatchEgg(data, id, random:NextNumber())
+			return ok, message, ok and {petId = petId, eggId = id} or nil
 		end,
 	},
 	-- Manejo de mascotas: desde la Mochila, en cualquier lugar.
@@ -133,8 +137,8 @@ local ACTIONS = {
 	openCapsule = {
 		affectsCharacter = true,
 		run = function(data, id)
-			local ok, message = PlayerLogic.openCapsule(data, id, random:NextNumber())
-			return ok, message
+			local ok, message, petId = PlayerLogic.openCapsule(data, id, random:NextNumber())
+			return ok, message, ok and {petId = petId, eggId = id} or nil
 		end,
 	},
 	-- Capacidad de carga (DEV-013): solo en el Puesto de Carga
