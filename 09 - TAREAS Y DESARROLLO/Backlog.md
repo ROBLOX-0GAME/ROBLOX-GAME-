@@ -1556,3 +1556,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Diseñar en Blender doce variantes de casa y ambientación por zona. Integrar como prueba visual de Studio, manteniendo accesos, botín, colisiones y reglas. Verificar en Play.
 
 **Resultado** Doce variantes para las 48 casas y tramos de ambientación alrededor de la cámara. Versión 70 guardada sin publicar. Ver [[Plan-de-Pruebas]] §39. Pendiente revisión artística por Jhonn y Zadiel. No se modificaron las mecánicas ni se aprobó DOC-004.
+
+### QA-001 — Robo, captura y entrega de botín
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** ACTIVE_TASKS.md · 09 - TAREAS Y DESARROLLO/Backlog.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md · game/src/ServerScriptService/Server/Tests/Loot.spec.luau
+- **Objetivo** Comprobar en Studio el saldo y la mochila tras entregar, perder y volver a recoger botín. Añadir pruebas de regresión a RunTests y registrar resultados en el plan de pruebas.
