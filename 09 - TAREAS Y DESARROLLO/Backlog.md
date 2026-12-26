@@ -1523,6 +1523,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 ### ART-021 — Guía y plaza de la cinemática del legado
 
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
-- **Estado** En desarrollo
+- **Estado** Completada (prototipo)
 - **Rutas** art/blender/fuentes/PlazaLegado.blend · art/referencias/PlazaLegado.png · art/referencias/PlazaLegado.mp4 · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md
 - **Aceptación** Escena editable en Blender y previsualización con torre, caja de ART-020, guía animado y señal hacia la salida. Propuesta para [[Propuesta-Arranque-y-Casas]], sin cambiar el juego.
+
+**Resultado** Blender 5.3 abrió la escena autónoma de 427 objetos. Render PNG y MP4 de 148 cuadros a 12 fps, con lectura de los cuadros 1, 76 y 148 del vídeo. Recogida simulada, sin audio ni integración en Studio. Diseño y tiempos sujetos a revisión.
