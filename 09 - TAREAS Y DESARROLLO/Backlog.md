@@ -1634,3 +1634,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Impedir capturas a través de paredes, rodear obstáculos y avisar del peligro hasta la salida. Comprobar escape, captura y reinicio en Studio sin cambiar la economía ni publicar.
 
 - **Resultado** Capturas con cobertura, navegación por puertas, indicador de peligro y cancelación al reiniciar. Place guardada sin publicar. Ver [[Plan-de-Pruebas]] DEV-029.
+
+### UI-010 — HUD y menús de relojería
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] UI-010
+- **Objetivo** Implementar las siete referencias UI, ruleta de servidor, tienda, mochila agrupada con desmontaje, límite de base y modales adaptables. Validar integración y compatibilidad en Studio sin compras ni publicación.
