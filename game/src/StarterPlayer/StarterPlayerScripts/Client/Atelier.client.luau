@@ -1,6 +1,6 @@
 -- ART-023 | Prueba de dirección de arte. El servidor conserva la geometría jugable.
 local RunService = game:GetService("RunService")
-if not RunService:IsStudio() then return end
+-- ART-030. La decoración es local y no cambia la física del servidor.
 local player = game:GetService("Players").LocalPlayer
 local lighting = game:GetService("Lighting")
 local rgb = Color3.fromRGB

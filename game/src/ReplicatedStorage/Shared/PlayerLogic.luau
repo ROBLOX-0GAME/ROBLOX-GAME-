@@ -143,7 +143,7 @@ function PlayerLogic.reconcile(data)
 		for id, level in data.upgrades do
 			local upgrade = GameData.Upgrades[id]
 			if upgrade and type(level) == "number" then
-				upgrades[id] = math.clamp(math.floor(level), 0, upgrade.maxLevel)
+				upgrades[id] = math.clamp(math.floor(level), 0, id == "carry" and 3 or upgrade.maxLevel)
 			end
 		end
 	end

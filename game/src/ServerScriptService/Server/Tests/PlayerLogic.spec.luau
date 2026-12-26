@@ -258,15 +258,15 @@ return function(t)
 		table.sort(ids)
 		t.eq(table.concat(ids, ","), "carry,museum,treadmill", "solo tres mejoras")
 		t.eq(GameData.Upgrades.museum.maxLevel, 8, "8 vitrinas más")
-		t.eq(GameData.Upgrades.carry.maxLevel, 3, "3 mejoras de carga")
+		t.eq(GameData.Upgrades.carry.maxLevel, 2, "2 mejoras de carga")
 		t.eq(GameData.Upgrades.treadmill.maxLevel, 30, "30 niveles de caminadora")
 		local data = PlayerLogic.newData()
 		t.eq(PlayerLogic.museumSlots(data), 4, "el plot empieza con 4 vitrinas")
 		t.eq(PlayerLogic.upgradeCost(data, "museum"), 100, "la primera vitrina cuesta 100")
 		data.upgrades.museum = 7
 		t.eq(PlayerLogic.upgradeCost(data, "museum"), 1e9, "la última vitrina cuesta 1B (×10)")
-		data.upgrades.carry = 3
-		t.eq(PlayerLogic.carryCapacity(data), 4, "carga máxima: 4 objetos por viaje")
+		data.upgrades.carry = 2
+		t.eq(PlayerLogic.carryCapacity(data), 3, "carga máxima: 3 objetos por viaje")
 		data.upgrades.treadmill = 29
 		local last = PlayerLogic.upgradeCost(data, "treadmill")
 		t.ok(last > 1e12 and last < 2e12, "el nivel 30 de la caminadora cuesta ~1,6T")
@@ -906,7 +906,7 @@ return function(t)
 		t.eq(PlayerLogic.reconcile({ incomeRemainder = 5 }).incomeRemainder, 0, "repara fracciones inválidas")
 	end)
 
-	t.test("DEV-013: capacidad de carga 1 → 4 con 3 mejoras", function()
+	t.test("DEV-013: capacidad de carga 1 → 3 con 2 mejoras", function()
 		local data = PlayerLogic.newData()
 		t.eq(PlayerLogic.carryCapacity(data), 1, "empieza llevando 1 objeto")
 		t.ok(PlayerLogic.stealPart(data, "gear", 0.99), "roba 1")
@@ -919,9 +919,9 @@ return function(t)
 			previous = cost
 			t.ok(PlayerLogic.buyUpgrade(data, "carry"), "compra una mejora de carga")
 		end
-		t.eq(PlayerLogic.carryCapacity(data), 4, "máximo 4 objetos")
-		t.ok(not PlayerLogic.buyUpgrade(data, "carry"), "no pasa de 3 mejoras")
-		for _ = 1, 3 do
+		t.eq(PlayerLogic.carryCapacity(data), 3, "máximo 3 objetos")
+		t.ok(not PlayerLogic.buyUpgrade(data, "carry"), "no pasa de 2 mejoras")
+		for _ = 1, 2 do
 			t.ok(PlayerLogic.stealPart(data, "gear", 0.99), "roba hasta llenar la carga")
 		end
 		t.ok(not PlayerLogic.stealPart(data, "gear", 0.99), "carga llena")

@@ -1,6 +1,6 @@
 -- ART-025 / ART-026. Los datos entre delimitadores se regeneran con companions.py.
 local run = game:GetService("RunService")
-if not run:IsStudio() then return end
+-- ART-030. La decoración es local y no cambia la física del servidor.
 
 local player = game:GetService("Players").LocalPlayer
 local tags = game:GetService("CollectionService")

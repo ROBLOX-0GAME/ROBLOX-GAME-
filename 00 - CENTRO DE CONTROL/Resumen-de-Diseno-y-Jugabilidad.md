@@ -36,10 +36,10 @@
 1. **Base segura (media luna, 6 plots, estaciones y portal de Salida).** Cinemática inicial → recoger la **pieza del legado** (`claimLegacy`, marca `introDone = true`) → tutorial. El jugador elige su velocidad de carrera con la barra del HUD (máximo 50 en la base). *[[Propuesta-Arranque-y-Casas]] (DOC-004) propone cambiar esta cinemática y sigue sin aprobarse.*
 2. **Entrenar y prepararse.** Caminadora del plot (30 niveles, ×2 por nivel; DEC-027), pases de multiplicador ×2–×512 (DEC-023) y mascotas. Las puertas de cada zona exigen la velocidad estadística correspondiente.
 3. **Salir a correr por 12 zonas.** Cada zona es un 35 % más larga que la anterior y tiene casas con piezas únicas en el servidor; las zonas lejanas dan rarezas más altas (DEC-028/029).
-4. **Robar con tensión.** Mantener el botón frente a la pieza; el **dueño duerme** y se despierta si pasas más de 15 s dentro de la casa. Si te atrapan, pierdes el botín; si vuelves a la base, se guarda. Cada **5 min** se cierra la zona de carreras (30 s de cuenta atrás), todos vuelven con el botín guardado, se renuevan las piezas y se reabre a los 10 s.
+4. **Robar con tensión.** Mantener el botón frente a la pieza; el **dueño duerme** y se despierta si pasas 30 s dentro de la casa. Si te atrapan, pierdes el botín; si vuelves a la base, se guarda. Cada **5 min** se cierra la zona de carreras (30 s de cuenta atrás), todos vuelven con el botín guardado, se renuevan las piezas y se reabre a los 10 s.
 5. **Armar en la mesa del plot.** Cuatro marcos verdes en orden **Caja → Calibre → Esfera → Manecillas**; piezas ordenadas por reloj o por rareza. Cada pieza de otro reloj resta **1 rareza y un 25 %** de valor, ingreso y suerte (DEC-028). Calibres: cuarzo, mecánico y automático (solo cambian el aspecto).
 6. **Vender o exhibir.** Venta en la Tienda o exhibición en vitrinas del plot (de 4 a 12 con mejoras), que generan **ingreso pasivo** cada 30 s y aportan suerte; al entrar se paga **ganancia offline** (hasta 4 h para todos, 8 h con VIP, al 50 % del ingreso; DEC-030).
-7. **Mejorar y coleccionar.** Solo dos mejoras con monedas: **vitrinas** y **carga por viaje** (1 → 4 piezas), empezando en 100 y ×10 por nivel; mochila fija en 60 piezas salvo pase de Robux (DEC-027). Cápsulas de mascotas, ruleta diaria, premios por tiempo y pases/productos opcionales.
+7. **Mejorar y coleccionar.** Solo dos mejoras con monedas: **vitrinas** y **carga por viaje** (1 → 3 piezas), empezando en 100 y ×10 por nivel; mochila fija en 60 piezas salvo pase de Robux (DEC-027). Cápsulas de mascotas, ruleta diaria, premios por tiempo y pases/productos opcionales.
 8. **Cooperar y repetir.** Jefe cooperativo **Cronómetro Maestro**: durante la avería salen 7 tipos de piezas antiguas (1 por casa), se entregan para repararlo y sumar puntos. Aviso global al servidor cuando aparece una pieza **Mítica o superior**. Meta a largo plazo: alcanzar **99,9T** de velocidad para abrir un mundo nuevo a **100T** (aún sin implementar).
 
 ---
@@ -75,7 +75,7 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 | ------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Rarezas             | **12**: Común → Atemporal (Mítico+ dispara aviso global)                                                             | DEC-028 aprobada                                                    |
 | Piezas              | 4 clases × 18 relojes; 7 piezas antiguas solo durante el Cronómetro                                                  | DEC-028/031 aprobadas                                               |
-| Mejoras con monedas | Vitrinas (4→12, 8 niveles) y Carga (1→4, 3 niveles); 100 y ×10; sin mejoras de velocidad, salto ni suerte            | DEC-027 aprobada                                                    |
+| Mejoras con monedas | Vitrinas (4→12, 8 niveles) y Carga (1→3, 3 niveles); 100 y ×10; sin mejoras de velocidad, salto ni suerte            | DEC-027 aprobada                                                    |
 | Entrenamiento       | 30 niveles de caminadora ×2, calibrados con el mejor reloj (1.500T–1.950T)                                           | DEC-027 aprobada                                                    |
 | Mascotas            | Bonus de velocidad y monedas extra (¼ de su bonus de velocidad); 9 tipos + Mascota Suprema                           | DEC-027 aprobada                                                    |
 | Monetización        | 15 pases (6 básicos + Dinero ×2 + 9 de entrenamiento ×2–×512) y 7 productos; IDs reales en `Config`                  | DEC-023 decidida por Jhonn, en revisión de Zadiel; DEC-030 aprobada |
@@ -103,3 +103,6 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 ## 6. Fuentes y enlaces
 
 [[Dashboard]] · [[Propuesta-Arranque-y-Casas]] · [[Vision-General]] · [[GDD]] · [[Lista-de-Sistemas]] · [[Diseño-del-Mundo]] · [[UI-UX]] · [[Economia-y-Progresion]] · [[Registro-de-Decisiones]] · [[Backlog]] · [[Changelog]] · [[Plan-de-Pruebas]] · [[ForgeGUI]] · [[Estado-del-Proyecto]] · `.claude/PROMPT_DE_ARRANQUE.md`
+
+### ART-030 · Búsqueda en casas
+[[Registro-de-Decisiones]] DEC-033. Cinco piezas en muebles distintos por casa en cada renovación. Aviso a los 20 s y despertar a los 30 s. Las dos mejoras de carga cuestan 100 y 1.000 monedas. Se conserva el espacio adicional de perfiles antiguos. El aviso Mítico+ dura tres segundos y agrupa hallazgos.

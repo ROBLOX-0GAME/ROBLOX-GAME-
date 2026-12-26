@@ -19,7 +19,7 @@ local Config = {
 	-- Jugador (bases antes de mejoras)
 	START_COINS = 0,
 	BASE_BACKPACK = 60, -- DEC-027: piezas que caben (guardadas + botín); fija, solo crece con el pase
-	BASE_CARRY = 1, -- objetos robados que puedes llevar por viaje (DEV-013; hasta 4 con 3 mejoras)
+	BASE_CARRY = 1, -- objetos robados que puedes llevar por viaje (DEC-033, hasta 3 con 2 mejoras)
 	BASE_WALKSPEED = 16,
 	-- Velocidad (DEC-024): la «Velocidad» es una estadística (75, 1M, 99,9T…). La
 	-- velocidad física sale de SPEED_CURVE y nunca pasa de MAX_WALKSPEED.
@@ -50,7 +50,7 @@ local Config = {
 
 	-- Robo y persecución (DEV-003)
 	OWNER_REACTION_SECONDS = 1.2, -- el dueño tarda esto en levantarse tras despertar
-	OWNER_WAKE_SECONDS = 15, -- DEC-024: el dueño duerme; despierta si pasas esto dentro de su casa
+	OWNER_WAKE_SECONDS = 30, -- DEC-024: el dueño duerme; despierta si pasas esto dentro de su casa
 	OWNER_HOUSE_SPEED = 12, -- velocidad del dueño dentro de su casa (lento)
 	OWNER_SPEED_FACTOR = 0.92, -- fuera de casa corre como la velocidad que exige su zona × esto
 	CHASE_MAX_SECONDS = 40, -- el dueño se rinde después de este tiempo
@@ -84,6 +84,7 @@ local Config = {
 	RACE_WARNING_SECONDS = 30, -- cuenta atrás antes del cierre
 	RACE_CLOSED_SECONDS = 10, -- tiempo cerrada antes de volver a abrir
 	ANNOUNCE_MIN_RARITY = 6, -- aviso a todo el servidor desde esta rareza (6 = Mítico)
+	RARE_BANNER_SECONDS = 3,
 	ANNOUNCE_SECONDS = 6, -- tiempo que se ve el aviso arriba
 
 	-- Zonas (DEC-024): cada una es un 35 % más larga que la anterior

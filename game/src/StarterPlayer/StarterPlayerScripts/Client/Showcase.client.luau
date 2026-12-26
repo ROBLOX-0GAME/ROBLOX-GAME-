@@ -1,6 +1,6 @@
 -- ART-029. Las piezas se regeneran con rewards.py. El servidor ya entregó el premio.
 local run = game:GetService("RunService")
-if not run:IsStudio() then return end
+-- ART-030. La decoración es local y no cambia la física del servidor.
 local gui = game.Players.LocalPlayer:WaitForChild("PlayerGui")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local shared = ReplicatedStorage:WaitForChild("Shared")

@@ -1441,7 +1441,7 @@ local function renderCarry()
 			buttonText = "Comprar " .. formatNumber(cost)
 			enabled = state.coins >= cost
 		end
-		addRow(string.format("<b>%s</b>  (nivel %d/%d)\n%s", upgrade.name, level, upgrade.maxLevel, upgrade.desc), {
+		addRow(string.format("<b>%s</b>  (nivel %d/%d)\n%s", upgrade.name, level, math.max(level, upgrade.maxLevel), level > upgrade.maxLevel and "Espacio anterior conservado (4 objetos)" or upgrade.desc), {
 			{
 				text = buttonText,
 				enabled = enabled,
@@ -2332,14 +2332,14 @@ local function showBanner(titleText, subtitleText, color, stroke, rainbow, secon
 			Name = "AvisoGlobal",
 			AnchorPoint = Vector2.new(0.5, 0),
 			Position = UDim2.new(0.5, 0, 0, 70),
-			Size = UDim2.fromOffset(460, 74),
+			Size = UDim2.new(.72,0,0,60),
 			BackgroundColor3 = COLORS.panel,
 			BackgroundTransparency = 0.1,
 			Visible = false,
 			ZIndex = 20,
-		}, { corner(12), new("UISizeConstraint", { MaxSize = Vector2.new(560, 90) }) })
+		}, { corner(12), new("UISizeConstraint", { MaxSize = Vector2.new(438, 60) }) })
 		local title = new("TextLabel", {
-			Size = UDim2.new(1, -16, 0, 40),
+			Size = UDim2.new(1, -16, 0, 27),
 			Position = UDim2.fromOffset(8, 4),
 			BackgroundTransparency = 1,
 			Font = Enum.Font.GothamBlack,
@@ -2352,7 +2352,7 @@ local function showBanner(titleText, subtitleText, color, stroke, rainbow, secon
 		title.Parent = frame
 		local subtitle = new("TextLabel", {
 			Size = UDim2.new(1, -16, 0, 24),
-			Position = UDim2.fromOffset(8, 44),
+			Position = UDim2.fromOffset(8, 32),
 			BackgroundTransparency = 1,
 			Font = Enum.Font.GothamBold,
 			TextScaled = true,
@@ -2391,16 +2391,14 @@ local function onAnnounce(info)
 	end
 	if info.kind == "rarePart" then
 		local rarity = GameData.Rarities[GameData.RarityIndex[info.rarity] or 0]
-		if not rarity then
-			return
-		end
-		showBanner(
-			rarity.message or ("¡PIEZA " .. string.upper(info.rarity) .. "!"),
-			string.format("%s · en %s (zona %d)", tostring(info.part), tostring(info.zone), info.zoneIndex or 0),
-			rarity.color,
-			rarity.stroke,
-			rarity.rainbow
-		)
+		if not rarity then return end
+		local n = info.count or 1
+		local title = n == 1 and rarity.message or string.format("¡%d PIEZAS RARAS!", n)
+		local where = string.format("Casa %d · zona %d", info.houseIndex or 1, info.zoneIndex or 1)
+		local detail = n == 1 and info.part or (info.part .. " + " .. info.second)
+		if n > 2 then detail ..= string.format(" y %d más", n - 2) end
+		if n > 1 then where = info.mixed and "varias zonas" or ("zona " .. info.zoneIndex) end
+		showBanner(title, detail .. " · " .. where, rarity.color, rarity.stroke, rarity.rainbow, Config.RARE_BANNER_SECONDS)
 		Ui.playSound("subir_nivel")
 	elseif info.kind == "race" then
 		if info.phase == "warning" then

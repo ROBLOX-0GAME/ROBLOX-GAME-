@@ -1,6 +1,6 @@
 -- ART-029. Decoración local que usa las mallas de Blender de Companions.
 local run = game:GetService("RunService")
-if not run:IsStudio() then return end
+-- ART-030. La decoración es local y no cambia la física del servidor.
 local tags = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")

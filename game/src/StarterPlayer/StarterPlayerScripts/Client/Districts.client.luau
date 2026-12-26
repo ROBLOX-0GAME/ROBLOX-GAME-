@@ -1,6 +1,6 @@
 -- ART-024. Decoración de Studio, sin modificar la simulación de HouseService.
 local run = game:GetService("RunService")
-if not run:IsStudio() then return end
+-- ART-030. La decoración es local y no cambia la física del servidor.
 
 local catalog = game:GetService("HttpService"):JSONDecode(require(script.Parent.DistrictsGeometry))
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

@@ -393,3 +393,8 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
 | **DEC-023 — Precios y pases de entrenamiento** | Decidida por Jhonn; pendiente de revisión de Zadiel. `Config.MAX_TRAINED` limita hoy los pases altos. | Revisión de Zadiel y ajuste de balance/mundo si procede. |
 | **ForgeGUI (INFRA-009)** | Integrada en archivos ([[ForgeGUI]], `.mcp.json`, validador), sin credenciales ni generaciones. | Decidir plugin oficial vs `.mcp.json`, scopes mínimos y límite de coste antes de generar o importar assets. |
 | **ART-018 — Piezas, iconos, `vfx_*` y 14 sonidos** | Bocetos en `art/referencias/`; falta revisión de Jhonn y contrato §7.3. Reserva liberada en DOC-006. | Revisión de bocetos, nueva reserva y OK de coste/permisos para ForgeGUI si se usa. |
+
+#### DEC-033 — Búsqueda en casas y aviso compacto
+- 2026-12-26. Zadiel confirma la revisión de ambos responsables y da luz verde a probar este bloque de DOC-004. Modifica la búsqueda de DEC-024, las mejoras nuevas de DEC-027 y el aviso de DEC-029. En cada reinicio se eligen cinco muebles distintos por casa. El dueño despierta a los 30 s y se avisa a los 20 s. Carga gratuita 1 → 2 → 3 por 100 y 1.000 monedas. Aviso Mítico+ agrupado de tres segundos.
+- Compatibilidad propuesta en ART-030. Se conserva una cuarta plaza ya adquirida. Sin pase nuevo ni cambios en bigBackpack. La narrativa y las recompensas iniciales siguen fuera de esta decisión.
+- DEC-032 autorizada para integración y prueba en Studio. Se permite preparar las mejoras visuales verificadas para una publicación futura con respaldo de rendimiento. No se autoriza publicar, cambiar permisos ni gastar.

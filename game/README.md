@@ -48,7 +48,7 @@ Lo que se cambie dentro de Studio debe copiarse a `game/src`; si no, se pierde a
 
 ## Mecánicas implementadas (canon en [[Resumen-de-Diseno-y-Jugabilidad]] y [[Registro-de-Decisiones]])
 
-1. Robo por **12 zonas** (DEC-024), cada una más rica y con un reloj exclusivo (DEC-031). Para entrar hace falta velocidad; dentro de las casas el dueño duerme y despierta a los 15 s; si te atrapa, pierdes el botín. Las piezas se renuevan al reiniciar la zona cada 5 min.
+1. Robo por **12 zonas** (DEC-024), cada una más rica y con un reloj exclusivo (DEC-031). Para entrar hace falta velocidad; dentro de las casas el dueño duerme y despierta a los 30 s; si te atrapa, pierdes el botín. Las piezas se renuevan al reiniciar la zona cada 5 min.
 2. Fabricar relojes en el Taller, venderlos en la Tienda o exhibirlos en vitrinas del plot, que dan ingreso pasivo (DEC-030).
 3. Velocidad = (base + mejoras + entrenamiento en caminadoras) × mascotas × pase.
 4. Jefe cooperativo: el **Cronómetro Maestro**.
@@ -71,3 +71,6 @@ Las generaciones de pago y la importación a la place requieren OK de Jhonn y Za
 ## Navegación en Obsidian
 
 [[00 - CENTRO DE CONTROL/Dashboard|Dashboard]] · [[03 - ARQUITECTURA TECNICA/Arquitectura-General|Arquitectura técnica]] · [[12 - RECURSOS Y REFERENCIAS/ForgeGUI|ForgeGUI]] · [[OWNERS|Responsables]] · [[ACTIVE_TASKS|Reservas de rutas]]
+
+### ART-030 · Búsqueda en casas
+[[Registro-de-Decisiones]] DEC-033. Cinco piezas en muebles distintos por casa en cada renovación. Aviso a los 20 s y despertar a los 30 s. Las dos mejoras de carga cuestan 100 y 1.000 monedas. Se conserva el espacio adicional de perfiles antiguos. El aviso Mítico+ dura tres segundos y agrupa hallazgos.

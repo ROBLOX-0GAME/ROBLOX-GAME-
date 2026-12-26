@@ -12,12 +12,12 @@ Organizar los sistemas funcionales de **BUILD A WATCH!**, su estado real de impl
 | # | Sistema | Qué hace hoy | Estado |
 |---|---|---|---|
 | 2.1 | **Movimiento y control** | Velocidad como estadística entrenable y con pases/mascotas; WalkSpeed con curva y tope (zona 5 = 85, zona 12 = 150, casas = 40); teclado, mando y táctil | Implementado (DEC-023 en revisión de Zadiel) |
-| 2.2 | **Robo y dueños** | Mantener botón frente a la pieza; dueño duerme y despierta a los 15 s dentro de la casa; si atrapan se pierde el botín | Implementado (propuesta de reglas DEV-003/004) |
+| 2.2 | **Robo y dueños** | Mantener botón frente a la pieza; dueño duerme y despierta a los 30 s dentro de la casa; si atrapan se pierde el botín | Implementado (propuesta de reglas DEV-003/004) |
 | 2.3 | **Zonas y reinicio** | 12 zonas con umbral de velocidad y piezas únicas por servidor; cierre cada 5 min (30 s de aviso), botín guardado, renovación y reapertura a los 10 s | **Aprobado** (DEC-024, DEC-028) |
 | 2.4 | **Mesa de armado** | 4 marcos en orden Caja → Calibre → Esfera → Manecillas; calibres cuarzo, mecánico y automático; pieza ajena resta 1 rareza y 25 % de valor/ingreso/suerte | **Aprobado** (DEC-028, DEC-031) |
 | 2.5 | **Catálogo y rarezas** | 18 relojes × 4 piezas, 12 rarezas (Común → Atemporal), 7 piezas antiguas solo durante el Cronómetro; aviso global si aparece Mítica+ | **Aprobado** (DEC-028, DEC-031); integración visual/asset de ART-018 en curso |
 | 2.6 | **Vitrinas e ingreso pasivo** | 4→12 vitrinas por plot; ingreso cada 30 s y aporte de suerte; ganancia offline hasta 4 h (8 h VIP) al 50 % | **Aprobado** (DEC-027, DEC-030) |
-| 2.7 | **Mejoras y carga** | Solo dos mejoras con monedas: vitrinas (8 niveles) y carga por viaje 1→4 (3 niveles), 100 y ×10; mochila fija en 60 salvo pase | **Aprobado** (DEC-027) |
+| 2.7 | **Mejoras y carga** | Solo dos mejoras con monedas: vitrinas (8 niveles) y carga por viaje 1→3 (3 niveles), 100 y ×10; mochila fija en 60 salvo pase | **Aprobado** (DEC-027) |
 | 2.8 | **Entrenamiento y pases** | Caminadora de 30 niveles ×2; 15 pases (6 básicos + Dinero ×2 + 9 de entrenamiento ×2–×512) y 7 productos; IDs reales en `Config` | DEC-023 decidida por Jhonn, **revisión de Zadiel pendiente**; `MAX_TRAINED` limita hoy los pases altos |
 | 2.9 | **Mascotas y cápsulas** | 9 mascotas + Mascota Suprema; bonus de velocidad y monedas extra (¼ del bonus de velocidad); cápsulas y ruleta diaria | **Aprobado** (DEC-027); nombres de mascotas ajenas pendientes de ocultar |
 | 2.10 | **Jefe cooperativo** | Cronómetro Maestro: avería, 7 tipos de piezas antiguas (1 por casa), entrega para reparar y sumar puntos | Implementado; `HouseService.resetAll` sin probar |
@@ -53,3 +53,6 @@ Organizar los sistemas funcionales de **BUILD A WATCH!**, su estado real de impl
 
 **Estado:** Reordenado sobre la implementación real (DOC-003).
 **Aprobación:** Cifras y reglas nuevas se mantienen como propuesta hasta la aprobación del equipo.
+
+### ART-030 · Búsqueda en casas
+[[Registro-de-Decisiones]] DEC-033. Cinco piezas en muebles distintos por casa en cada renovación. Aviso a los 20 s y despertar a los 30 s. Las dos mejoras de carga cuestan 100 y 1.000 monedas. Se conserva el espacio adicional de perfiles antiguos. El aviso Mítico+ dura tres segundos y agrupa hallazgos.
