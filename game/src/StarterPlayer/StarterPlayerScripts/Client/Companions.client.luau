@@ -17,10 +17,61 @@ scene.Parent = workspace
 local materials = {m = Enum.Material.Metal, n = Enum.Material.Neon}
 local shapes = {c = Enum.PartType.Cylinder, p = Enum.PartType.Cylinder}
 
+-- ART-027. Un EditableMesh por forma, compartido entre todas las copias.
+local assets = game:GetService("AssetService")
+local prototypes = {}
+
+local function buildMesh(mesh, spec)
+	local verts, normals = {}, {}
+	for i, v in spec.v do
+		verts[i] = mesh:AddVertex(Vector3.new(table.unpack(v)))
+		local n = spec.n[i]
+		if n then normals[i] = mesh:AddNormal(Vector3.new(table.unpack(n)).Unit) end
+	end
+	for _, tri in spec.t do
+		local a,b,c = table.unpack(tri)
+		local face = mesh:AddTriangle(verts[a],verts[b],verts[c])
+		if normals[a] then
+			mesh:SetFaceNormals(face, {normals[a],normals[b],normals[c]})
+		else
+			local normal = mesh:AddNormal()
+			mesh:SetFaceNormals(face, {normal,normal,normal})
+		end
+	end
+	return assets:CreateMeshPartAsync(Content.fromObject(mesh),{
+		CollisionFidelity = Enum.CollisionFidelity.Box,
+	})
+end
+
+local function prepareMeshes()
+	local count = 0
+	for _, key in {"r","soft","quill","gear","ring","gem","halo"} do
+		local mesh
+		local ok, result = pcall(function()
+			mesh = assets:CreateEditableMesh()
+			assert(mesh, "Presupuesto de memoria agotado")
+			return buildMesh(mesh,catalog._geometry[key])
+		end)
+		if not ok then
+			if mesh then mesh:Destroy() end
+			warn("Mascotas: se usarán formas de respaldo", key, result)
+			break
+		end
+		prototypes[key] = result
+		count += 1
+	end
+	scene:SetAttribute("Prototipos",count)
+	catalog._geometry = nil
+end
+prepareMeshes()
+
 local function part(parent, name, frame, size, color, shape, style)
-	local p = Instance.new("Part")
+	local template = prototypes[shape]
+	local p = template and template:Clone() or Instance.new("Part")
 	p.Name = name
-	p.Shape = shapes[shape] or Enum.PartType.Block
+	if not template then
+		p.Shape = shapes[shape] or Enum.PartType.Block
+	end
 	p.Anchored = true
 	p.CanCollide, p.CanTouch, p.CanQuery, p.CastShadow = false, false, false, false
 	p.Size, p.CFrame = size, frame
@@ -118,6 +169,9 @@ local function model(id, scale, display)
 		local shape, color, style, x, y, z, w, h, d, angle = table.unpack(row)
 		local cf = CFrame.new(x*scale, y*scale, z*scale) * CFrame.Angles(0,0,math.rad(angle))
 		local size = Vector3.new(w,h,d)
+		if not prototypes[shape] and (shape == "gear" or shape == "ring" or shape == "halo") then
+			shape = shape == "halo" and "p" or "c"
+		end
 		if shape == "c" then
 			cf *= CFrame.Angles(0,math.pi/2,0)
 			size = Vector3.new(d,h,w)
@@ -125,7 +179,7 @@ local function model(id, scale, display)
 			cf *= CFrame.Angles(0,0,math.pi/2)
 			size = Vector3.new(h,w,d)
 		end
-		if shape == "r" then
+		if shape == "r" and not prototypes.r then
 			rounded(m,id,cf,size*scale,color,style)
 		else
 			part(m,id,cf,size*scale,color,shape,style)
@@ -170,7 +224,7 @@ local function refresh()
 		local id = ids[ball.Name]
 		if id and ball:IsA("BasePart") and not followers[ball] then
 			local visual, trails = model(id,.95,false)
-			local state = {visual = visual, trails = trails, previous = {}, last = ball.Position}
+			local state = {visual = visual, trails = trails, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
 			state.visual:PivotTo(ball.CFrame)
 			hide(ball,state)
 			for _, p in ball:GetDescendants() do hide(p,state) end
@@ -214,8 +268,10 @@ run.PreRender:Connect(function(dt)
 				if jump then trail:Clear() end
 				if moving ~= trail.Enabled then trail.Enabled = moving end
 			end
-			local lift = math.sin(t*2.8)*.075
-			state.visual:PivotTo(ball.CFrame * CFrame.new(0,lift,0))
+			local phase = t*2.8 + state.phase
+			local lift = math.sin(phase)*.085
+			local bank = math.sin(phase*.5)*.045
+			state.visual:PivotTo(ball.CFrame * CFrame.new(0,lift,0) * CFrame.Angles(0,0,bank))
 		end
 	end
 end)
