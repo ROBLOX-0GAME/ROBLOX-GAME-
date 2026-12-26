@@ -79,6 +79,7 @@ end
 
 local current
 local function present(action,extra)
+	if script.Parent:GetAttribute("SinEfectos") then return end
 	local egg=action=="hatchEgg" or action=="openCapsule"
 	local pet=egg and data.Pets[extra.petId]
 	local info=action=="craft" and extra.watchKey and logic.watchInfo(extra.watchKey)

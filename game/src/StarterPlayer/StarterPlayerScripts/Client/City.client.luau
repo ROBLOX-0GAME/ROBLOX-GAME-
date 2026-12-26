@@ -86,7 +86,7 @@ local wanted = {}
 local function near(id,point,radius,build)
 	local cam = workspace.CurrentCamera
 	if not cam then return end
-	if (cam.CFrame.Position-point).Magnitude > radius+(live[id] and 22 or 0) then return end
+	if (cam.CFrame.Position-point).Magnitude > radius*(script.Parent:GetAttribute("ReducirDetalle") and .68 or 1)+(live[id] and 22 or 0) then return end
 	wanted[id] = true
 	if live[id] then return end
 	local folder = Instance.new("Folder")

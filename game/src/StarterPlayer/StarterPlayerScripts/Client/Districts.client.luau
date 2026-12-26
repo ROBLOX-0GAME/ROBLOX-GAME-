@@ -301,10 +301,11 @@ run.Heartbeat:Connect(function(dt)
 	if elapsed < .12 or not workspace.CurrentCamera then return end
 	elapsed=0
 	local center=workspace.CurrentCamera.CFrame.Position
+	local quiet=script.Parent:GetAttribute("ReducirDetalle")
 	local pending={}
 	for house in active do
 		local floor=house:FindFirstChild("Piso")
-		if not floor or not house:IsDescendantOf(zones) or (floor.Position-center).Magnitude>195 then unload(house) end
+		if not floor or not house:IsDescendantOf(zones) or (floor.Position-center).Magnitude>(quiet and 117 or 195) then unload(house) end
 	end
 	for _,zone in zones:GetChildren() do
 		local n=tonumber(zone.Name:match("^Zona(%d+)_"))
@@ -321,7 +322,7 @@ run.Heartbeat:Connect(function(dt)
 			local floor,door=house:FindFirstChild("Piso"),house:FindFirstChild("Puerta")
 			if not floor or not door then continue end
 			local distance=(floor.Position-center).Magnitude
-			if distance<150 then table.insert(pending,{distance,house,n,index,floor,door}) end
+			if distance<(quiet and 91 or 150) then table.insert(pending,{distance,house,n,index,floor,door}) end
 		end
 	end
 	updateStreet(center.Z)

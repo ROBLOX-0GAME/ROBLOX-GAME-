@@ -309,7 +309,7 @@ run.PreRender:Connect(function(dt)
 			local delta = ball.Position - state.last
 			state.last = ball.Position
 			local jump = delta.Magnitude > 12
-			local moving = not jump and Vector3.new(delta.X,0,delta.Z).Magnitude > 3*dt
+			local moving = not script.Parent:GetAttribute("SinEfectos") and not script.Parent:GetAttribute("ReducirDetalle") and not jump and Vector3.new(delta.X,0,delta.Z).Magnitude > 3*dt
 			for _, trail in state.trails do
 				if jump then trail:Clear() end
 				if moving ~= trail.Enabled then trail.Enabled = moving end

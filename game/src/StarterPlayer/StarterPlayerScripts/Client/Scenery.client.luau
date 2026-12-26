@@ -158,7 +158,7 @@ local loaded,sparks={},{}
 local function refresh(camera)
 	for h,model in loaded do
 		local floor=h:FindFirstChild("Piso")
-		if not h:IsDescendantOf(zones) or not floor or (floor.Position-camera).Magnitude>96 then
+		if not h:IsDescendantOf(zones) or not floor or (floor.Position-camera).Magnitude>(script.Parent:GetAttribute("ReducirDetalle") and 55 or 96) then
 			model:Destroy()
 			loaded[h]=nil
 		end
@@ -167,7 +167,7 @@ local function refresh(camera)
 		for _,h in zone:GetChildren() do
 			if loaded[h] or not h.Name:match("^Casa%d+$") then continue end
 			local floor,door=h:FindFirstChild("Piso"),h:FindFirstChild("Puerta")
-			if floor and door and h:FindFirstChild("Techo") and (floor.Position-camera).Magnitude<76 then
+			if floor and door and h:FindFirstChild("Techo") and (floor.Position-camera).Magnitude<(script.Parent:GetAttribute("ReducirDetalle") and 39 or 76) then
 				loaded[h]=decorate(h,floor,door)
 			end
 		end
@@ -179,13 +179,14 @@ local function refresh(camera)
 		end
 	end
 	local count=0
+	local quiet=script.Parent:GetAttribute("SinEfectos") or script.Parent:GetAttribute("ReducirDetalle")
 	for item,fx in sparks do
-		if not item:IsDescendantOf(workspace) or not tags:HasTag(item,"PiezaRobable") or (item.Position-camera).Magnitude>48 then
+		if quiet or not item:IsDescendantOf(workspace) or not tags:HasTag(item,"PiezaRobable") or (item.Position-camera).Magnitude>48 then
 			fx:Destroy()
 			sparks[item]=nil
 		else count+=1 end
 	end
-	if count>=10 then return end
+	if quiet or count>=10 then return end
 	for _,item in tags:GetTagged("PiezaRobable") do
 		if sparks[item] or not item:IsA("BasePart") or not item:IsDescendantOf(workspace) or (item.Position-camera).Magnitude>40 then continue end
 		local rarity=item:GetAttribute("Rarity")

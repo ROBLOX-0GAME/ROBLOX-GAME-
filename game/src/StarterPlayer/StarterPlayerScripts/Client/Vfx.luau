@@ -339,6 +339,7 @@ function Vfx.onState(state)
 	end
 	if type(state.settings) == "table" then
 		effectsOn = state.settings.effects ~= 0
+		script.Parent:SetAttribute("SinEfectos",not effectsOn)
 	end
 	local root = getRoot()
 	local carrying = (state.carriedCount or 0) > 0
