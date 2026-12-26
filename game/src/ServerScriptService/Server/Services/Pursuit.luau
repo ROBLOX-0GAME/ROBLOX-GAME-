@@ -2,7 +2,20 @@
 local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
+local PlayerLogic = require(ReplicatedStorage.Shared.PlayerLogic)
 local Pursuit = {}
+
+-- Mostrar la misma estimación que el HUD antes de vaciar la carga en tránsito.
+function Pursuit.confiscate(data)
+	local coins = math.floor((data.carriedCoins or 0) * PlayerLogic.coinMultiplier(data))
+	local count = PlayerLogic.loseLoot(data)
+	if count == 0 then return nil end
+	local description = PlayerLogic.piecesText(count)
+	if coins > 0 then
+		description ..= " y " .. PlayerLogic.formatBig(coins) .. (coins == 1 and " moneda" or " monedas")
+	end
+	return description
+end
 
 function Pursuit.new(geometry)
 	local params = RaycastParams.new()

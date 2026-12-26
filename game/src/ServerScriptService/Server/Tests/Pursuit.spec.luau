@@ -1,5 +1,6 @@
 -- DEV-029. Geometría temporal, lejos del mapa. Sin perfiles ni premios.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local logic = require(ReplicatedStorage.Shared.PlayerLogic)
 local config = require(ReplicatedStorage.Shared.Config)
 local Pursuit = require(script.Parent.Parent.Services.Pursuit)
 
@@ -39,4 +40,22 @@ return function(t)
 		t.eq(Pursuit.destination(route,a,b,a),b,"línea directa")
 	end)
 	folder:Destroy()
+	t.test("La captura solo descuenta lo que iba en tránsito y no se duplica",function()
+		local d = logic.newData()
+		d.coins = 125
+		d.parts.gear = 3
+		local key = logic.pieceKey("pocket",1,1)
+		d.pieces[key] = 2
+		d.upgrades.carry = 1
+		t.ok(logic.stealPiece(d,key,.99,10),"pieza nueva")
+		t.ok(logic.stealPart(d,"gear",.99,5),"pieza antigua")
+		local loss = Pursuit.confiscate(d)
+		t.ok(loss and loss:find("15 monedas",1,true),"importe en riesgo")
+		t.eq(Pursuit.confiscate(d),nil,"sin segundo cobro")
+		t.eq(d.coins,125,"saldo")
+		t.eq(d.parts.gear,3,"piezas antiguas guardadas")
+		t.eq(d.pieces[key],2,"piezas de reloj guardadas")
+		t.eq(logic.carriedCount(d),0,"carga vacía")
+		t.eq(d.carriedCoins,0,"sin monedas en tránsito")
+	end)
 end

@@ -13,7 +13,7 @@
 	  4. El dueño se rinde si llegas a la base, si te alejas demasiado o tras
 	     Config.CHASE_MAX_SECONDS, y vuelve a dormir.
 
-	Cada zona tiene 4 casas con 3 piezas. Cada pieza es única en el servidor
+	Cada zona tiene 4 casas con 5 piezas. Cada pieza es única en el servidor
 	(quien la roba primero se la lleva) y no reaparece sola: todas se renuevan
 	cuando se reinicia la zona de carreras cada 5 min (RaceService, DEC-029).
 	Cada dueño persigue a un ladrón a la vez; los demás esperan en cola.
@@ -460,27 +460,30 @@ local function chase(house, player, session)
 
 	if house.chasing ~= session then return end
 	if result == "caught" and data then
-		local lost = PlayerLogic.loseLoot(data)
-		if lost > 0 then
-			Net.notify(player, string.format("¡%s te atrapó! Perdiste %s del botín.", house.ownerName, PlayerLogic.piecesText(lost)), "error")
-		else
-			Net.notify(player, string.format("¡%s te atrapó y te echó de su casa!", house.ownerName), "error")
-		end
-		Net.sound(player, "atrapado")
-		-- Te echa fuera de su casa
 		local character = player.Character
-		if character and character.PrimaryPart and isInside(house, character.PrimaryPart.Position) then
+		local eject = character and character.PrimaryPart and isInside(house,character.PrimaryPart.Position)
+		local loss = Pursuit.confiscate(data)
+		local message = house.ownerName .. " te atrapó."
+		if loss then
+			message ..= " Perdiste " .. loss .. "."
+		elseif eject then
+			message ..= " Te echó de la casa."
+		else
+			message ..= " No llevabas botín."
+		end
+		Net.notify(player,message,"error")
+		Net.sound(player,"atrapado")
+		if eject then
 			character:PivotTo(CFrame.new(house.doorOutside + Vector3.new(0, 3, 0)))
 		end
 		DataService.replicate(player)
 	elseif result == "escaped" then
 		Net.notify(player, string.format("%s dejó de perseguirte y volvió a dormir.", house.ownerName), "info")
 	end
-
 end
 
 local function startChase(house,player)
-	local session = { player = player }
+	local session = {}
 	house.chasing = session
 	task.spawn(function()
 		local ok,err = pcall(chase,house,player,session)
@@ -568,8 +571,8 @@ local function watchDeaths(player)
 		humanoid.Died:Connect(function()
 			local data = DataService.get(player)
 			if data and PlayerLogic.carriedCount(data) > 0 then
-				local lost = PlayerLogic.loseLoot(data)
-				Net.notify(player, string.format("Perdiste %s del botín al caer.", PlayerLogic.piecesText(lost)), "error")
+				local loss = Pursuit.confiscate(data)
+				if loss then Net.notify(player,"Al caer perdiste " .. loss .. ".","error") end
 				DataService.replicate(player)
 			end
 		end)
