@@ -1610,3 +1610,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Presentar premios reales en 3D, animar mascotas y relojes, mejorar interiores y personajes, auditar recursos, recuperar las pruebas de botín y comprobar límites de integración en Studio. Sin publicar, gastos ni cambios de economía.
 - **Resultado** Guardado en Studio sin publicar. Interiores y jardineras en 48 casas, dueño articulado, destellos por rareza, mascotas animadas y presentación de premios con la clave confirmada por el servidor. [Blender](../art/blender/fuentes/RelojeriaEnMovimiento.blend) · [Render](../art/referencias/RelojeriaEnMovimiento.png) · [Inventario](../art/referencias/RecursosPendientes.json).
 - **Verificación** [[Plan-de-Pruebas]] ART-029. 64/64 tanto en PC como en iPhone simulado. Revisión visual de Zadiel y Jhonn pendiente. Requieren validación aparte el móvil físico, varias cuentas, persistencia real, compras y los recursos sin ID.
+
+### ART-030 — Taller, casas y presentación fuera de Studio
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** Ver [[ACTIVE_TASKS]] ART-030.
+- **Objetivo** Probar DEC-032 sin perder cambios, incorporar búsqueda en muebles de DOC-004, verificar límites, reinicio y efectos con respaldo en PC y móvil simulado. Sin publicar ni gastar.
