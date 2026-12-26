@@ -246,6 +246,50 @@ for i,(k,(coat,light)) in enumerate(pets.items()):
         piece('Hora',brass,.216*sin(a),-.32+.216*cos(a),-.866,.03,.066,.027,-90*j)
     piece('Pivote',brass,0,-.32,-.9,.09,.09,.035,shape='c')
 
+# Vitrina en coordenadas locales de Mostrador. Se edita aparte de la lámina.
+k='_stand'
+catalog[k]=[]
+group=bpy.data.objects.new('Vitrina del Criadero',None)
+scene.collection.objects.link(group)
+group.location=(19,0,0)
+navy,blue,rim='122044','203B68','F7BC52'
+piece('Panel',navy,0,0,-4.66,13.9,4.82,.17,shape='soft')
+piece('Terciopelo',navy,0,1.98,-1.6,13.9,7.8,.16)
+for y,c,h in [(-2.18,rim,.12),(-1.97,blue,.19),(2.05,rim,.085),(2.28,blue,.29),(2.52,rim,.15)]:
+    piece('Moldura',c,0,y,-4.81,13.97,h,.19)
+for s in (-1,1):
+    piece('Borde',rim,6.65*s,0,-4.8,.105,4.26,.1)
+    piece('Lateral',blue,6.88*s,0,-4.55,.28,4.72,.75,shape='soft')
+    for y in (-1.58,1.58):
+        piece('Remate',gold,s*6.63,y,-4.94,.42,.42,.16,shape='gem')
+    piece('Línea',rim,s*3.68,0,-4.815,4.55,.082,.12)
+    for j in range(3):
+        piece('Destello',ice if j==0 else gold,s*(2.18+j*.52),0,-4.92,
+              .39-j*.06,.76-j*.16,.15,shape='gem',style='n' if j==0 else 'm')
+    for j in range(2):
+        x=s*(4.88+j*.92)
+        y=.28 if j==0 else -.36
+        r=1.5-j*.43
+        piece('Engranaje',brass if j==0 else rim,x,y,-4.96,r,r,.12,j*15,'gear')
+        piece('Centro',blue,x,y,-4.98,r*.58,r*.58,.12,shape='c')
+        piece('Piedra',gold,x,y,-5.08,.34,.34,.17,shape='gem')
+for j in (-1,0,1):
+    x=j*4.25
+    piece('Medallón',blue,x,3.98,-1.72,3.75,3.75,.08,shape='c')
+    piece('Roseta',brass,x,3.98,-1.79,3.47,3.47,.07,shape='gear')
+    piece('Cielo',navy,x,3.98,-1.86,2.97,2.97,.08,shape='c')
+    for side in (-1,1):
+        piece('Estrella',milk,x+side*1.24,4.42,-1.95,.095,.25,.06,shape='gem',style='n')
+piece('Caja',gold,0,0,-4.93,3.55,3.55,.18,shape='gear')
+for z,c,r in [(-5.01,rim,2.97),(-5.09,blue,2.75),(-5.15,navy,2.21)]:
+    piece('Reloj',c,0,0,z,r,r,.12,shape='c')
+for i in range(12):
+    a=i*pi/6
+    piece('Marca',milk,1.21*sin(a),1.21*cos(a),-5.19,.072,.2,.045,-30*i)
+for s in (-1,1):
+    piece('Minutero',gold,.34*s,.27,-5.24,.107,.99,.085,-52*s)
+piece('Eje',ice,0,0,-5.32,.38,.38,.16,shape='gem',style='n')
+
 def aim(obj):
     obj.rotation_euler=(Vector((0,0,.2))-obj.location).to_track_quat('-Z','Y').to_euler()
 
