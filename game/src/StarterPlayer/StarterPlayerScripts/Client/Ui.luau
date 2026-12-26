@@ -501,12 +501,17 @@ local function renderWorkshop()
 		if prepared then
 			local preview = PlayerLogic.assemblePreview(targetId,prepared)
 			if preview then
-				local hint = preview.perfect and "Juego perfecto" or string.format("%d piezas de otro modelo",preview.foreign)
+				local hint = preview.perfect and "Juego perfecto" or (preview.foreign == 1 and "1 pieza de otro modelo" or string.format("%d piezas de otro modelo",preview.foreign))
 				addRow(hint .. " · Revisa la selección antes de armar.", {{
 					text = "Completar marcos",
 					onActivated = function()
 						bench.slots = prepared
 						render(true)
+						task.defer(function()
+							if openPanelId == "workshop" and bench.slots == prepared then
+								panelList.CanvasPosition = Vector2.new(0,math.max(0,panelList.AbsoluteCanvasSize.Y-panelList.AbsoluteWindowSize.Y))
+							end
+						end)
 					end,
 				}})
 			end
@@ -1826,7 +1831,10 @@ local function updateHud()
 	)
 	if state.carriedCount > 0 then
 		hud.loot.Visible = true
-		hud.loot.Text = string.format("<b>Botín encima: %d</b> — ¡llévalo a la base!", state.carriedCount)
+		local value = math.floor(state.carriedCoins * state.coinMultiplier)
+		local reward = value > 0 and (" · +" .. formatNumber(value) .. " al guardar") or ""
+		local full = state.carriedCount >= state.carryCapacity or state.freeSpace <= 0
+		hud.loot.Text = (full and "<b>Carga llena · Vuelve a la base</b>" or "<b>Botín en riesgo</b>") .. reward
 	else
 		hud.loot.Visible = false
 	end
@@ -1875,9 +1883,6 @@ local function findGuideTarget(guideId)
 			end
 		end
 		return nil
-	end
-	if guideId == "house" then
-		return CollectionService:GetTagged("GuideHouse")[1]
 	end
 	return findStation(guideId)
 end
@@ -1934,6 +1939,7 @@ local function houseTarget(root, need)
 		local candidate = inside and item or door
 		local cost = (candidate.Position - root.Position).Magnitude
 		if need and need[slot] then cost -= 65 end
+		if inside then cost -= 45 end
 		if not bestCost or cost < bestCost then best,bestCost = candidate,cost end
 	end
 	return best
@@ -1975,13 +1981,10 @@ local function waypoint(root, id, need)
 end
 
 local function updateGuide()
-	local tutorial = state and state.tutorial
-	if state and state.settings and state.settings.guide == 0 then
-		tutorial = nil -- guía desactivada en Ajustes
-	end
+	local enabled = state and state.settings and state.settings.guide ~= 0
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local target, point = waypoint(root,tutorial and routeId,neededSlots)
+	local target, point = waypoint(root,enabled and routeId,neededSlots)
 	if not root or not target then
 		clearGuide()
 		return

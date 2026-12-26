@@ -56,10 +56,10 @@ end
 function Gameplay.objective(state)
 	local tutorial = state.tutorial
 	local step = tutorial and Data.Tutorial[tutorial.index]
-	if not step then return nil end
-	if state.carriedCount > 0 then
+	if state.carriedCount > 0 and (step or state.carriedCount >= state.carryCapacity or state.freeSpace <= 0) then
 		return "home", "Vuelve a la base para guardar tu botín"
 	end
+	if not step then return nil end
 	if step.id == "collect" or step.id == "craft" or step.id == "sell" or step.id == "display" then
 		if step.id == "sell" or step.id == "display" then
 			if next(state.watches) then return step.guide,step.text end

@@ -93,4 +93,29 @@ return function(t)
 		d.museum[L.watchKey("royal",1,0)]=1
 		t.eq(route(d),"plot","retirar")
 	end)
+	t.test("Tras el tutorial la ruta vuelve solo con la carga llena",function()
+		local d=L.newData()
+		d.introDone=true
+		d.tutorial=#D.Tutorial+1
+		d.upgrades.carry=1
+		local key=L.pieceKey("pocket",1,1)
+		t.ok(L.stealPiece(d,key,.999,10),"primer objeto")
+		t.eq(route(d),nil,"queda espacio")
+		t.ok(L.stealPiece(d,key,.999,10),"segundo objeto")
+		t.eq(route(d),"home","llena")
+		local _,coins=L.depositLoot(d)
+		t.eq(coins,20,"monedas depositadas")
+		t.eq(route(d),nil,"sin botín")
+	end)
+
+	t.test("La combinación sugerida sigue siendo válida para los 18 modelos",function()
+		for _,id in D.WatchOrder do
+			local d=L.newData()
+			d.parts.legacy=1
+			for slot=1,4 do d.pieces[L.pieceKey(id,slot,4)]=1 end
+			t.eq(G.suggestTarget(d),D.WatchIndex[id],id)
+			local keys=G.prepare(d.pieces,id,{})
+			t.ok(L.assemblePreview(id,keys).perfect,id)
+		end
+	end)
 end
