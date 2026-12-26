@@ -1587,6 +1587,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 ### ART-027 — Mallas de relojería
 
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
-- **Estado** En desarrollo
+- **Estado** Completada
 - **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · art/blender/scripts/companions.py · art/blender/fuentes/MascotasRelojeras.blend · art/referencias/MascotasRelojeras.png · game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau
 - **Objetivo** Integrar mallas de Blender en las nueve mascotas con EditableMesh. Verificar siluetas, estelas, vitrina y alternativa sin acceso a mallas.
+
+**Resultado** Siete mallas compartidas de Blender, nueve mascotas, mostrador y reloj con segundero. Pruebas locales de seguimiento y respaldo 9/9. En iPhone 17 Pro simulado se observaron seis estelas con tres mascotas de prueba. Sin publicar, pendiente revisión de Zadiel y Jhonn.
