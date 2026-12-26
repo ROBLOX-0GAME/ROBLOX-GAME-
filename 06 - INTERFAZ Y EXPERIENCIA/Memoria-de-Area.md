@@ -29,3 +29,5 @@
 
 - 2026-12-25 · ART-023 · Propuesta para revisión de Zadiel y Jhonn. Atelier.client.luau ajusta controles existentes, con atajos en escritorio y dos columnas en táctil. Objetivo bajo el estado en móvil para despejar el centro. Solo en Studio v68. Ver [[Plan-de-Pruebas]] §38.
 - 2026-12-26 · [[Backlog]] ART-029 · Zadiel / revisión Jhonn · Cuenta A. Showcase presenta cápsulas y relojes en 3D durante un máximo de 2,85 segundos con opción de omitir. Usa la respuesta del servidor y permite que la siguiente presentación reemplace la anterior. En el iPhone simulado se revisaron Dragón del Tiempo y Omigo Lunamaster. Solo Studio. Queda probar el toque en móvil físico.
+
+- 2026-12-26 · [[Backlog]] ART-030 · Zadiel y revisión de Jhonn · Cuenta A. Integración de la interfaz de DEC-032. Temporizador sincronizado con el servidor, aviso de diez segundos restantes y banner agrupado de tres segundos. Rótulos compactos y sin duplicar nombres de mascotas. La escena del legado se muestra en el primer inicio o al repetir la historia. En Studio se puede solicitar la previsualización mediante el atributo PrevisualizarIntro de Workspace. Revisión artística pendiente.

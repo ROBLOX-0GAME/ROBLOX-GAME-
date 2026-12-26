@@ -33,3 +33,5 @@
 
 - 2026-12-26 · QA-001 · Zadiel / revisión Jhonn. [[Plan-de-Pruebas]] §40 documenta el recorrido de ART-024 y las pruebas de robo, entrega, captura y muerte en PC. Loot.spec cubre el doble cobro y la pérdida de piezas repetidas. 55/55 en Play. Ver [[Backlog]].
 - 2026-12-26 · [[Backlog]] ART-029 · Zadiel / revisión Jhonn · Cuenta A. Se integraron Loot.spec y Rewards.spec. 64/64 correctas en PC y simulador de iPhone 17 Pro. Las pruebas aisladas no acreditan compras, guardado real ni multijugador. Resultados y alcance en [[Plan-de-Pruebas]] ART-029.
+
+- 2026-12-26 · [[Backlog]] ART-030 · Zadiel y revisión de Jhonn · Cuenta A. RunTests 67/67 en PC e iPhone 17 Pro simulado. Se corrigió un error de sintaxis en Interiors y se trasladó el envío agrupado al bucle permanente del servidor. Registro completo en [[Plan-de-Pruebas]].

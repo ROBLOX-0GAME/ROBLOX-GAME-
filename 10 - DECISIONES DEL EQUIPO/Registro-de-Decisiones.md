@@ -387,8 +387,8 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
 
 | Asunto | Situación actual | Qué se requiere |
 |---|---|---|
-| **DOC-004 — Arranque, casas y avisos** ([[Propuesta-Arranque-y-Casas]]) | Propuesta abierta con 7 puntos por decidir: cinemática (abandono al entrar, caja Ancestral–Atemporal, observación, NPC), **5 piezas/casa en 30 s**, **carga F2P hasta 3** y **aviso Mítico+ compacto de 3 s**. | Aprobación de Zadiel y Jhonn y nueva DEC que **modifique DEC-027 y DEC-029**; después, nueva reserva e implementación por fases. |
-| **DEC-032 — Renovación visual dopamínica** | Propuesta en los 6 scripts de ART-019 (`main`), **sin cargar en la place ni probar en Play**. | Aprobar o rechazar; si se aprueba, cargar, ejecutar [[Plan-de-Pruebas]] §35 y guardar sin publicar. Reserva de ART-019 liberada en DOC-006. |
+| **DOC-004 — Arranque, casas y avisos** | Casas, carga y avisos integrados en ART-030 conforme a DEC-033. | Mantener abierta la revisión del guion, la caja y el NPC inicial. |
+| **DEC-032 — Renovación visual** | Seis scripts integrados y probados en ART-030 por autorización de Zadiel. | Revisión artística de Zadiel y Jhonn antes de publicar. |
 | **DEC-025 — Identidad «taller de relojería fantástico»** | Propuesta ya aplicada en `game/src` (ART-015/016) y probada en Play. | Aprobación formal de Zadiel y Jhonn. |
 | **DEC-023 — Precios y pases de entrenamiento** | Decidida por Jhonn; pendiente de revisión de Zadiel. `Config.MAX_TRAINED` limita hoy los pases altos. | Revisión de Zadiel y ajuste de balance/mundo si procede. |
 | **ForgeGUI (INFRA-009)** | Integrada en archivos ([[ForgeGUI]], `.mcp.json`, validador), sin credenciales ni generaciones. | Decidir plugin oficial vs `.mcp.json`, scopes mínimos y límite de coste antes de generar o importar assets. |
