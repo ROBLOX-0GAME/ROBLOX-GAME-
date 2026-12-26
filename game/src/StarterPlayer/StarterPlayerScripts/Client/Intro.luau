@@ -24,6 +24,8 @@ local player = Players.LocalPlayer
 local Intro = {}
 
 local requestAction = nil -- función(acción, id) de la interfaz
+local studio = game:GetService("RunService"):IsStudio()
+local playing = false
 local started = false
 local piece = nil
 
@@ -55,7 +57,7 @@ local function spawnPiece()
 	if not root or piece then
 		return
 	end
-	local ahead = root.Position + root.CFrame.LookVector * 8
+	local ahead = root.Position + root.CFrame.LookVector * 5 + root.CFrame.RightVector * 3
 	piece = Instance.new("Part")
 	piece.Name = "PiezaDelLegado"
 	piece.Shape = Enum.PartType.Ball
@@ -73,8 +75,10 @@ local function spawnPiece()
 	light.Parent = piece
 
 	local prompt = Instance.new("ProximityPrompt")
+	-- La caminadora del plot ya usa E cerca de la aparición.
+	prompt.KeyboardKeyCode = Enum.KeyCode.F
 	prompt.ActionText = "Recoger"
-	prompt.ObjectText = "Pieza muy luminosa"
+	prompt.ObjectText = "Pieza del legado"
 	prompt.HoldDuration = 0.5
 	prompt.MaxActivationDistance = 10
 	prompt.RequiresLineOfSight = false
@@ -100,7 +104,10 @@ local function spawnPiece()
 	end)
 end
 
-local function playStory()
+-- ART-022: la previsualización de Studio nunca solicita ni acredita recompensas.
+local function playStory(previewOnly)
+	if playing then return end
+	playing = true
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "Introduccion"
 	gui.IgnoreGuiInset = true
@@ -131,11 +138,15 @@ local function playStory()
 	skip.AnchorPoint = Vector2.new(1, 1)
 	skip.Position = UDim2.new(1, -20, 1, -20)
 	skip.Size = UDim2.fromOffset(120, 44)
-	skip.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
 	skip.Font = Enum.Font.GothamBold
 	skip.TextSize = 18
-	skip.TextColor3 = Color3.new(1, 1, 1)
 	skip.Text = "Saltar"
+	skip.ZIndex = 4
+	skip.BackgroundColor3 = Color3.fromRGB(14, 42, 54)
+	skip.TextColor3 = Color3.fromRGB(255, 228, 157)
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 12)
+	corner.Parent = skip
 	skip.Parent = gui
 	skip.Activated:Connect(function()
 		skipped = true
@@ -154,7 +165,7 @@ local function playStory()
 		end
 	end
 
-	for _, line in GameData.IntroStory do
+	for _, line in (previewOnly and {} or GameData.IntroStory) do
 		if skipped then
 			break
 		end
@@ -166,8 +177,17 @@ local function playStory()
 	end
 
 	-- La cámara baja desde el cielo hasta el jugador en la plaza.
+	local shown = false
+	if studio and not skipped then
+		local ok, err = pcall(function()
+			local scene = require(script.Parent.LegacyScene)
+			scene.play(gui, function() return skipped end)
+		end)
+		shown = ok
+		if not ok then warn("[Legado]", err) end
+	end
 	local camera = Workspace.CurrentCamera
-	local root = getRoot()
+	local root = not (shown or skipped or previewOnly) and getRoot()
 	if root then
 		local focus = root.Position
 		camera.CameraType = Enum.CameraType.Scriptable
@@ -176,9 +196,6 @@ local function playStory()
 		text.TextTransparency = 0
 		tween(black, 1.5, { BackgroundTransparency = 1 })
 		local duration = 5
-		if skipped then
-			duration = 1
-		end
 		tween(camera, duration, { CFrame = CFrame.lookAt(focus + Vector3.new(0, 8, 14), focus) }).Completed:Wait()
 		camera.CameraType = Enum.CameraType.Custom
 	end
@@ -186,8 +203,9 @@ local function playStory()
 	if controls then
 		controls:Enable()
 	end
-	tween(text, 1, { TextTransparency = 1 }).Completed:Wait()
+	if root then tween(text, 1, { TextTransparency = 1 }).Completed:Wait() end
 	gui:Destroy()
+	playing = false
 end
 
 -- API ------------------------------------------------------------------------
@@ -204,6 +222,10 @@ end
 -- Llamado con cada estado del servidor.
 function Intro.onState(state)
 	if state.introDone then
+		if not started and studio then
+			started = true
+			task.spawn(playStory, true)
+		end
 		if piece then
 			piece:Destroy()
 			piece = nil

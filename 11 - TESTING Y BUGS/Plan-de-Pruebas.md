@@ -551,3 +551,16 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 | Cinemática inicial con jugador nuevo (R-005) | Play | **Pendiente:** si se aprueba DOC-004, probar la nueva cinemática |
 | Aviso de piezas Míticas, piezas antiguas del Cronómetro y `HouseService.resetAll` | Play | **Pendiente** |
 | Si se aprueba [[Propuesta-Arranque-y-Casas]] (DOC-004) | Play / PC / móvil | **Por definir:** 5 piezas/casa en muebles distintos, temporizador de 30 s, carga 1→3 y banner agrupado Mítico+ de 3 s |
+
+## 37. ART-022 · Integración del legado en Studio · 2026-12-25
+
+- En la place oficial abierta en v62 se verificó Intro contra el repositorio antes de editar. Se retiró StarterPlayer.StarterPlayerScripts.CorteLunar. Los tres modelos de Corte Lunar en ReplicatedStorage no contienen scripts, Animation ni KeyframeSequence.
+- Play en PC y simulador iPhone 17 Pro, 874 × 402, LandscapeSensor. RunTests dio 53 correctas y 0 fallidas en ambos. Se observaron caída, apertura, corona y guía señalando al portal. Se restableció el simulador a default.
+- En PC, dos llamadas consecutivas a Intro.replay crearon una sola interfaz. Al pulsar Saltar se cerró, sin pieza nueva y con cámara Custom. También se comprobó la salida normal. Queda por probar el flujo completo con perfil nuevo y entrega real.
+- Guardado de Studio v65 sin publicar. Verificada la coincidencia de Intro, LegacyGeometry y LegacyScene con los archivos locales. La verificación no cubre otros scripts de main pendientes de sincronización, en particular ART-019.
+- build.py --check dio 115 require verificados y cero errores. Sigue el aviso del PlayerModule dinámico de Intro, línea 35.
+- Inventario parcial ART-018 en ReplicatedStorage.Assets con 72 piezas pz_. Sin elementos de los 7 iconos, 7 texturas de efectos y 14 sonidos nuevos por nombre. forgegui.py validó un manifiesto temporal de los 28 archivos locales, cero errores y 42 avisos por ID y permisos de audio pendientes. Sin carpeta de subida autorizada. No se subieron archivos.
+
+- Prueba aislada en Play con una copia de Intro y una función local de prueba en lugar del remoto. Dos estados introDone=false seguidos y Saltar produjeron una sola pieza. La pulsación simulada de E no activó el aviso en la ubicación del perfil existente. Al mantener pulsado el ProximityPrompt mediante InputHoldBegin/End se registró una sola solicitud claimLegacy legacy. Con introDone=true se eliminó la pieza. No se probó una entrega real.
+
+- Corrección en v65. E activaba la caminadora próxima y la velocidad del perfil de prueba pasó de 103 a 121, persistente al volver a Play. Se desplazó la pieza a un lado y se asignó F a su aviso en teclado. En la repetición con copia temporal, F produjo exactamente una solicitud simulada y no activó la caminadora. RunTests 53/53. No se modificaron los datos manualmente.

@@ -24,3 +24,5 @@
 - Al cerrar tareas, anota decisión/estado, fecha, responsable, fuente y enlaces. Resume; no copies conversaciones.
 
 **Inicio:** 2026-11-19. **Actualización:** al cerrar una tarea del área.
+
+- 2026-12-25 · ART-022 · Zadiel / revisión Jhonn. [[Plan-de-Pruebas]] §37 recoge el reemplazo de Corte Lunar en Studio, 53/53 en PC y simulador de iPhone, salida y repetición, y validación local del lote pendiente de ART-018. No se probó un perfil nuevo ni la renovación de ART-019. Ver [[Backlog]].
