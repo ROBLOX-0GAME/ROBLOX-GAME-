@@ -1538,3 +1538,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Aceptación** Retirar la animación anterior, mostrar ART-021 en Studio con salida y repetición, verificar en Play y conservar el flujo de entrega sin publicar ni aprobar DOC-004.
 
 **Resultado** Place 84500108687089 guardada en Roblox v65 sin publicar. Retirado el LocalScript CorteLunar, conservados sus tres modelos estáticos. ART-021 se reproduce en Studio con Intro, LegacyScene y LegacyGeometry. La entrega sigue a cargo de claimLegacy. Ver [[Plan-de-Pruebas]] §37. DOC-004 y DEC-032 siguen sin aprobación.
+
+### ART-023 — Diseño del taller y la interfaz al aparecer
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
+- **Estado** En desarrollo
+- **Rutas** game/src/StarterPlayer/StarterPlayerScripts/Client/Atelier.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/AtelierGeometry.luau · art/blender/scripts/atelier.py · art/blender/fuentes/TallerPlaza.blend · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 06 - INTERFAZ Y EXPERIENCIA/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md
+- **Objetivo** Prototipo en Studio de fachadas, paisaje y HUD para la vista de llegada. Conservar acciones y colisiones, comprobar en PC y móvil sin publicar.
