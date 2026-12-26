@@ -26,7 +26,8 @@ line.Thickness=2
 local bar=Instance.new("Frame",label)
 bar.BorderSizePixel=0
 bar.Position=UDim2.fromScale(.06,.86)
-local ReplicatedStorage=game:GetService("ReplicatedStorage")\nlocal duration=require(ReplicatedStorage.Shared.Config).OWNER_WAKE_SECONDS
+local ReplicatedStorage=game:GetService("ReplicatedStorage")
+local duration=require(ReplicatedStorage.Shared.Config).OWNER_WAKE_SECONDS
 local elapsed,frames=0,0
 local slow,fast=0,0
 local function refresh()
