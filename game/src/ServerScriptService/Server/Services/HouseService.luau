@@ -166,7 +166,11 @@ local function spawnSpot(house, spot)
 		light.Parent = item
 	end
 	item.Position = spot.position
-	if isPiece then item:SetAttribute("Mueble",spot.container.Name) end
+	if isPiece then
+		item:SetAttribute("Mueble",spot.container.Name)
+		item:SetAttribute("ClasePieza",PlayerLogic.pieceInfo(key).classIndex)
+		item:SetAttribute("ZonaPieza",house.zoneIndex)
+	end
 	-- Presentación (ART-015): el cliente resalta las piezas Raras o mejores (Client/Vfx)
 	item:SetAttribute("Rarity", rarityName)
 	CollectionService:AddTag(item, "PiezaRobable")

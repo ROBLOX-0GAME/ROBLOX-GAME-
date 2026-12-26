@@ -27,6 +27,7 @@ local PlayerLogic = require(Shared.PlayerLogic) -- solo funciones de lectura (te
 
 local player = Players.LocalPlayer
 
+local Gameplay = require(Shared.Gameplay)
 local Ui = {}
 
 -- Paleta «taller de relojería fantástico» (ART-015, propuesta DEC-025): carbón, marfil,
@@ -456,26 +457,8 @@ local function freePieces()
 	return free
 end
 
--- Reloj elegido por defecto: del que tengas más piezas.
-local function defaultTarget()
-	local counts = {}
-	for key, amount in state.pieces or {} do
-		local info = PlayerLogic.pieceInfo(key)
-		if info then
-			counts[info.watchId] = (counts[info.watchId] or 0) + amount
-		end
-	end
-	local best, bestCount = 1, -1
-	for index, watchId in GameData.WatchOrder do
-		if (counts[watchId] or 0) > bestCount then
-			best, bestCount = index, counts[watchId] or 0
-		end
-	end
-	return best
-end
-
 local function renderWorkshop()
-	bench.target = bench.target or defaultTarget()
+	bench.target = bench.target or Gameplay.suggestTarget(state)
 	local targetId = GameData.WatchOrder[bench.target]
 	local target = GameData.Watches[targetId]
 	-- Si una pieza de un marco ya no está en la mochila, se vacían los marcos
@@ -512,6 +495,25 @@ local function renderWorkshop()
 			end,
 		},
 	})
+
+	if #bench.slots < #GameData.PieceClasses then
+		local prepared,missing = Gameplay.prepare(state.pieces,targetId,bench.slots)
+		if prepared then
+			local preview = PlayerLogic.assemblePreview(targetId,prepared)
+			if preview then
+				local hint = preview.perfect and "Juego perfecto" or string.format("%d piezas de otro modelo",preview.foreign)
+				addRow(hint .. " · Revisa la selección antes de armar.", {{
+					text = "Completar marcos",
+					onActivated = function()
+						bench.slots = prepared
+						render(true)
+					end,
+				}})
+			end
+		else
+			addRow("Te falta: " .. table.concat(missing,", "))
+		end
+	end
 
 	-- Los 4 marcos verdes, en orden
 	local nextSlot = #bench.slots + 1
@@ -579,6 +581,8 @@ local function renderWorkshop()
 						local result = request("craft", tostring(bench.target) .. ":" .. table.concat(bench.slots, ","))
 						if result and result.ok then
 							bench.slots = {}
+							bench.target = nil
+							render(true)
 						end
 					end,
 				},
@@ -1694,6 +1698,9 @@ function Ui.openPanel(panelId)
 	if not RENDERERS[panelId] or not state then
 		return
 	end
+	if panelId == "workshop" and #bench.slots == 0 then
+		bench.target = Gameplay.suggestTarget(state)
+	end
 	openPanelId = panelId
 	panel.Visible = true
 	render(false)
@@ -1769,6 +1776,7 @@ local function pulseStat(scaleObj)
 		:Play()
 end
 
+local routeId,routeText,neededSlots
 local function updateHud()
 	if not state then
 		return
@@ -1835,7 +1843,7 @@ local function updateHud()
 			"<b>Objetivo %d/%d</b> · %s (%d/%d) · <font color=\"#aaaab9\">premio %d</font>",
 			tutorial.index,
 			tutorial.total,
-			tutorial.text,
+			routeText or tutorial.text,
 			tutorial.progress,
 			tutorial.target,
 			tutorial.reward
@@ -1910,6 +1918,62 @@ local function clearGuide()
 	guide.target = nil
 end
 
+-- Guiar por la puerta, sin señalar a través de las paredes. Las piezas
+-- antiguas del Cronómetro no completan los marcos del taller.
+local function houseTarget(root, need)
+	local best, bestCost
+	for _,item in CollectionService:GetTagged("PiezaRobable") do
+		local slot = item:GetAttribute("ClasePieza")
+		local zone = item:GetAttribute("ZonaPieza")
+		if not slot or not zone or zone > state.highestZone or not item:IsDescendantOf(Workspace) then continue end
+		local door = item.Parent:FindFirstChild("Puerta")
+		local floor = item.Parent:FindFirstChild("Piso")
+		if not door or not floor then continue end
+		local diff = root.Position - floor.Position
+		local inside = math.abs(diff.X) <= floor.Size.X/2 and math.abs(diff.Z) <= floor.Size.Z/2
+		local candidate = inside and item or door
+		local cost = (candidate.Position - root.Position).Magnitude
+		if need and need[slot] then cost -= 65 end
+		if not bestCost or cost < bestCost then best,bestCost = candidate,cost end
+	end
+	return best
+end
+
+local function waypoint(root, id, need)
+	if not root or not id then return nil end
+	local p = root.Position
+	if id == "home" then
+		if math.abs(p.X) > 30 then
+			local closest,dist = nil,math.huge
+			local map = Workspace:FindFirstChild("Mapa")
+			local zones = map and map:FindFirstChild("Zonas")
+			if zones then
+				for _,zone in zones:GetChildren() do
+					for _,house in zone:GetChildren() do
+						local door = house:FindFirstChild("Puerta")
+						if door then
+							local d = (p - door.Position).Magnitude
+							if d < dist then closest,dist = door,d end
+						end
+					end
+				end
+			end
+			if closest and dist < 32 then
+				return Workspace.Terrain,Vector3.new(closest.Position.X*.8,2,closest.Position.Z)
+			end
+		end
+		return Workspace.Terrain,Vector3.new(0,2,Config.HUB_MAX_Z-10)
+	end
+	if id == "house" then
+		if Workspace:GetAttribute("RaceOpen") == false then return nil end
+		if p.Z < Config.HUB_MAX_Z then
+			return Workspace.Terrain,Vector3.new(0,2,Config.HUB_MAX_Z+5)
+		end
+		return houseTarget(root,need)
+	end
+	return findGuideTarget(id)
+end
+
 local function updateGuide()
 	local tutorial = state and state.tutorial
 	if state and state.settings and state.settings.guide == 0 then
@@ -1917,7 +1981,7 @@ local function updateGuide()
 	end
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local target = tutorial and findGuideTarget(tutorial.guide)
+	local target, point = waypoint(root,tutorial and routeId,neededSlots)
 	if not root or not target then
 		clearGuide()
 		return
@@ -1945,8 +2009,10 @@ local function updateGuide()
 		guide.beam.Parent = root
 	end
 	-- Se oculta al llegar, para no estorbar.
-	local horizontal = Vector3.new(root.Position.X - target.Position.X, 0, root.Position.Z - target.Position.Z)
-	guide.beam.Enabled = horizontal.Magnitude > 18
+	if point then guide.to.WorldPosition = point end
+	local delta = root.Position - guide.to.WorldPosition
+	local horizontal = Vector3.new(delta.X,0,delta.Z)
+	guide.beam.Enabled = horizontal.Magnitude > (routeId == "house" and 3 or 6)
 end
 
 local function card(name, props)
@@ -2507,6 +2573,7 @@ end
 
 function Ui.setState(newState)
 	state = newState
+	routeId,routeText,neededSlots = Gameplay.objective(state)
 	updateHud()
 	updateGates()
 	if openPanelId and not sliderDragging then
