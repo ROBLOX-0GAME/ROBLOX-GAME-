@@ -1601,3 +1601,10 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Unificar plaza, estaciones, talleres, casas, accesos a las doce zonas y menús con la estética de relojería. Probar en PC y móvil simulado sin modificar reglas ni publicar.
 
 **Resultado** Guardado en Studio sin publicar. Recorrido de cámara con plaza, 5 estaciones, 6 talleres, 12 accesos, 48 fachadas, hitos y final. Cuatro cápsulas 3D y colores por menú. Propuesta para revisión de Zadiel y Jhonn.
+
+### ART-029 — Recompensas animadas, ambientación y pruebas de integración
+
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Estado** En desarrollo
+- **Rutas** 09 - TAREAS Y DESARROLLO/Backlog.md · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 06 - INTERFAZ Y EXPERIENCIA/Memoria-de-Area.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md · 04 - SISTEMAS DEL JUEGO/Memoria-de-Area.md · art/blender/scripts/rewards.py · art/blender/fuentes/RelojeriaEnMovimiento.blend · art/referencias/RelojeriaEnMovimiento.png · game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/City.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/Showcase.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/Scenery.client.luau · game/src/ServerScriptService/Server/Tests/Loot.spec.luau · game/src/ServerScriptService/Server/Tests/Rewards.spec.luau · game/src/ServerScriptService/Server/Services/ActionService.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/Main.client.luau · art/tools/auditar_recursos.py · art/referencias/RecursosPendientes.json
+- **Objetivo** Presentar premios reales en 3D, animar mascotas y relojes, mejorar interiores y personajes, auditar recursos, recuperar las pruebas de botín y comprobar límites de integración en Studio. Sin publicar, gastos ni cambios de economía.
