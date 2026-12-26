@@ -1618,3 +1618,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Objetivo** Probar DEC-032 sin perder cambios, incorporar búsqueda en muebles de DOC-004, verificar límites, reinicio y efectos con respaldo en PC y móvil simulado. Sin publicar ni gastar.
 
 - **Resultado** [[Registro-de-Decisiones]] DEC-033 y prueba de DEC-032. La place se guardó en Studio sin publicar. Véanse [[Plan-de-Pruebas]] ART-030 y [mobiliario](../art/referencias/Mobiliario.png). Quedan abiertas la revisión artística, los permisos de subida y las validaciones con dispositivos y cuentas reales.
+
+### DEV-028 — Primer reloj y guía de botín
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-028
+- **Objetivo** Guiar la búsqueda y el regreso según el inventario, preparar marcos sin gastar piezas y comprobar el recorrido hasta la venta y exhibición sin modificar precios ni recompensas.
