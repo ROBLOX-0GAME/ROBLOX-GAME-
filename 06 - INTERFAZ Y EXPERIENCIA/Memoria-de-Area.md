@@ -26,3 +26,5 @@
 - 2026-12-25 · ART-022 · Zadiel / revisión Jhonn. Por solicitud de Zadiel, retirada la reproducción de Corte Lunar y adaptada ART-021 a Studio en la place oficial (guardado v65, sin publicar). Para regenerar LegacyGeometry desde la raíz usar Blender en segundo plano con -b -P art/blender/scripts/export_legacy.py. Vista previa local de 944 primitivas y 13 pistas, con salida anticipada y repetición desde Ajustes. Los perfiles con introducción terminada ven el avance una vez por sesión de Studio. La plaza de Blender se muestra en un ViewportFrame temporal. Mantener DOC-004 como propuesta. Ver [[Backlog]] y [[Plan-de-Pruebas]] §37.
 
 - ART-022 · v65 · En teclado, mantener F para recoger el legado evita compartir E con la caminadora. El aviso nativo sigue disponible para el resto de entradas.
+
+- 2026-12-25 · ART-023 · Propuesta para revisión de Zadiel y Jhonn. Atelier.client.luau ajusta controles existentes, con atajos en escritorio y dos columnas en táctil. Objetivo bajo el estado en móvil para despejar el centro. Solo en Studio v68. Ver [[Plan-de-Pruebas]] §38.

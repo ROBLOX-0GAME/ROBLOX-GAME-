@@ -564,3 +564,10 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 - Prueba aislada en Play con una copia de Intro y una función local de prueba en lugar del remoto. Dos estados introDone=false seguidos y Saltar produjeron una sola pieza. La pulsación simulada de E no activó el aviso en la ubicación del perfil existente. Al mantener pulsado el ProximityPrompt mediante InputHoldBegin/End se registró una sola solicitud claimLegacy legacy. Con introDone=true se eliminó la pieza. No se probó una entrega real.
 
 - Corrección en v65. E activaba la caminadora próxima y la velocidad del perfil de prueba pasó de 103 a 121, persistente al volver a Play. Se desplazó la pieza a un lado y se asignó F a su aviso en teclado. En la repetición con copia temporal, F produjo exactamente una solicitud simulada y no activó la caminadora. RunTests 53/53. No se modificaron los datos manualmente.
+
+## 38. ART-023 · Vista previa de relojerías y HUD · 2026-12-25
+
+- Studio, place 84500108687089, guardado v68 sin publicar. Atelier y AtelierGeometry coinciden con el repositorio. No se reemplazaron los seis scripts que difieren por ART-019. La vista previa usa RunService:IsStudio().
+- Play en PC y simulador iPhone 17 Pro horizontal (874 × 402). RunTests 53 correctas y 0 fallidas en ambos. Revisados el acceso al taller, la torre, los puestos y el portal en PC. Apertura de Mochila y Ajustes en ambas vistas y Premios en móvil. Cierre del menú comprobado en PC. Restaurado el simulador a default.
+- Se corrigieron la intersección entre dinero y objetivo, el sentido de los chevrones y el solapamiento de Ajustes con el salto táctil. Los seis plots conservaron sus tres ProximityPrompt principales. De 2017 piezas nuevas, todas ancladas y ninguna con CanCollide, CanTouch o CanQuery.
+- build.py --check sin errores, 116 require verificados. Persiste el aviso previo de Intro.luau:35. Falta medir rendimiento en móvil físico y revisar con varios jugadores y tamaños de interfaz. Sin publicación ni aprobación de la propuesta.

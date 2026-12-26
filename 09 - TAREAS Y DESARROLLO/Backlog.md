@@ -1542,6 +1542,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 ### ART-023 — Diseño del taller y la interfaz al aparecer
 
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-25
-- **Estado** En desarrollo
+- **Estado** Completada (vista previa en Studio)
 - **Rutas** game/src/StarterPlayer/StarterPlayerScripts/Client/Atelier.client.luau · game/src/StarterPlayer/StarterPlayerScripts/Client/AtelierGeometry.luau · art/blender/scripts/atelier.py · art/blender/fuentes/TallerPlaza.blend · 05 - MUNDO Y CONTENIDO/Memoria-de-Area.md · 06 - INTERFAZ Y EXPERIENCIA/Memoria-de-Area.md · 09 - TAREAS Y DESARROLLO/Backlog.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md
 - **Objetivo** Prototipo en Studio de fachadas, paisaje y HUD para la vista de llegada. Conservar acciones y colisiones, comprobar en PC y móvil sin publicar.
+
+**Resultado** Se guardó la versión 68 en Roblox sin publicar. Talleres, paisaje, torre, camino y puestos, HUD y menús en Play con Atelier y AtelierGeometry. Los seis scripts de ART-019 siguen sin cambios en Studio. Revisión visual de Jhonn y Zadiel antes de habilitar fuera de Studio. Ver [[Plan-de-Pruebas]] §38.
