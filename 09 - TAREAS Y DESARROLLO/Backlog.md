@@ -1560,6 +1560,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 ### QA-001 — Robo, captura y entrega de botín
 
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
-- **Estado** En desarrollo
+- **Estado** Completada
 - **Rutas** ACTIVE_TASKS.md · 09 - TAREAS Y DESARROLLO/Backlog.md · 11 - TESTING Y BUGS/Plan-de-Pruebas.md · 11 - TESTING Y BUGS/Memoria-de-Area.md · game/src/ServerScriptService/Server/Tests/Loot.spec.luau
 - **Objetivo** Comprobar en Studio el saldo y la mochila tras entregar, perder y volver a recoger botín. Añadir pruebas de regresión a RunTests y registrar resultados en el plan de pruebas.
+
+**Resultado** 55 pruebas correctas y cero fallidas. Ver [[Plan-de-Pruebas]] §40. Sin cambios de mecánicas.

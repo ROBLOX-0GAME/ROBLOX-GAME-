@@ -30,3 +30,5 @@
 - 2026-12-25 · [[Plan-de-Pruebas]] §38 recoge la prueba visual ART-023 (v68), controles en PC y simulador de iPhone, 53/53, y comprobación de las piezas decorativas. Pendiente rendimiento en dispositivo físico y multijugador.
 
 - 2026-12-25 · ART-024 · [[Plan-de-Pruebas]] §39. Recorrido de cámara en PC y móvil simulado, 48 casas, 144 avisos, 53/53. Revisión de farolas y accesos. Quedan las pruebas de persecución, carga en móvil físico y multijugador.
+
+- 2026-12-26 · QA-001 · Zadiel / revisión Jhonn. [[Plan-de-Pruebas]] §40 documenta el recorrido de ART-024 y las pruebas de robo, entrega, captura y muerte en PC. Loot.spec cubre el doble cobro y la pérdida de piezas repetidas. 55/55 en Play. Ver [[Backlog]].

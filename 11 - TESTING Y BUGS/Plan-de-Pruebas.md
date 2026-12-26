@@ -199,12 +199,12 @@ Registra aquí el resultado real de cada prueba al ejecutarla.
 |---|---|---|
 | Revisión estática (`build.py`) | Automática | **Ejecutada 2026-11-20: 0 errores** |
 | 25 pruebas de `PlayerLogic` | Automática | Pendiente (Play en Studio) |
-| Robar en la zona 1 y llegar a la base: el botín pasa a la mochila | Manual | Pendiente |
-| Dejarse atrapar: se pierde solo el botín, no lo guardado | Manual | Pendiente |
-| Reiniciar el personaje con botín encima: se pierde el botín | Manual | Pendiente |
+| Robar en la zona 1 y llegar a la base: el botín pasa a la mochila | Studio | Correcta en §40 |
+| Dejarse atrapar: se pierde solo el botín, no lo guardado | Studio | Correcta en §40 |
+| Reiniciar el personaje con botín encima: se pierde el botín | Studio | Correcta en §40 |
 | La puerta de la zona 2 bloquea con velocidad 16 y deja pasar con 18 | Manual | Pendiente |
 | 2 jugadores roban la misma casa: el dueño persigue a uno y luego al otro | Multijugador | Pendiente |
-| El dueño no se atasca al salir de la casa | Manual | Pendiente |
+| El dueño no se atasca al salir de la casa | Studio | Correcta en §40 |
 
 ## 12. Pruebas de DEV-004 (Cronómetro Maestro)
 
@@ -579,3 +579,11 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 - Se desplazó la cámara por las dos filas de cada zona, sin trasladar al personaje. Aparecieron las 48 casas y se contaron 144 objetos PiezaRobable con 144 ProximityPrompt. Máximo observado de ocho modelos de detalle activos. Ninguna pieza decorativa de las casas con colisión, contacto, consulta o sin anclar. Ningún centro de pieza decorativa en el volumen central comprobado de la puerta.
 - Se apartaron las farolas decorativas cercanas al eje de los accesos. Comprobación final en móvil y PC sobre 446 farolas, ninguna a menos de seis studs en Z del centro de las entradas. Verificada visualmente la Zona Residencial en móvil.
 - build.py --check sin errores, 118 require verificados y aviso previo de Intro.luau:35. No se probó el recorrido corriendo, una persecución real, el rendimiento en teléfono físico ni el multijugador.
+
+## 40. QA-001 · Robo y entrega de botín · 2026-12-26
+
+- Play individual en PC, lugar 84500108687089 v72. Tras ART-024 se situó al personaje delante de cada casa y se comprobaron 48 entradas y salidas caminando. Doña Rosa salió a la calle y alcanzó al jugador. En otra prueba Don Tomás dejó de perseguirlo al volver a la base.
+- Con datos temporales y los ProximityPrompt de zona 1, la primera entrega trasladó una pieza a la mochila y acreditó 10 monedas. Se situó al personaje en la base para comprobar el depósito.
+- El segundo viaje dejó una pieza y 10 monedas en tránsito. Con la carga llena, el intento de recoger otra pieza dejó el objeto en la casa. La captura vació el botín y conservó la pieza y las 10 monedas guardadas.
+- Al morir con otra pieza, solo se perdió la carga pendiente. Tras reaparecer se conservaron la pieza y las 10 monedas anteriores. Se restauró el acceso al perfil original.
+- RunTests pasó de 53 a 55 correctas, cero fallidas, con Loot.spec cargado temporalmente en Play. Sin publicación. Quedan multijugador y móvil físico.
