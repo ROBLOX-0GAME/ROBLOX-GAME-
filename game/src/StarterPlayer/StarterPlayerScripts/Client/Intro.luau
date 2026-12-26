@@ -178,7 +178,7 @@ local function playStory(previewOnly)
 
 	-- La cámara baja desde el cielo hasta el jugador en la plaza.
 	local shown = false
-	if studio and not skipped then
+	if not skipped and not script.Parent:GetAttribute("ReducirDetalle") then
 		local ok, err = pcall(function()
 			local scene = require(script.Parent.LegacyScene)
 			scene.play(gui, function() return skipped end)
@@ -222,7 +222,7 @@ end
 -- Llamado con cada estado del servidor.
 function Intro.onState(state)
 	if state.introDone then
-		if not started and studio then
+		if not started and studio and workspace:GetAttribute("PrevisualizarIntro") then
 			started = true
 			task.spawn(playStory, true)
 		end

@@ -272,16 +272,16 @@ local function refresh()
 		end
 	end
 	for folder in visible do
-	for _, ball in folder:GetChildren() do
-		local id = ids[ball.Name]
-		if id and ball:IsA("BasePart") and not followers[ball] then
-			local visual, trails, hinges = model(id,folder==mine and .95 or .82,false)
-			local state = {visual = visual, trails = trails, hinges = hinges, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
-			state.visual:PivotTo(ball.CFrame)
-			hide(ball,state)
-			for _, p in ball:GetDescendants() do hide(p,state) end
-			state.connection = ball.DescendantAdded:Connect(function(p) hide(p,state) end)
-			followers[ball] = state
+		for _, ball in folder:GetChildren() do
+			local id = ids[ball.Name]
+			if id and ball:IsA("BasePart") and not followers[ball] then
+				local visual, trails, hinges = model(id,folder==mine and .95 or .82,false)
+				local state = {visual = visual, trails = trails, hinges = hinges, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
+				state.visual:PivotTo(ball.CFrame)
+				hide(ball,state)
+				for _, p in ball:GetDescendants() do hide(p,state) end
+				state.connection = ball.DescendantAdded:Connect(function(p) hide(p,state) end)
+				followers[ball] = state
 		end
 		end
 	end
