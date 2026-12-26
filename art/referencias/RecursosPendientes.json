@@ -1,0 +1,254 @@
+[
+  {
+    "archivo": "art/texturas/export/ico_pz_caja.png",
+    "bytes": 29115,
+    "sha256": "9f1fca54621ec92d667459bada81be0726a81f836220caaa676d8eb636c7ea6c",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/ico_pz_calibre.png",
+    "bytes": 28283,
+    "sha256": "88958ac2895894e0a8382825648ab044be291941d73acd5d5f86a82ee649503b",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/ico_pz_esfera.png",
+    "bytes": 29328,
+    "sha256": "b268f3d68de048b545e3718bd132a8d4b6fb69f2ddd995c61783257cbe266c1e",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/ico_pz_manecillas.png",
+    "bytes": 11009,
+    "sha256": "f157912c3e5f6aa2cd45d6a6d3377deb23c1dc15b2ef8274e69e3fd0730ff290",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/ico_calibre_automatico.png",
+    "bytes": 25173,
+    "sha256": "b0e06816f79005076c1462785ab02049a712e5f07bfedcb11a4adf6a3471d95c",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/ico_calibre_cuarzo.png",
+    "bytes": 23840,
+    "sha256": "443cbf5404b09a99ff4e83e87a24a23ec72d7e2b705b0f975c6f27a006869642",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/ico_calibre_mecanico.png",
+    "bytes": 26783,
+    "sha256": "ef7e20d268705e4251f312ca297c607059cc74bf0f6354695b9af46212c82cb7",
+    "tamano": [
+      256,
+      256
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_anillo_4x4.png",
+    "bytes": 196954,
+    "sha256": "033c7976d4deeb1e10d51811cc408f6ec5aaa2c0e0833424154ba269635698ec",
+    "tamano": [
+      1024,
+      1024
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_chispa_4x4.png",
+    "bytes": 113068,
+    "sha256": "e872b1e03f27cdbfa9f1c28a00b4e24c2cee7552d72f85090ec293e7b7b89713",
+    "tamano": [
+      1024,
+      1024
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_confeti_4x4.png",
+    "bytes": 95497,
+    "sha256": "380ba584b091b487202204c29da61482555386df85b397bbd514b3d6ff39acde",
+    "tamano": [
+      1024,
+      1024
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_engranaje_8x8.png",
+    "bytes": 122745,
+    "sha256": "aee001729c12b76a0363c04f820f289b0a147225e22b741b54b6867ef8a5eba1",
+    "tamano": [
+      1024,
+      1024
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_estrella_4x4.png",
+    "bytes": 188736,
+    "sha256": "458c028c4bdd120312d5b9d05aefe6140c8bed3750543fc5e44a8b878ded0590",
+    "tamano": [
+      1024,
+      1024
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_rayo_cian.png",
+    "bytes": 3342,
+    "sha256": "5752a7167ff435ea9b5f7a19bb8616dc26ea3a051d0748172c0f89080ddd6c69",
+    "tamano": [
+      256,
+      64
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/texturas/export/vfx_rayo_dorado.png",
+    "bytes": 3346,
+    "sha256": "ba9a58b79e30a8640b28c221a70e7aeec1f1b8d7546907bcdda72a3607b9def8",
+    "tamano": [
+      256,
+      64
+    ],
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_ancestral.ogg",
+    "bytes": 26209,
+    "sha256": "b56de0b17c8a472a92f80e326742db5377c9283b8e1da05c5cd157fb02c202a2",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_atemporal.ogg",
+    "bytes": 27506,
+    "sha256": "8135e25324257a38d646a3b0f8ffbadba3fff6b20353c5d4c208f1b9a3ae4f20",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_celestial.ogg",
+    "bytes": 20822,
+    "sha256": "97faf3b09ae6afdd1bfc7b4fb320b1340bc3f096dc2b2e79d9dc9cb5f8db3122",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_comun.ogg",
+    "bytes": 12347,
+    "sha256": "3a66c482e72215df84081711cd8d7747b323f0aad099b229b504535ddae5ed31",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_cosmico.ogg",
+    "bytes": 22731,
+    "sha256": "170439d4734c59a88adceca99e92972e23f0ccd9ecfdfb203c06d2e207a89d68",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_divino.ogg",
+    "bytes": 19038,
+    "sha256": "f90b4496d75e0f040b3c7842663f9eb0246b6a27802727f4a73a21a5ff39a866",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_epico.ogg",
+    "bytes": 21755,
+    "sha256": "8bc058ab56fb53c11b4b212bce86d00625d2d3b6da8a8a8ee305189f40c3768d",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_eterno.ogg",
+    "bytes": 24535,
+    "sha256": "cf16c49b3b50572304f0cc5ec6fe0e85c76878f9f337a091c61b7aa53a33b330",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_legendario.ogg",
+    "bytes": 16059,
+    "sha256": "d260f947c979b3351f1813243a53815981abaf902cc496924b0c2763a357fa21",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_mitico.ogg",
+    "bytes": 17482,
+    "sha256": "18f2087ddea438c9e2cea863ee5eaa15e09c605e665988e89bfe023f9b869734",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_poco_comun.ogg",
+    "bytes": 15480,
+    "sha256": "47e9ffaa6966caaa61e27370eada6d284ea48061ea8e0005c9214c7e35f9ede7",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_armar_raro.ogg",
+    "bytes": 17984,
+    "sha256": "0566ce571b4ecb513a2f1d7d622aa05c9038985052fb54101028a5f8754dc7ba",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_encajar.ogg",
+    "bytes": 5396,
+    "sha256": "2616ad0d789522fdc746f7a39318cb52cd4d2ccbad26149c73bc4f1e960adc76",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/sfx_reloj_perfecto.ogg",
+    "bytes": 21557,
+    "sha256": "f2926255f6cdbc8d43eb6d123c43fa1c6b4ebc159f971a01b3f68083ce67c725",
+    "frecuencia": 44100,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/mus_base.ogg",
+    "bytes": 584686,
+    "sha256": "94cf500ca43dfb840f5d8f953a849deee1b1213f479cdf88278dcb9de07f0d9f",
+    "frecuencia": 48000,
+    "id_en_config": false
+  },
+  {
+    "archivo": "art/audio/export/mus_persecucion.ogg",
+    "bytes": 838950,
+    "sha256": "051ee192198d45e1b156c504884d35ede08402326cacd2421c3eb8fcc87c49a2",
+    "frecuencia": 48000,
+    "id_en_config": false
+  }
+]
