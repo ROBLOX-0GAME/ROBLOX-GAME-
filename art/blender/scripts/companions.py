@@ -1,9 +1,10 @@
-"""ART-026. Ejecutar con Blender -b -P art/blender/scripts/companions.py."""
+"""ART-027. Ejecutar con Blender -b -P art/blender/scripts/companions.py."""
 import json
 from pathlib import Path
 from math import radians, pi, sin, cos
 import bpy
-from mathutils import Vector
+import bmesh
+from mathutils import Vector, Matrix
 
 root = Path(__file__).resolve().parents[3]
 client = root / 'game/src/StarterPlayer/StarterPlayerScripts/Client/Companions.client.luau'
@@ -31,11 +32,83 @@ def material(color, style):
         mats[color,style] = m
     return mats[color,style]
 
+# Prototipos unitarios compartidos entre el archivo .blend y las mallas de Studio.
+def prototype(key, vertices, faces, smooth=False):
+    mesh = bpy.data.meshes.new(key)
+    mesh.from_pydata(vertices, [], faces)
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.normal_update()
+    if key in ('r','soft'):
+        bmesh.ops.bevel(bm, geom=list(bm.edges)+list(bm.verts), offset=.21 if key=='r' else .11,
+                        segments=3, affect='EDGES')
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    assert all(e.is_manifold for e in bm.edges)
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    mesh.calc_loop_triangles()
+    for f in mesh.polygons:
+        f.use_smooth = smooth
+    def xyz(v):
+        return [round(n,4) for n in (v.x,v.z,v.y)]
+    # La permutación de los ejes Y y Z invierte el sentido de las caras.
+    templates[key] = mesh
+    geometry[key] = dict(v=[xyz(v.co) for v in mesh.vertices],
+                         n=[xyz(v.normal) for v in mesh.vertices] if smooth else [],
+                         t=[[a+1,c+1,b+1] for a,b,c in (f.vertices for f in mesh.loop_triangles)])
+
+templates, geometry = {}, {}
+for key in ('r','soft'):
+    prototype(key,[(x,y,z) for z in (-.5,.5) for y in (-.5,.5) for x in (-.5,.5)],
+              [(0,1,3,2),(4,5,7,6),(0,1,5,4),(1,3,7,5),(2,3,7,6),(0,2,6,4)],True)
+
+for key in ('ring','halo','gear'):
+    teeth = key=='gear'
+    points, faces = [], []
+    count = 48 if teeth else 32
+    for j in range(count):
+        angle=2*pi*j/count
+        outer=.5 if not teeth or j%4 in (1,2) else .403
+        inner=.31 if teeth or key=='ring' else .448
+        for radius,depth in [(outer,-.5),(outer,.5),(inner,.5),(inner,-.5)]:
+            u,v=radius*cos(angle),radius*sin(angle)
+            points.append((u,v,depth) if key=='halo' else (u,depth,v))
+        for n in range(4):
+            a,b=j*4,((j+1)%count)*4
+            faces.append((a+n,b+n,b+(n+1)%4,a+(n+1)%4))
+    prototype(key,points,faces)
+
+# Cristal tallado, con una arista central a ambos lados.
+for key,profile in [('quill',[(-.5,0),(-.28,.45),(.21,.5),(.5,0),(.21,-.5),(-.28,-.45)]),
+                    ('gem',[(.5,0),(0,.5),(-.5,0),(0,-.5)])]:
+    n=len(profile)
+    prototype(key,[(x,0,z) for x,z in profile]+[(0,-.5,0),(0,.5,0)],
+              [(j,(j+1)%n,i) for j in range(n) for i in (n,n+1)])
+catalog['_geometry']=geometry
+
 def piece(name,c,x,y,z,w,h,d,a=0,shape='b',style=''):
     if not style and c in (gold,brass):
         style='m'
+    if name in ('Cabeza','Caja','Visor'):
+        shape='r'
+    elif name in ('Pata','Puño','Hombrera','Ceja','Hocico','Cola','Oreja','Interior','Corona') and shape=='b':
+        shape='soft'
     if name!='Peana':
-        catalog[k].append(['r' if name in ('Cabeza','Caja','Visor') else shape,c,style,*[round(v,3) for v in (x,y,z,w,h,d,a)]])
+        catalog[k].append([shape,c,style,*[round(v,3) for v in (x,y,z,w,h,d,a)]])
+    if shape in templates:
+        o=bpy.data.objects.new(name,templates[shape])
+        scene.collection.objects.link(o)
+        o.parent=group
+        o.location=(x,z,y)
+        o.scale=(w,d,h)
+        o.rotation_euler.y=-radians(a)
+        if not o.data.materials:
+            o.data.materials.append(material(c,style))
+        o.material_slots[0].link='OBJECT'
+        o.material_slots[0].material=material(c,style)
+        return
     mesh = bpy.ops.mesh
     if shape=='s':
         mesh.primitive_uv_sphere_add(segments=20,ring_count=12,radius=.5)
@@ -47,8 +120,8 @@ def piece(name,c,x,y,z,w,h,d,a=0,shape='b',style=''):
     o.name=name
     o.parent=group
     o.location=(x,z,y)
-    o.scale=(w,h,d) if shape=='c' else (w,d,h)
-    bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+    dims=(w,h,d) if shape=='c' else (w,d,h)
+    o.data.transform(Matrix.Diagonal((*dims,1)))
     o.rotation_euler=(pi/2 if shape=='c' else 0,-radians(a),0)
     if shape!='s':
         bevel=o.modifiers.new('Bisel','BEVEL')
@@ -74,11 +147,14 @@ for i,(k,(coat,light)) in enumerate(pets.items()):
     piece('Caja',coat,0,-.13,.1,1.18,1,1.02)
     piece('Cabeza',coat,0,.39,-.14,1.47,1.18,1.18)
     # Mecanismo dorsal visible mientras el jugador avanza.
-    for angle in range(0,180,30):
-        piece('Rueda',brass,0,.08,.65,.115,1.02,.1,angle)
+    piece('Rueda',brass,0,.08,.65,1.06,1.06,.11,shape='gear')
     for z,r,c in [(.71,.85,gold),(.76,.715,ink),(.8,.55,light),(.83,.44,coat)]:
         piece('Rotor',c,0,.08,z,r,r,.06,shape='c',style='n' if c==light and rare else '')
-    piece('Rubí',light,0,.08,.88,.21,.21,.1,45,style='n' if rare else '')
+    piece('Rubí',light,0,.08,.88,.29,.29,.16,shape='gem',style='n' if rare else '')
+    if rare:
+        for s in (-1,1):
+            piece('Filigrana',gold,s*.36,.54,.475,.78,.085,.09,s*32,'quill')
+            piece('Engaste',light,s*.5,.64,.51,.12,.15,.09,shape='gem',style='n')
     if k in ('titan','chronolord'):
         piece('Visor',ink,0,.43,-.72,1.21,.63,.16)
     for s in (-1,1):
@@ -108,8 +184,7 @@ for i,(k,(coat,light)) in enumerate(pets.items()):
         if k in ('cat','fox'):
             piece('Bigote',milk,s*.59,.23,-.74,.27,.045,.04,s*12)
         if i<3:
-            piece('Llave',gold,s*.135,1.31,.26,.32,.32,.12,shape='c')
-            piece('Centro',brass,s*.135,1.31,.26,.14,.14,.14,shape='c')
+            piece('Llave',gold,s*.135,1.31,.26,.33,.33,.11,shape='ring')
         if k=='titan':
             piece('Hombrera',gold,s*.86,.02,.08,.47,.52,.76,s*12)
             piece('Puño',coat,s*.98,-.36,-.08,.47,.48,.66)
@@ -117,15 +192,16 @@ for i,(k,(coat,light)) in enumerate(pets.items()):
         if wing:
             for j in range(3):
                 tilt=38-j*13
-                reach=.51-.055*j
-                x=1.15-.08*j+reach*cos(radians(tilt))
-                y=.49-.31*j+reach*sin(radians(tilt))
-                piece('Punta',light if j!=2 else gold,s*x,y,.21,.225,.225,.225,s*(tilt+45),style='n' if rare and j==1 else '')
-                piece('Filete',gold,s*(1.15-.08*j),.49-.31*j,.057,1.04-.11*j,.05,.04,s*tilt)
-                piece('Pluma',gold if j==0 else light if j==1 else coat,
-                      s*(1.15-.08*j),.49-.31*j,.21,1.1-.11*j,.23,.28,s*(38-j*13))
-            piece('Eje',brass,s*.89,.27,-.01,.44,.44,.2,shape='c')
-            piece('Gema',light,s*.89,.27,-.14,.22,.22,.12,45,style='n')
+                length=1.28-.13*j
+                pos=(s*(1.17-.08*j),.5-.32*j)
+                hue=light if j==1 else coat if j==2 else gold
+                piece('Pluma',hue,*pos,.21,length,.33,.27,s*tilt,'quill')
+                piece('Incrustación',light if j!=1 else gold,*pos,.10,length*.85,.105,.115,
+                      s*tilt,'quill','n' if rare and j!=1 else '')
+                piece('Nervio',gold,*pos,.33,length*.89,.085,.09,s*tilt,'quill')
+            piece('Eje',gold,s*.89,.27,-.01,.59,.59,.17,shape='gear')
+            piece('Caja de eje',brass,s*.89,.27,-.09,.4,.4,.15,shape='c')
+            piece('Gema',light,s*.89,.27,-.19,.31,.31,.17,shape='gem',style='n')
         if rare or bird:
             piece('Ceja',gold,s*.39,.77,-.76,.64,.12,.15,s*21)
         if rare:
@@ -153,16 +229,14 @@ for i,(k,(coat,light)) in enumerate(pets.items()):
         piece('Nariz',ink,0,.267,-.86,.17,.12,.11,shape='s')
     if rare:
         piece('Diadema',gold,0,.95,-.74,.39,.39,.12,45)
-        piece('Cristal',light,0,.95,-.81,.23,.23,.08,45,style='n')
+        piece('Cristal',light,0,.95,-.81,.32,.32,.14,shape='gem',style='n')
     if k in ('chronolord','phoenix','titan'):
-        piece('Halo',gold,0,1.52,.08,1.08,.075,1.08,shape='p')
-        piece('Halo',light,0,1.56,.08,.85,.05,.85,shape='p',style='n')
-        piece('Núcleo',ink,0,1.591,.08,.63,.025,.63,shape='p')
+        piece('Halo',gold,0,1.52,.08,1.08,.065,1.08,shape='halo')
+        piece('Halo',light,0,1.54,.08,.84,.038,.84,shape='halo',style='n')
     if k=='chronolord':
         for s in (-1,1):
             piece('Orbe',ice,s*.98,.01,0,.36,.36,.36,shape='s',style='n')
-    for a in (0,45,90,135):
-        piece('Dientes',brass,0,-.32,-.695,.155,.76,.095,a)
+    piece('Dientes',brass,0,-.32,-.695,.8,.8,.1,shape='gear')
     piece('Bisel',gold,0,-.32,-.758,.66,.66,.14,shape='c')
     piece('Esfera',light if rare else milk,0,-.32,-.836,.525,.525,.036,shape='c')
     for a in (-1,1):
