@@ -4,7 +4,11 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local GameData = require(Shared.GameData)
 
-local RoutePlan = {bounds = {}, width = 26, offset = 48, depth = 24}
+local RoutePlan = {}
+RoutePlan.bounds = {}
+RoutePlan.width = 26
+RoutePlan.offset = 48
+RoutePlan.depth = 24
 local z = 30
 for index in GameData.Zones do
 	local depth = math.floor(Config.ZONE_BASE_DEPTH * Config.ZONE_DEPTH_GROWTH ^ (index - 1))
@@ -47,9 +51,9 @@ end
 
 function RoutePlan.resolve(s, choice, inBase)
 	if not choice or not s.introDone or s.settings.guide == 0 then return nil end
-	if choice == "home" then return if inBase then nil else "home" end
+	if choice == "home" then return not inBase and "home" or nil end
 	if s.carriedCount >= s.carryCapacity or s.freeSpace == 0 then
-		return if s.carriedCount > 0 and not inBase then "home" else nil
+		return s.carriedCount > 0 and not inBase and "home" or nil
 	end
 	if RoutePlan.bounds[choice] and choice <= s.highestZone then return choice end
 	return nil
