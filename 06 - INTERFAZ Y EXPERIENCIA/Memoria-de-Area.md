@@ -41,3 +41,6 @@ Dock de iconos y ventanas separadas. En táctil de poca altura el dock usa dos c
 
 ### DEV-030 · 26 de diciembre de 2026
 Cotizaciones por jugador en tienda y ruleta. El criadero deriva las compras de Robux a la ficha con probabilidades. Fuente DEV-030, seguimiento de UI-010. Zadiel, Cuenta A. Revisa Jhonn. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
+
+### DEV-031 · Primera partida · 2026-12-26
+Intro conserva la narración y la escena de Blender. Continuar, Saltar y recogida con F, RB o botón táctil. La pieza se ancla a Aparicion. El HUD suspende la apertura de menús durante la historia. Fuente [[Backlog]], [[Registro-de-Decisiones]] y comprobaciones de Studio. Zadiel, Cuenta A. Revisa Jhonn.

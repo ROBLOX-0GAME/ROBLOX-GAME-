@@ -10,8 +10,8 @@
 ## 🧭 01. VISIÓN Y DIRECCIÓN
 
 - [[Resumen-de-Diseno-y-Jugabilidad|Diseño, contexto y jugabilidad (nota canónica)]]
-- [[Propuesta-Arranque-y-Casas|Propuesta abierta: arranque, casas y avisos (DOC-004, no aprobada)]]
-- [[Estado-del-Proyecto|Foto del proyecto (2026-12-23)]]
+- [[Propuesta-Arranque-y-Casas|Arranque y casas (DOC-004, alcance aprobado en DEC-033)]]
+- [[Estado-del-Proyecto|Estado del proyecto (2026-12-26)]]
 - [[Vision-General|Visión General del Juego]]
 - [[GDD|Game Design Document]]
 
@@ -48,19 +48,19 @@
 
 ## 📊 ESTADO DEL PROYECTO
 
-| Área | Estado (2026-12-23, DOC-006) |
+| Área | Estado al 26 de diciembre de 2026 |
 |---|---|
-| Visión / diseño / jugabilidad | Reordenados en [[Resumen-de-Diseno-y-Jugabilidad]]; [[Propuesta-Arranque-y-Casas]] (DOC-004) abierta como propuesta, **no aprobada** |
+| Visión / diseño / jugabilidad | [[Resumen-de-Diseno-y-Jugabilidad]] y [[Propuesta-Arranque-y-Casas]]. Casas, carga y avisos integrados. Revisión narrativa abierta. |
 | Game Design Document | Propuesta 1.0 + §15 implementado; detalle histórico, no canon automático |
-| Arquitectura técnica | 27 scripts Rojo en `game/src`, place oficial **84500108687089** (sin publicar, versión 37 guardada); `game/README.md` actualizado en DOC-006 |
+| Arquitectura técnica | 62 scripts en game/src. Place 84500108687089 guardada sin publicar. |
 | Sistemas del juego | 12 zonas, 18 relojes, 12 rarezas, mejoras, mascotas, jefe y DataStore implementados; [[Lista-de-Sistemas]] reordenada |
 | Mundo y contenido | Base en media luna + 12 zonas + jefe; [[Diseño-del-Mundo]] reordenada; ART-018 con reserva liberada, bocetos pendientes de revisión de Jhonn |
-| Interfaz y experiencia | HUD multiplataforma y feedback; ART-019 con reserva liberada, 6 scripts en `main` **sin cargar**, DEC-032 pendiente de aprobación y prueba §35 |
-| Economía y progresión | DEC-027/030 aprobadas; DOC-004 propone modificar DEC-027 (carga F2P 1→3); DEC-023 decidida por Jhonn y pendiente de revisión de Zadiel; compra real sin probar |
+| Interfaz y experiencia | [[UI-UX]], HUD y menús UI-010. Precios DEV-030 y primera partida DEV-031 probados en Studio. |
+| Economía y progresión | DEC-033 y DEC-034 integradas. Balance alto DEC-023 en revisión. Sin compras reales. |
 | Multijugador | Robo por servidor, dueños y Cronómetro Maestro implementados; servidor real con segunda cuenta pendiente |
-| Desarrollo | Trabajo directo en `main` (DEC-009), **sin reservas bloqueantes** tras DOC-006, ForgeGUI integrada (INFRA-009) y prompt DOC-005; pendiente decidir plugin vs `.mcp.json` |
-| Testing | 53/53 en Play (versión 35); DataStores, ART-019 (§35), compra real, servidor y cinemática aún pendientes |
-| Documentación de IA | Reglas y prompts alineados con DEC-020/021; [[Estado-del-Proyecto]] y `game/README.md` actualizados al 2026-12-23 |
+| Desarrollo | Trabajo directo en main (DEC-009). Ver [[ACTIVE_TASKS]]. Blender y búsqueda gratuita de ForgeGUI disponibles. |
+| Testing | 92/92 en PC y móvil simulado. [[Plan-de-Pruebas]] incluye ensayos con perfiles temporales. |
+| Documentación de IA | Estado vigente en [[Estado-del-Proyecto]]. El prompt de DOC-005 refleja la situación del 23 de diciembre. |
 
 ---
 
@@ -77,7 +77,7 @@
 
 **Documento principal:** Dashboard  
 **Proyecto:** BUILD A WATCH! — Roblox Game Studio  
-**Estado:** Juego implementado y sin publicar; reservas de ART-018 y ART-019 liberadas (trabajo y DEC-032 pendientes), DOC-004 abierta como propuesta; ver [[Estado-del-Proyecto]], [[Resumen-de-Diseno-y-Jugabilidad]], [[Propuesta-Arranque-y-Casas]] y `.claude/PROMPT_DE_ARRANQUE.md`
+**Estado:** Guardado en Studio sin publicar. Ver [[Estado-del-Proyecto]], [[Registro-de-Decisiones]] y [[Plan-de-Pruebas]].
 
 ## Memoria por área
 

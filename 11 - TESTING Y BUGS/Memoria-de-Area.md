@@ -45,3 +45,6 @@
 
 ### DEV-030 · 26 de diciembre de 2026
 92/92 PC y móvil simulado. Validación de recibos, bloqueo y reintentos con perfiles temporales. Fuente DEV-030, seguimiento de UI-010. Zadiel, Cuenta A. Revisa Jhonn. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
+
+### DEV-031 · Primera partida · 2026-12-26
+92/92 en PC y móvil simulado. Verificación de secuencia completa, salto, recogida y repetición con perfil en memoria. Ver [[Plan-de-Pruebas]]. Fuente [[Backlog]], [[Registro-de-Decisiones]] y comprobaciones de Studio. Zadiel, Cuenta A. Revisa Jhonn.

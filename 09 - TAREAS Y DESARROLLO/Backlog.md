@@ -1419,7 +1419,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Documentación / gobierno / diseño del juego.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** Completada (entrega documental del 23 de diciembre, según [[ACTIVE_TASKS]]).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-23.
 
@@ -1444,7 +1444,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Diseño del juego / narrativa / gameplay / UI.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** Completada (entrega documental del 23 de diciembre, según [[ACTIVE_TASKS]]).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-23.
 
@@ -1469,7 +1469,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Documentación / gobierno / continuidad de sesión.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** Completada (entrega documental del 23 de diciembre, según [[ACTIVE_TASKS]]).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-23.
 
@@ -1493,7 +1493,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Gobierno / documentación / coordinación de reservas.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo.
+- **Estado:** Completada (entrega documental del 23 de diciembre, según [[ACTIVE_TASKS]]).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-23.
 
@@ -1650,7 +1650,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código d067f65. Studio guardado sin publicar. 92/92 en PC e iPhone simulado. Ver [[Plan-de-Pruebas]].
 
 ### DEV-031 — Primera partida y continuidad
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-031
 - **Objetivo** Verificar el arranque, controles, salto de escena y recogida del legado en PC y móvil sin reescribir el guion ni cambiar premios. Conciliar el tablero con entregas y pruebas.
+- **Entrega** Código 2f520e3. Ver [[Plan-de-Pruebas]] y [[Estado-del-Proyecto]].

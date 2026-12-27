@@ -634,3 +634,9 @@ Estado comprobado en Studio 84500108687089, guardado sin publicar. 92/92 en escr
 - Commerce.spec incluye cotizaciones, política, reintento de recibo, inventario lleno, saldo y migración. Con UI temporal restringida, giro diario activo y compra de extra, cápsula cósmica y apertura de cápsula de pago desactivadas.
 - Copia aislada de DataService con almacén en memoria. Rechazó confirmar en perfil temporal o bloqueo ajeno. Al solapar guardado y salida terminó sin bloqueo. El aviso de PruebaEnMemoria es intencionado.
 - Falta validación física y, solo con autorización, compra real. No se modificaron precios ni permisos.
+
+### DEV-031 · Primera partida · 2026-12-26
+Studio 84500108687089, guardado sin publicar. Escritorio e iPhone 17 Pro simulado con 92/92 pruebas. Revisión estática de 193 require. Queda el aviso de carga dinámica del PlayerModule en Intro. Dos fuentes cotejadas.
+- En Play, una copia del módulo Intro recibió un perfil nuevo en memoria y una función de recogida local con PlayerLogic.claimLegacy. Sin modificar el inventario de la cuenta. Se verificaron las cuatro frases, la vista PlazaLegado, restauración de cámara, HUD y avisos, recogida con F y repetición sin nueva entrega. La pieza quedó a seis unidades del punto de aparición aunque el personaje inicial de prueba estaba en su parcela.
+- En móvil simulado se comprobó la presentación, Saltar y el botón táctil. Una pulsación de 100 ms no entregó pieza. Una de 850 ms entregó una, restauró controles y retiró el objeto. También se probó el salto por teclado.
+- Este ensayo cubre la presentación de R-005. Sigue pendiente una cuenta nueva real con reconexión y la comprobación física del mando. El guion, la caja y el NPC siguen sujetos a revisión. No se cambiaron las reglas de recompensa.
