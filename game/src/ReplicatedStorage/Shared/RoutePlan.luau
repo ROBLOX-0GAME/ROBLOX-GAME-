@@ -46,7 +46,7 @@ function RoutePlan.homeTime(p, speed)
 	local door = RoutePlan.exit(p)
 	local start = door or p
 	local inside = door and (door - p).Magnitude / math.min(Config.HOUSE_WALKSPEED, speed) or 0
-	return math.ceil(inside + (math.abs(start.X) + math.max(0, start.Z - Config.HUB_MAX_Z)) / speed)
+	return inside + (math.abs(start.X) + math.max(0, start.Z - Config.HUB_MAX_Z)) / speed
 end
 
 function RoutePlan.resolve(s, choice, inBase)

@@ -1237,9 +1237,9 @@ local function renderSettings()
 		},
 	})
 	addHeader("Controles")
-	addRow("<b>PC:</b> E interactuar · F Legado · B Mochila · V Marcha · P Premios · R Ruleta · M Robux · O Ajustes")
-	addRow("<b>Mando:</b> X interactuar · RB Legado · Y Mochila · Cruceta: ↑ Premios, → Ruleta, ↓ Robux, ← Ajustes · B cerrar")
-	addRow("<b>Táctil:</b> botones a la derecha de la pantalla; toca los avisos de las estaciones para usarlas.")
+	addRow("<b>PC:</b> E interactuar · F Legado · B Mochila · G Rutas · V Marcha · P Premios · R Ruleta · M Robux · O Ajustes")
+	addRow("<b>Mando:</b> X interactuar · RB Legado · Y Mochila · L3 Rutas · Cruceta: ↑ Premios, → Ruleta, ↓ Robux, ← Ajustes · B cerrar")
+	addRow("<b>Táctil:</b> toca Carga para elegir ruta o los botones de la derecha para abrir menús.")
 end
 
 -- Puesto de Carga (DEV-013)
@@ -1524,7 +1524,9 @@ local function updateGuide()
 	local target, point = waypoint(root,id,neededSlots)
 	local text,urgent
 	if selectedRoute and root then
-		local seconds = RoutePlan.homeTime(root.Position,state.walkSpeed)
+		local inBase = root.Position.Z < Config.HUB_MAX_Z
+		local seconds = inBase and RoutePlan.trip(selectedRoute,state.walkSpeed) or RoutePlan.homeTime(root.Position,state.walkSpeed)
+		local estimate = (inBase and "Ida y vuelta ~" or "Regreso ~")..Progress.duration(seconds)
 		local closeAt = Workspace:GetAttribute("RaceCloseAt")
 		urgent = closeAt and closeAt - Workspace:GetServerTimeNow() <= seconds + Config.RACE_WARNING_SECONDS
 		local destination = selectedRoute == "home" and "Base" or "Z"..selectedRoute.." · "..GameData.Zones[selectedRoute].name
@@ -1533,9 +1535,9 @@ local function updateGuide()
 		elseif not target then
 			text = destination.." · Sin piezas visibles"
 		elseif urgent then
-			text = "Cierre próximo · Regreso ~"..Progress.duration(seconds)
+			text = "Cierre próximo · "..estimate
 		else
-			text = destination.." · Regreso ~"..Progress.duration(seconds)
+			text = destination.." · "..estimate
 		end
 	end
 	hud:navigate(text,urgent)
