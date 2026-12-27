@@ -12,7 +12,7 @@ Cómo reservar (DEC-009: se trabaja directo en main)
 - En desarrollo, En progreso y Bloqueada: mantienen la reserva.
 - En revisión: mantiene la reserva.
 - Completada o Cancelada: no reserva rutas.
-- **Nota (DOC-006, 2026-12-23):** «Cancelada» significa **reserva liberada**, no trabajo terminado ni aprobado. ART-018 y ART-019 se cancelaron para desbloquear sus rutas; lo que falta de cada una sigue en el [[09 - TAREAS Y DESARROLLO/Backlog|Backlog]] y requerirá nueva reserva, revisión de Zadiel y Jhonn (DEC-020) y, en el caso de ART-019, carga en Studio y prueba §35.
+- **Nota (DOC-006, 2026-12-23):** «Cancelada» significa **reserva liberada**, no trabajo terminado ni aprobado. ART-018 se canceló para desbloquear sus rutas; lo que falta de cada una sigue en el [[09 - TAREAS Y DESARROLLO/Backlog|Backlog]] y requerirá nueva reserva, revisión de Zadiel y Jhonn (DEC-020). ART-019 se reanudó el 2026-12-27 («En desarrollo» en esta tabla) y sigue con pendiente cargar los 6 scripts en la place y ejecutar §35 en Play.
 La configuración compartida `.claude/settings.json` ejecuta un hook antes de cada herramienta Edit/Write de Claude Code. En `main`, permite editar solo las rutas reservadas por la tarea escrita en `.claude/tarea-activa` y bloquea las rutas reservadas por otra tarea activa, leyendo este archivo en la copia local de main. ACTIVE_TASKS.md, Backlog.md y `.claude/tarea-activa` siempre se pueden editar para reservar. Las ramas `task/<ID>-<slug>` siguen funcionando, pero ya no son obligatorias.
 Este control local cubre las herramientas Edit/Write de Claude Code; Bash, editores externos y Obsidian pueden saltárselo. Las personas también deben revisar las reservas antes de editar una nota.
 ## Reservas
