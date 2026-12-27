@@ -1158,8 +1158,8 @@ local function renderSettings()
 		},
 	})
 	addHeader("Controles")
-	addRow("<b>PC:</b> E interactuar · B Mochila · P Premios · R Ruleta · M Robux · O Ajustes")
-	addRow("<b>Mando:</b> X interactuar · Y Mochila · Cruceta: ↑ Premios, → Ruleta, ↓ Robux, ← Ajustes · B cerrar")
+	addRow("<b>PC:</b> E interactuar · F Legado · B Mochila · V Marcha · P Premios · R Ruleta · M Robux · O Ajustes")
+	addRow("<b>Mando:</b> X interactuar · RB Legado · Y Mochila · Cruceta: ↑ Premios, → Ruleta, ↓ Robux, ← Ajustes · B cerrar")
 	addRow("<b>Táctil:</b> botones a la derecha de la pantalla; toca los avisos de las estaciones para usarlas.")
 end
 
@@ -1262,6 +1262,7 @@ function Ui.closePanel()
 end
 
 function Ui.openPanel(panelId,focus)
+	if not gui or not gui.Enabled then return end
 	local view=views[panelId]
 	if not state or not (view or RENDERERS[panelId]) then return end
 	local previous=views[openPanelId]
@@ -1325,6 +1326,7 @@ local guide = { beam = nil, from = nil, to = nil, target = nil }
 local findStation = stationById
 
 local function findGuideTarget(guideId)
+	if guideId == "legacy" then return Workspace:FindFirstChild("PiezaDelLegado") end
 	if guideId == "treadmill" then
 		-- Caminadora del plot propio (DEV-011)
 		for _, part in CollectionService:GetTagged("PlotTreadmill") do
@@ -1759,6 +1761,7 @@ end
 function Ui.setState(newState)
 	state = newState
 	routeId,routeText,neededSlots = Gameplay.objective(state)
+	if state.introDone == false then routeId = "legacy" end
 	updateHud()
 	updateGates()
 	if views[openPanelId] then

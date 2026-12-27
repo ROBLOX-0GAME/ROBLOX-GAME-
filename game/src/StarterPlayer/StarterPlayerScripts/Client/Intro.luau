@@ -1,16 +1,5 @@
---[[
-	Intro — cinemática inicial y pieza del legado (DEV-011).
-
-	Solo se ejecuta mientras el servidor diga introDone = false (primera vez):
-	  1. Pantalla negra con la historia (GameData.IntroStory), con botón «Saltar».
-	  2. La cámara baja desde el cielo hasta el jugador, en la plaza.
-	  3. Aparece una pieza muy luminosa en el suelo. Al recogerla, el servidor
-	     (acción claimLegacy) entrega la pieza del legado y empieza el tutorial.
-
-	Es funcional y provisional: textos, cámara y efectos los pulirá la Cuenta B
-	y la fase de arte, conservando Intro.init / Intro.onState.
-]]
-
+-- DEV-031. Historia, escena de Blender y recogida local del legado.
+-- El servidor es el único que puede conceder la pieza.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
@@ -28,6 +17,11 @@ local studio = game:GetService("RunService"):IsStudio()
 local playing = false
 local started = false
 local piece = nil
+local claimed = false
+local spawnPending = false
+local Kit = require(script.Parent.Kit)
+local Context = game:GetService("ContextActionService")
+local Prompts = game:GetService("ProximityPromptService")
 
 local function getControls()
 	local ok, controls = pcall(function()
@@ -53,20 +47,28 @@ end
 
 -- Pieza luminosa en el suelo, delante del jugador (solo visible para él).
 local function spawnPiece()
-	local root = getRoot()
-	if not root or piece then
+	if claimed or piece or spawnPending then return end
+	spawnPending = true
+	local map = Workspace:WaitForChild("Mapa", 10)
+	local spawn = map and map:WaitForChild("Aparicion", 10)
+	spawnPending = false
+	if claimed or piece then return end
+	if not spawn then
+		task.delay(2, spawnPiece)
 		return
 	end
-	local ahead = root.Position + root.CFrame.LookVector * 5 + root.CFrame.RightVector * 3
+	local ahead = spawn.Position + Vector3.new(3, 1.6, -5)
 	piece = Instance.new("Part")
 	piece.Name = "PiezaDelLegado"
 	piece.Shape = Enum.PartType.Ball
 	piece.Size = Vector3.new(1.4, 1.4, 1.4)
 	piece.Anchored = true
 	piece.CanCollide = false
+	piece.CanTouch = false
+	piece.CanQuery = false
 	piece.Material = Enum.Material.Neon
 	piece.Color = GameData.RarityColors["Herencia"]
-	piece.Position = Vector3.new(ahead.X, root.Position.Y - 1.6, ahead.Z)
+	piece.Position = ahead
 
 	local light = Instance.new("PointLight")
 	light.Range = 16
@@ -77,6 +79,7 @@ local function spawnPiece()
 	local prompt = Instance.new("ProximityPrompt")
 	-- La caminadora del plot ya usa E cerca de la aparición.
 	prompt.KeyboardKeyCode = Enum.KeyCode.F
+	prompt.GamepadKeyCode = Enum.KeyCode.ButtonR1
 	prompt.ActionText = "Recoger"
 	prompt.ObjectText = "Pieza del legado"
 	prompt.HoldDuration = 0.5
@@ -84,7 +87,7 @@ local function spawnPiece()
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = piece
 	prompt.Triggered:Connect(function()
-		if requestAction then
+		if not claimed and not playing and requestAction then
 			requestAction("claimLegacy", "legacy")
 		end
 	end)
@@ -114,98 +117,109 @@ local function playStory(previewOnly)
 	gui.DisplayOrder = 50
 	gui.ResetOnSpawn = false
 
-	local black = Instance.new("Frame")
-	black.Size = UDim2.fromScale(1, 1)
-	black.BackgroundColor3 = Color3.new(0, 0, 0)
-	black.BorderSizePixel = 0
-	black.Parent = gui
-
-	local text = Instance.new("TextLabel")
-	text.AnchorPoint = Vector2.new(0.5, 0.5)
-	text.Position = UDim2.fromScale(0.5, 0.5)
-	text.Size = UDim2.fromScale(0.8, 0.3)
-	text.BackgroundTransparency = 1
-	text.Font = Enum.Font.GothamMedium
-	text.TextSize = 28
-	text.TextWrapped = true
-	text.TextColor3 = Color3.new(1, 1, 1)
-	text.TextTransparency = 1
-	text.Text = ""
-	text.Parent = gui
-
-	local skipped = false
-	local skip = Instance.new("TextButton")
-	skip.AnchorPoint = Vector2.new(1, 1)
-	skip.Position = UDim2.new(1, -20, 1, -20)
-	skip.Size = UDim2.fromOffset(120, 44)
-	skip.Font = Enum.Font.GothamBold
-	skip.TextSize = 18
-	skip.Text = "Saltar"
-	skip.ZIndex = 4
-	skip.BackgroundColor3 = Color3.fromRGB(14, 42, 54)
-	skip.TextColor3 = Color3.fromRGB(255, 228, 157)
-	local corner = Instance.new("UICorner")
-	corner.CornerRadius = UDim.new(0, 12)
-	corner.Parent = skip
-	skip.Parent = gui
-	skip.Activated:Connect(function()
-		skipped = true
-	end)
-
-	gui.Parent = player:WaitForChild("PlayerGui")
-	local controls = getControls()
-	if controls then
-		controls:Disable()
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	local black = Kit.make("Frame",gui,{Name="Fondo",Size=Kit.fill,BorderSizePixel=0,
+		BackgroundColor3=Kit.panel,Active=true})
+	Kit.gradient(black,Color3.new(1,1,1),Color3.fromHex("252441"))
+	local card = Kit.frame(black,"Historia",0,0,740,238)
+	card.AnchorPoint=Vector2.new(.5,.5)
+	card.Position=UDim2.fromScale(.5,.45)
+	local scale=Kit.make("UIScale",card)
+	local function resize()
+		local size=gui.AbsoluteSize
+		scale.Scale=math.clamp(math.min((size.X-44)/740,(size.Y-110)/238),.15,1.25)
 	end
-
-	local function waitOrSkip(seconds)
-		local elapsed = 0
-		while elapsed < seconds and not skipped do
-			elapsed += task.wait(0.1)
+	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
+	Kit.image(card,"Blueprint",338,4,64)
+	Kit.text(card,"EL LEGADO",170,76,400,25,18,Kit.gold)
+	local text=Kit.text(card,"",20,107,700,84,28)
+	text.Name="Relato"
+	text.TextWrapped=true
+	local marks={}
+	local count=#GameData.IntroStory
+	for i=1,count do
+		marks[i]=Kit.frame(card,"Paso"..i,370-count*18+(i-1)*36,218,28,5,Kit.edge,3)
+	end
+	local skipped,advance=false,false
+	local skip=Kit.button(gui,"Saltar",0,0,112,42,Kit.card,function() skipped=true end)
+	skip.ZIndex=6
+	skip.AnchorPoint=Vector2.new(1,1)
+	skip.Position=UDim2.new(1,-32,1,-22)
+	skip.TextColor3=Kit.gold
+	local more=Kit.button(gui,"Continuar",0,0,124,42,Kit.blue,function() advance=true end)
+	more.AnchorPoint=Vector2.new(1,1)
+	more.Position=UDim2.new(1,-156,1,-22)
+	more.ZIndex=6
+	local pg=player:WaitForChild("PlayerGui")
+	local hud=pg:FindFirstChild("BuildAWatchUI")
+	local wasEnabled=hud and hud.Enabled
+	local promptsEnabled=Prompts.Enabled
+	local camera=Workspace.CurrentCamera
+	local cameraType=camera.CameraType
+	local flight=nil
+	local controls=nil
+	local function present()
+		gui.Parent=pg
+		resize()
+		if hud then hud.Enabled=false end
+		Prompts.Enabled=false
+		Context:BindActionAtPriority("HistoriaLegado",function(_,phase,input)
+			if phase==Enum.UserInputState.Begin then
+				if input.KeyCode==Enum.KeyCode.ButtonB or input.KeyCode==Enum.KeyCode.F then
+					skipped=true
+				else
+					advance=true
+				end
+			end
+			return Enum.ContextActionResult.Sink
+		end,false,Enum.ContextActionPriority.High.Value+10,Enum.KeyCode.ButtonB,Enum.KeyCode.F,
+			Enum.KeyCode.Space,Enum.KeyCode.ButtonA,Enum.KeyCode.Return)
+		controls=getControls()
+		if controls then controls:Disable() end
+		for i,line in (previewOnly and {} or GameData.IntroStory) do
+			if skipped then break end
+			advance=false
+			marks[i].BackgroundColor3=Kit.gold
+			text.Text=line
+			text.TextTransparency=1
+			tween(text,.25,{TextTransparency=0})
+			local untilTime=os.clock()+3.7
+			repeat task.wait() until skipped or advance or os.clock()>=untilTime
 		end
-	end
-
-	for _, line in (previewOnly and {} or GameData.IntroStory) do
-		if skipped then
-			break
+		more.Visible=false
+		card.Visible=false
+		local shown=false
+		if not skipped and not script.Parent:GetAttribute("ReducirDetalle") then
+			local ok,err=pcall(function()
+				require(script.Parent.LegacyScene).play(gui,function() return skipped end)
+			end)
+			shown=ok
+			if not ok then
+				local view=gui:FindFirstChild("PlazaLegado")
+				if view then view:Destroy() end
+				warn("[Legado]",err)
+			end
 		end
-		text.Text = line
-		tween(text, 0.8, { TextTransparency = 0 })
-		waitOrSkip(3)
-		tween(text, 0.6, { TextTransparency = 1 })
-		waitOrSkip(0.7)
+		if skipped or shown or previewOnly then return end
+		local root=getRoot()
+		if not root or skipped then return end
+		local focus=root.Position
+		camera.CameraType=Enum.CameraType.Scriptable
+		camera.CFrame=CFrame.lookAt(focus+Vector3.new(0,90,90),focus)
+		tween(black,1.5,{BackgroundTransparency=1})
+		flight=tween(camera,5,{CFrame=CFrame.lookAt(focus+Vector3.new(0,8,14),focus)})
+		repeat task.wait() until skipped or flight.PlaybackState~=Enum.PlaybackState.Playing
 	end
-
-	-- La cámara baja desde el cielo hasta el jugador en la plaza.
-	local shown = false
-	if not skipped and not script.Parent:GetAttribute("ReducirDetalle") then
-		local ok, err = pcall(function()
-			local scene = require(script.Parent.LegacyScene)
-			scene.play(gui, function() return skipped end)
-		end)
-		shown = ok
-		if not ok then warn("[Legado]", err) end
-	end
-	local camera = Workspace.CurrentCamera
-	local root = not (shown or skipped or previewOnly) and getRoot()
-	if root then
-		local focus = root.Position
-		camera.CameraType = Enum.CameraType.Scriptable
-		camera.CFrame = CFrame.lookAt(focus + Vector3.new(0, 90, 90), focus)
-		text.Text = "…y en el suelo, algo brilla."
-		text.TextTransparency = 0
-		tween(black, 1.5, { BackgroundTransparency = 1 })
-		local duration = 5
-		tween(camera, duration, { CFrame = CFrame.lookAt(focus + Vector3.new(0, 8, 14), focus) }).Completed:Wait()
-		camera.CameraType = Enum.CameraType.Custom
-	end
-
-	if controls then
-		controls:Enable()
-	end
-	if root then tween(text, 1, { TextTransparency = 1 }).Completed:Wait() end
+	local ok,err=pcall(present)
+	if flight then flight:Cancel() end
+	if camera.Parent then camera.CameraType=cameraType end
+	Context:UnbindAction("HistoriaLegado")
+	Prompts.Enabled=promptsEnabled
+	if controls then pcall(function() controls:Enable() end) end
+	if hud and hud.Parent then hud.Enabled=wasEnabled end
 	gui:Destroy()
-	playing = false
+	playing=false
+	if not ok then warn("[Legado]",err) end
 end
 
 -- API ------------------------------------------------------------------------
@@ -221,7 +235,8 @@ end
 
 -- Llamado con cada estado del servidor.
 function Intro.onState(state)
-	if state.introDone then
+	claimed = state.introDone == true
+	if claimed then
 		if not started and studio and workspace:GetAttribute("PrevisualizarIntro") then
 			started = true
 			task.spawn(playStory, true)
@@ -233,6 +248,7 @@ function Intro.onState(state)
 		return
 	end
 	if started then
+		if not playing and not piece and not spawnPending then task.spawn(spawnPiece) end
 		return
 	end
 	started = true
