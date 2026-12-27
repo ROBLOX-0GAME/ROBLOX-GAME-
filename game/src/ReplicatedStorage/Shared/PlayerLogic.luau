@@ -1337,6 +1337,27 @@ function PlayerLogic.withdraw(data, key)
 	return true, string.format("%s retirado de tu plot.", info.name)
 end
 
+-- DEV-033. El cliente identifica las dos pilas de la comparación. Validar
+-- ambas antes de transferir unidades y recetas, sin ceder la ejecución.
+function PlayerLogic.swapDisplay(data, pair)
+	if type(pair) ~= "string" or #pair > 40 then return false, "Cambio inválido." end
+	local incoming, outgoing = pair:match("^([^:]+):([^:]+)$")
+	if not incoming or incoming == outgoing or not PlayerLogic.watchInfo(incoming) or not PlayerLogic.watchInfo(outgoing) then
+		return false, "Selecciona dos relojes distintos."
+	end
+	if (data.watches[incoming] or 0) < 1 or (data.museum[outgoing] or 0) < 1
+		or PlayerLogic.museumCount(data) ~= PlayerLogic.museumSlots(data) then
+		return false, "El inventario cambió. Revisa la vitrina."
+	end
+	if (data.watches[outgoing] or 0) >= Config.MAX_WATCHES_PER_TYPE then
+		return false, "No hay espacio para el reloj que vas a retirar."
+	end
+	-- Las pilas son distintas, así que retirar libera exactamente un hueco.
+	PlayerLogic.withdraw(data, outgoing)
+	PlayerLogic.display(data, incoming)
+	return true, "Vitrina actualizada. El reloj retirado volvió a la mochila."
+end
+
 -- Completa todos los pasos del tutorial ya cumplidos y entrega sus premios.
 -- Devuelve la lista de mensajes para mostrar al jugador.
 function PlayerLogic.advanceTutorial(data)

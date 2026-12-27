@@ -97,4 +97,29 @@ function Gameplay.saleQuote(base,amount,multiplier)
 	return math.floor(base * amount * multiplier)
 end
 
+-- DEV-033. El cálculo usa las mismas reglas de venta, suerte y ciclos
+-- de pago que usa el servidor. Nunca modifica el inventario del jugador.
+function Gameplay.displayQuote(view, incoming, outgoing)
+	local info = Logic.watchInfo(incoming)
+	if not info or (view.watches[incoming] or 0) < 1 then return nil end
+	local counts = table.clone(view.museum)
+	if outgoing then
+		if incoming == outgoing or (counts[outgoing] or 0) < 1 then return nil end
+		counts[outgoing] -= 1
+	elseif view.museumCount >= view.museumSlots then
+		return nil
+	end
+	counts[incoming] = (counts[incoming] or 0) + 1
+	local projected = {museum = counts}
+	local perMinute = Logic.watchIncomePerMinute(incoming) * view.coinMultiplier
+	local delta = perMinute - (outgoing and Logic.watchIncomePerMinute(outgoing) * view.coinMultiplier or 0)
+	return {
+		sale = Gameplay.saleQuote(info.sell, 1, view.coinMultiplier),
+		delta = delta,
+		perMinute = perMinute,
+		total = view.museumIncomePerMinute + delta,
+		luck = Logic.plotLuck(projected),
+	}
+end
+
 return Gameplay

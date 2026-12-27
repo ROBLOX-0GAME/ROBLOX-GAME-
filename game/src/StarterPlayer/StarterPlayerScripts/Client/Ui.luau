@@ -413,6 +413,7 @@ local function sortedWatches(map)
 		end
 	end
 	table.sort(list, function(a, b)
+		if a.info.sell == b.info.sell then return a.key < b.key end
 		return a.info.sell > b.info.sell
 	end)
 	return list
@@ -659,6 +660,10 @@ local function saleRow(name,owned,price,action,key)
 	local count = math.min(owned,Config.MAX_SELL_AMOUNT)
 	local single = formatNumber(Gameplay.saleQuote(price,1,state.coinMultiplier))
 	local description = string.format("%s × %d · %s monedas c/u",name,owned,single)
+	if action=="sell" then
+		local income = PlayerLogic.watchIncomePerMinute(key) * state.coinMultiplier
+		description ..= " · Vitrina +"..PlayerLogic.formatBig(income).."/min"
+	end
 	local buttons = {{
 		text = "Vender 1",
 		onActivated = function() request(action,key,1) end,

@@ -220,6 +220,13 @@ local ACTIONS = {
 			return PlayerLogic.display(data, id)
 		end,
 	},
+	swapDisplay = {
+		plotPart = "plot",
+		refreshPlot = true,
+		run = function(data, pair)
+			return PlayerLogic.swapDisplay(data, pair)
+		end,
+	},
 	withdraw = {
 		plotPart = "plot",
 		refreshPlot = true,
