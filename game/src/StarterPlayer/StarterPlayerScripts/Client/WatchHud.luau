@@ -51,7 +51,13 @@ function Hud.new(ctx)
 	local level,card=stat("Star",2,K.white)
 	local xp=K.frame(card,"XP",45,32,128,3,K.ink,2)
 	local fill=K.frame(xp,"Progreso",0,0,0,3,K.teal,2)
-	local carry=stat("PartsCrate",3,K.white)
+	local carry,carryBox=stat("PartsCrate",3,K.white)
+	carry.Size=K.at(101,36)
+	local shortcut=K.frame(carryBox,"Atajo",149,6,27,26,K.ink,7,K.brass)
+	local input=game:GetService("UserInputService")
+	K.text(shortcut,input.TouchEnabled and "›" or input.GamepadEnabled and "L3" or "G",0,0,27,26,15,K.gold)
+	local routes=K.make("TextButton",carryBox,{Name="Rutas",Text="",BackgroundTransparency=1,Size=K.fill})
+	routes.Activated:Connect(function() ctx.toggle("routes") end)
 	local speed=stat("Bolt",4,K.teal)
 	local objective=K.frame(gui,"Objetivo",0,0,488,40,K.panel,11,K.brass)
 	objective.Position=UDim2.new(.5,0,0,9)
@@ -59,7 +65,7 @@ function Hud.new(ctx)
 	local goalScale=K.make("UIScale",objective)
 	K.image(objective,"Blueprint",4,3,34)
 	local goal=K.text(objective,"",44,1,345,38,16,nil,true)
-	K.image(objective,"Coin",394,6,28)
+	local objectiveCoin=K.image(objective,"Coin",394,6,28)
 	local reward=K.text(objective,"",425,1,56,38,15,K.gold)
 	local function notice(y,color)
 		local l=K.text(gui,"",0,0,420,29,15,color)
@@ -125,6 +131,14 @@ function Hud.new(ctx)
 	end
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	resize()
+	function self:navigate(text,urgent)
+		self.navigation,self.urgent=text,urgent
+		objective.Visible=text~=nil or self.defaultGoal~=nil
+		goal.Size=K.at(text and 428 or 345,38)
+		goal.Text=text or self.defaultGoal or ""
+		goal.TextColor3=urgent and K.gold or text and K.teal or K.white
+		reward.Visible,objectiveCoin.Visible=not text,not text
+	end
 	function self:update(s,route,pending)
 		if self.state and session.Visible and s.highestZone>self.state.highestZone then
 			ctx.toast("Zona "..s.highestZone.." desbloqueada","ok")
@@ -143,11 +157,9 @@ function Hud.new(ctx)
 		loot.Visible=s.carriedCount>0
 		loot.Text=((s.carriedCount>=s.carryCapacity or s.freeSpace==0) and "Carga llena · Regresa" or "Botín en riesgo").."  +"..ctx.fmt(math.floor(s.carriedCoins*s.coinMultiplier))
 		local t=s.tutorial
-		objective.Visible=not not t
-		if t then
-			goal.Text=(route or t.text).."  "..t.progress.."/"..t.target
-			reward.Text="+"..ctx.fmt(t.reward)
-		end
+		self.defaultGoal=t and (route or t.text).."  "..t.progress.."/"..t.target or nil
+		if t then reward.Text="+"..ctx.fmt(t.reward) end
+		self:navigate(self.navigation,self.urgent)
 		self.badges.rewards.Visible=pending
 		self.badges.spin.Visible=s.spin.canFree or s.spin.extra>0
 		if self.spinDay~=math.floor(os.time()/86400) then

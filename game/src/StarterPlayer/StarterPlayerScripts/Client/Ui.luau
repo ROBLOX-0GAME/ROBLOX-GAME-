@@ -63,7 +63,7 @@ local PANEL_TITLES = {
 	speed = "Velocidad", -- DEC-024: barra para elegir la velocidad en la base
 }
 
-local HUD_PANELS = { backpack = true, robux = true, rewards = true, spin = true, settings = true, speed = true }
+local HUD_PANELS = { routes = true, backpack = true, robux = true, rewards = true, spin = true, settings = true, speed = true }
 local views, modals = {}, nil
 local state = nil
 local bossTimerLabel = nil -- etiqueta del menú del jefe que se actualiza cada medio segundo
@@ -1397,6 +1397,8 @@ local function rewardsPending()
 	return false
 end
 
+local RoutePlan = require(Shared.RoutePlan)
+local selectedRoute
 local routeId,routeText,neededSlots
 local function updateHud()
 	hud:update(state,routeText,rewardsPending())
@@ -1461,11 +1463,12 @@ end
 
 -- Guiar por la puerta, sin señalar a través de las paredes. Las piezas
 -- antiguas del Cronómetro no completan los marcos del taller.
-local function houseTarget(root, need)
+local function houseTarget(root, need, selected)
 	local best, bestCost
 	for _,item in CollectionService:GetTagged("PiezaRobable") do
 		local slot = item:GetAttribute("ClasePieza")
 		local zone = item:GetAttribute("ZonaPieza")
+		if selected and zone ~= selected then continue end
 		if not slot or not zone or zone > state.highestZone or not item:IsDescendantOf(Workspace) then continue end
 		local door = item.Parent:FindFirstChild("Puerta")
 		local floor = item.Parent:FindFirstChild("Piso")
@@ -1475,7 +1478,7 @@ local function houseTarget(root, need)
 		local candidate = inside and item or door
 		local cost = (candidate.Position - root.Position).Magnitude
 		if need and need[slot] then cost -= 65 end
-		if inside then cost -= 45 end
+		if inside then cost -= 150 end
 		if not bestCost or cost < bestCost then best,bestCost = candidate,cost end
 	end
 	return best
@@ -1485,33 +1488,25 @@ local function waypoint(root, id, need)
 	if not root or not id then return nil end
 	local p = root.Position
 	if id == "home" then
-		if math.abs(p.X) > 30 then
-			local closest,dist = nil,math.huge
-			local map = Workspace:FindFirstChild("Mapa")
-			local zones = map and map:FindFirstChild("Zonas")
-			if zones then
-				for _,zone in zones:GetChildren() do
-					for _,house in zone:GetChildren() do
-						local door = house:FindFirstChild("Puerta")
-						if door then
-							local d = (p - door.Position).Magnitude
-							if d < dist then closest,dist = door,d end
-						end
-					end
-				end
-			end
-			if closest and dist < 32 then
-				return Workspace.Terrain,Vector3.new(closest.Position.X*.8,2,closest.Position.Z)
-			end
-		end
-		return Workspace.Terrain,Vector3.new(0,2,Config.HUB_MAX_Z-10)
+		local exit = RoutePlan.exit(p)
+		return Workspace.Terrain,exit or Vector3.new(0,2,math.max(Config.HUB_MAX_Z-10,p.Z-100))
 	end
 	if id == "house" then
 		if Workspace:GetAttribute("RaceOpen") == false then return nil end
 		if p.Z < Config.HUB_MAX_Z then
 			return Workspace.Terrain,Vector3.new(0,2,Config.HUB_MAX_Z+5)
 		end
-		return houseTarget(root,need)
+		local item = houseTarget(root,need,selectedRoute)
+		local exit = RoutePlan.exit(p)
+		if exit and (not item or item.Name == "Puerta") then return Workspace.Terrain,exit end
+		if not selectedRoute then return item end
+		-- Con streaming las casas lejanas todavía no existen en el cliente.
+		local rows = RoutePlan.rows(selectedRoute)
+		local z = item and item.Position.Z or (p.Z < rows[1]-20 and rows[1] or rows[2])
+		if math.abs(z-p.Z)>30 then
+			return Workspace.Terrain,Vector3.new(0,2,p.Z+math.clamp(z-p.Z,-100,100))
+		end
+		return item
 	end
 	return findGuideTarget(id)
 end
@@ -1520,7 +1515,30 @@ local function updateGuide()
 	local enabled = state and state.settings and state.settings.guide ~= 0
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
-	local target, point = waypoint(root,enabled and routeId,neededSlots)
+	local id = enabled and routeId
+	if root and state then
+		local p = root.Position
+		selectedRoute = RoutePlan.resolve(state,selectedRoute,p.Z < Config.HUB_MAX_Z)
+		if selectedRoute then id = selectedRoute == "home" and "home" or "house" end
+	end
+	local target, point = waypoint(root,id,neededSlots)
+	local text,urgent
+	if selectedRoute and root then
+		local seconds = RoutePlan.homeTime(root.Position,state.walkSpeed)
+		local closeAt = Workspace:GetAttribute("RaceCloseAt")
+		urgent = closeAt and closeAt - Workspace:GetServerTimeNow() <= seconds + Config.RACE_WARNING_SECONDS
+		local destination = selectedRoute == "home" and "Base" or "Z"..selectedRoute.." · "..GameData.Zones[selectedRoute].name
+		if Workspace:GetAttribute("RaceOpen") == false then
+			text = "Renovando el botín"
+		elseif not target then
+			text = destination.." · Sin piezas visibles"
+		elseif urgent then
+			text = "Cierre próximo · Regreso ~"..Progress.duration(seconds)
+		else
+			text = destination.." · Regreso ~"..Progress.duration(seconds)
+		end
+	end
+	hud:navigate(text,urgent)
 	if not root or not target then
 		clearGuide()
 		return
@@ -1551,7 +1569,7 @@ local function updateGuide()
 	if point then guide.to.WorldPosition = point end
 	local delta = root.Position - guide.to.WorldPosition
 	local horizontal = Vector3.new(delta.X,0,delta.Z)
-	guide.beam.Enabled = horizontal.Magnitude > (routeId == "house" and 3 or 6)
+	guide.beam.Enabled = horizontal.Magnitude > (id == "house" and 3 or 6)
 end
 
 local function buildHud()
@@ -1575,6 +1593,17 @@ local function buildHud()
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	local ctx={gui=gui,modals=modals,open=Ui.openPanel,toggle=togglePanel,request=request,
 		sound=Ui.playSound,toast=Ui.toast,fmt=formatNumber}
+	ctx.route=function() return selectedRoute end
+	ctx.outside=function()
+		local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		return root~=nil and root.Position.Z>=Config.HUB_MAX_Z
+	end
+	ctx.chooseRoute=function(choice)
+		selectedRoute=choice
+		Ui.closePanel()
+		updateGuide()
+	end
+	views.routes=require(script.Parent.RoutesModal).new(ctx)
 	views.spin=require(script.Parent.DailyWheelModal).new(ctx)
 	views.robux=require(script.Parent.RobuxShopModal).new(ctx)
 	views.backpack=require(script.Parent.BackpackModal).new(ctx)
@@ -1590,6 +1619,7 @@ local function watchDistance()
 		while true do
 			task.wait(0.5)
 			updateGuide()
+			if openPanelId=="routes" then views.routes:update(state) end
 			updateGates()
 			local isTraining = player:GetAttribute("Training") ~= nil
 			local loop = getSound("entrenar")
@@ -1804,6 +1834,8 @@ function Ui.init(remote)
 	-- Atajos del HUD (DEV-013). Con un menú abierto, la cruceta se deja para
 	-- navegar dentro del menú con el mando.
 	local shortcuts = {
+		[Enum.KeyCode.G] = "routes",
+		[Enum.KeyCode.ButtonL3] = "routes",
 		[Enum.KeyCode.P] = "rewards",
 		[Enum.KeyCode.V] = "speed", -- DEC-024
 		[Enum.KeyCode.R] = "spin",
