@@ -2,6 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local K=require(script.Parent.Kit)
 local L=require(Shared.PlayerLogic)
+local RoutePlan=require(Shared.RoutePlan)
 local Progress=require(Shared.TrainingProgress)
 local player=game:GetService("Players").LocalPlayer
 local Hud={}
@@ -63,7 +64,36 @@ function Hud.new(ctx)
 	objective.Position=UDim2.new(.5,0,0,9)
 	objective.AnchorPoint=Vector2.new(.5,0)
 	local goalScale=K.make("UIScale",objective)
-	K.image(objective,"Blueprint",4,3,34)
+	local blueprint=K.image(objective,"Blueprint",4,3,34)
+	local compass=K.image(objective,"Compass",3,2,36)
+	if not compass:GetAttribute("Loaded") then
+		compass:Destroy()
+		compass=K.text(objective,"▲",3,2,36,36,28,K.teal)
+		compass.Name="Compass"
+	end
+	compass.Visible=false
+	local tracking
+	function self:track(destination)
+		if self.destination==destination then return end
+		self.destination=destination
+		if tracking then tracking:Disconnect() tracking=nil end
+		compass.Visible=false
+		blueprint.Visible=true
+		if not destination then return end
+		tracking=game:GetService("RunService").RenderStepped:Connect(function()
+			if not gui.Parent or not destination.Parent then
+				self:track(nil)
+				return
+			end
+			if not objective.Visible or not gui.Enabled then return end
+			local camera=workspace.CurrentCamera
+			local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			local angle=camera and root and RoutePlan.bearing(camera.CFrame.RightVector,destination.WorldPosition-root.Position)
+			compass.Visible=angle~=nil
+			blueprint.Visible=angle==nil
+			if angle then compass.Rotation=angle end
+		end)
+	end
 	local goal=K.text(objective,"",44,1,345,38,16,nil,true)
 	local objectiveCoin=K.image(objective,"Coin",394,6,28)
 	local reward=K.text(objective,"",425,1,56,38,15,K.gold)

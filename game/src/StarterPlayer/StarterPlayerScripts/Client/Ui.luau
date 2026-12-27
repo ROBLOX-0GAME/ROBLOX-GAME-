@@ -1452,6 +1452,7 @@ local function updateGates()
 end
 
 local function clearGuide()
+	if hud.track then hud:track(nil) end
 	for _, key in { "beam", "from", "to" } do
 		if guide[key] then
 			guide[key]:Destroy()
@@ -1572,6 +1573,7 @@ local function updateGuide()
 	local delta = root.Position - guide.to.WorldPosition
 	local horizontal = Vector3.new(delta.X,0,delta.Z)
 	guide.beam.Enabled = horizontal.Magnitude > (id == "house" and 3 or 6)
+	hud:track(guide.beam.Enabled and guide.to or nil)
 end
 
 local function buildHud()
@@ -1744,6 +1746,10 @@ end
 
 local function onAnnounce(info)
 	if type(info) ~= "table" then
+		return
+	end
+	if info.kind == "trip" then
+		views.routes:record(info)
 		return
 	end
 	if info.kind == "rarePart" then

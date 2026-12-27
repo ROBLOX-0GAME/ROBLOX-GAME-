@@ -102,6 +102,8 @@ local function getRoot(player)
 	return character and character:FindFirstChild("HumanoidRootPart")
 end
 
+local TripLog = require(Shared.TripLog)
+local trips = {}
 local LootClaim = require(script.Parent.LootClaim)
 local isInside = LootClaim.inside
 
@@ -193,6 +195,8 @@ local function spawnSpot(house, spot)
 			if message then Net.notify(player, message, "error") end
 			return
 		end
+		trips[player] = trips[player] or TripLog.start(os.clock())
+		TripLog.collect(trips[player],house.zoneIndex)
 		item:Destroy()
 		Net.notify(player, message, "ok")
 		Net.sound(player, "robar")
@@ -437,6 +441,10 @@ local function chase(house, player, session)
 
 	if house.chasing ~= session then return end
 	if result == "caught" and data then
+		if trips[player] then
+			trips[player].zone = nil
+			trips[player].mixed = false
+		end
 		local character = player.Character
 		local eject = character and character.PrimaryPart and isInside(house,character.PrimaryPart.Position)
 		local loss = Pursuit.confiscate(data)
@@ -514,23 +522,25 @@ local function tick()
 	end
 
 	DataService.forEach(function(player, data)
-		if PlayerLogic.carriedCount(data) > 0 then
-			local root = roots[player]
-			if root and WorldService.isInHub(root.Position) then
-				local saved, coins = PlayerLogic.depositLoot(data)
-				if coins > 0 then
-					Net.notify(
-						player,
-						string.format("Botín guardado: +%s y +%s monedas.", PlayerLogic.piecesText(saved), PlayerLogic.formatBig(coins)),
-						"ok"
-					)
-				else
-					Net.notify(player, string.format("Botín guardado: +%s en tu mochila.", PlayerLogic.piecesText(saved)), "ok")
-				end
-				Net.sound(player, "guardar_botin")
-				DataService.replicate(player)
+		local root = roots[player]
+		if not root then return end
+		if not WorldService.isInHub(root.Position) then
+			if not trips[player] and workspace:GetAttribute("RaceOpen") then
+				trips[player] = TripLog.start(now)
 			end
+			return
 		end
+		local trip = trips[player]
+		trips[player] = nil
+		if PlayerLogic.carriedCount(data) == 0 then return end
+		local saved, coins = PlayerLogic.depositLoot(data)
+		local result = TripLog.finish(trip,now,saved,coins,workspace:GetAttribute("RaceOpen") == false)
+		if result then Net.Announce:FireClient(player,result) end
+		local amount = coins > 0 and "  +" .. PlayerLogic.formatBig(coins) .. " monedas" or ""
+		local elapsed = result and string.format("  ·  %.1f s",result.seconds) or ""
+		Net.notify(player,"Guardado  +"..PlayerLogic.piecesText(saved)..amount..elapsed,"ok")
+		Net.sound(player, "guardar_botin")
+		DataService.replicate(player)
 	end)
 end
 
@@ -542,6 +552,7 @@ local function watchDeaths(player)
 			return
 		end
 		humanoid.Died:Connect(function()
+			trips[player] = nil
 			local data = DataService.get(player)
 			if data and PlayerLogic.carriedCount(data) > 0 then
 				local loss = Pursuit.confiscate(data)
@@ -569,6 +580,7 @@ function HouseService.init()
 		end
 	end
 
+	Players.PlayerRemoving:Connect(function(player) trips[player] = nil end)
 	Players.PlayerAdded:Connect(watchDeaths)
 	for _, player in Players:GetPlayers() do
 		watchDeaths(player)

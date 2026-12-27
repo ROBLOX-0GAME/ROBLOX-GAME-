@@ -4,11 +4,11 @@ local Assets = {
 	SupremePet="rbxassetid://0",GoldCapsule="rbxassetid://0",CosmicCapsule="rbxassetid://0",
 	ChronoPhoenix="rbxassetid://0",QuartzTitan="rbxassetid://0",TimeLord="rbxassetid://0",
 	SpeedDial="rbxassetid://0",PartsCrate="rbxassetid://0",WheelDisc="rbxassetid://0",
-	Bezel="rbxassetid://0",Pointer="rbxassetid://0",
+	Compass="rbxassetid://0",Bezel="rbxassetid://0",Pointer="rbxassetid://0",
 }
 local sources={}
 for _,data in {require(script.Parent.UIDockArt),require(script.Parent.UICardArt),
-	require(script.Parent.UIFaceArt),require(script.Parent.UIWheelArt)} do
+	require(script.Parent.UIFaceArt),require(script.Parent.UIWheelArt),require(script.Parent.UICompassArt)} do
 	for name,row in data do sources[name]=row end
 end
 local fallback={Mouse="premios",Cat="premios",Fox="premios",Hawk="premios",Dragon="premios",

@@ -2,6 +2,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local D = require(Shared.GameData)
+local TripLog = require(Shared.TripLog)
 local Plan = require(Shared.RoutePlan)
 local Progress = require(Shared.TrainingProgress)
 local K = require(script.Parent.Kit)
@@ -10,7 +11,7 @@ local Routes = {}
 function Routes.new(ctx)
 	local self = {}
 	local box = ctx.modals:window("routes","Rutas de botín","PartsCrate",790,462)
-	K.text(box,"Monedas por pieza  ·  Ida y vuelta desde la base, sin búsqueda",19,60,559,29,15,K.muted,true)
+	local legend = K.text(box,"Monedas por pieza  ·  Ida y vuelta desde la base, sin búsqueda",19,60,559,29,15,K.muted,true)
 	local timer = K.text(box,"",580,60,190,29,16,K.teal)
 	local grid = K.frame(box,"Zonas",18,95,754,300)
 	K.grid(grid,244,68,10)
@@ -34,7 +35,58 @@ function Routes.new(ctx)
 	local home = K.button(box,"Volver a base",393,404,178,42,K.green,function() ctx.chooseRoute("home") end)
 	K.button(box,"Quitar ruta",584,404,187,42,K.blue,function() ctx.chooseRoute(nil) end)
 
+	local history = K.frame(box,"Entregas",18,95,754,300)
+	history.Visible = false
+	local rows, log = {}, {}
+	K.make("UIListLayout",history,{Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder})
+	for i=1,5 do
+		local row = K.frame(history,"Viaje"..i,0,0,754,55,K.card,9,K.edge)
+		row.LayoutOrder = i
+		K.image(row,"PartsCrate",10,8,39)
+		K.image(row,"Coin",315,10,34)
+		rows[i] = {
+			box=row, zone=K.text(row,"",55,3,171,48,16,K.white,true),
+			count=K.text(row,"",226,3,78,48,18,K.teal),
+			coins=K.text(row,"",355,3,108,48,17,K.gold,true),
+			time=K.text(row,"",467,3,117,48,17,K.white),
+			rate=K.text(row,"",587,3,156,48,16,K.teal),
+		}
+	end
+	local empty = K.text(history,"Vuelve a la base con botín para registrar tu primer viaje",0,0,754,180,19,K.muted)
+	local tab = K.button(box,"Mis viajes",555,10,165,36,K.blue)
+	local function refresh()
+		empty.Visible = #log == 0
+		for i,row in rows do
+			local item = log[i]
+			row.box.Visible = item ~= nil
+			if item then
+				row.zone.Text = (item.mixed and "Varias zonas" or "Zona "..item.zone)..(item.closed and " · Cierre" or "")
+				row.count.Text = "×"..item.count
+				row.coins.Text = "+"..ctx.fmt(item.coins)
+				row.time.Text = string.format("%.1f s",item.seconds)
+				row.rate.Text = string.format("%.1f s/pieza",item.seconds/item.count)
+			end
+		end
+	end
+	function self:record(result)
+		TripLog.record(log,result)
+		refresh()
+	end
+	local function showHistory(active)
+		tab.Text = active and "Ver zonas" or "Mis viajes"
+		history.Visible,grid.Visible = active,not active
+		legend.Text = active and "Últimas 5 entregas de esta sesión  ·  Tiempo desde la salida"
+			or "Monedas por pieza  ·  Ida y vuelta desde la base, sin búsqueda"
+		if active then refresh() end
+		self:update(self.state)
+	end
+	tab.Activated:Connect(function() showHistory(not history.Visible) end)
+	function self:reset()
+		if history.Visible then showHistory(false) end
+	end
+
 	function self:update(s)
+		self.state = s
 		local open = workspace:GetAttribute("RaceOpen") ~= false
 		local closeAt = workspace:GetAttribute("RaceCloseAt")
 		local left = closeAt and math.max(0,closeAt - workspace:GetServerTimeNow())
@@ -42,6 +94,10 @@ function Routes.new(ctx)
 		local guide = s.introDone and s.settings.guide ~= 0
 		local ready = guide and open and s.freeSpace > 0 and s.carriedCount < s.carryCapacity
 		K.enable(home,guide and ctx.outside(),K.green)
+		if history.Visible then
+			info.Text = "Cierre = regreso al reiniciarse las zonas"
+			return
+		end
 		local selected = ctx.route()
 		info.Text = not s.introDone and "Recoge la pieza del legado"
 			or s.settings.guide == 0 and "Activa la guía en Ajustes"

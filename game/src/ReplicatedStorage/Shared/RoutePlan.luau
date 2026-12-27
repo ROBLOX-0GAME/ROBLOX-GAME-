@@ -59,4 +59,13 @@ function RoutePlan.resolve(s, choice, inBase)
 	return nil
 end
 
+-- Ángulo horario en pantalla. La proyección horizontal evita depender de la inclinación.
+function RoutePlan.bearing(right, delta)
+	local flat = Vector3.new(right.X,0,right.Z)
+	local along = Vector3.new(delta.X,0,delta.Z)
+	if flat.Magnitude < .001 or along.Magnitude < .1 then return nil end
+	local ahead = Vector3.new(flat.Z,0,-flat.X)
+	return math.deg(math.atan2(along:Dot(flat),along:Dot(ahead)))
+end
+
 return RoutePlan
