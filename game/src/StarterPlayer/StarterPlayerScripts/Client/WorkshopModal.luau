@@ -1,6 +1,8 @@
 -- DEV-036. Selección local en orden de montaje. Solo craft consume la receta.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Config = require(Shared.Config)
+local GuiService = game:GetService("GuiService")
 local D = require(Shared.GameData)
 local L = require(Shared.PlayerLogic)
 local G = require(Shared.Gameplay)
@@ -9,6 +11,13 @@ local Workshop = {}
 local art = {"Case","Movement","Dial","Hands"}
 local calibers = {["Mecánico"]="Mechanical",["Automático"]="Automatic",Cuarzo="Quartz"}
 local modes = {"Por reloj","Rareza ↑","Rareza ↓"}
+
+local function warning(count)
+	if count == #art then
+		return string.format("Genérico · Conserva el %d%% del valor a su rareza final.",Config.FOREIGN_GENERIC_FACTOR*100)
+	end
+	return string.format("Por pieza ajena, −1 nivel de rareza y −%d%% de valor.",Config.FOREIGN_PIECE_PENALTY*100)
+end
 
 local function options(pieces,slot,id,mode)
 	local list = {}
@@ -39,8 +48,14 @@ function Workshop.new(ctx)
 	local index, slots, mode = 1, {}, 1
 	local state, prepared, pending, signature
 	local function redraw()
+		local focus=GuiService.SelectedObject
 		signature = nil
 		self:update(state)
+		if focus and box.Visible and (not focus.Parent or not focus.Selectable) then
+			local nextButton=box.Contenido:FindFirstChild("Pieza1")
+			GuiService.SelectedObject=box.Contenido.Visible and nextButton or
+				(box.Accion.Selectable and box.Accion or box["Quitar última"].Selectable and box["Quitar última"] or box.Siguiente)
+		end
 	end
 	local function step(dir)
 		if pending then return end
@@ -48,13 +63,13 @@ function Workshop.new(ctx)
 		slots = {}
 		redraw()
 	end
-	K.button(box,"◀",17,71,53,49,K.blue,function() step(-1) end).Name="Anterior"
-	K.button(box,"▶",750,71,53,49,K.blue,function() step(1) end).Name="Siguiente"
-	local target = K.text(box,"",83,64,337,32,21,K.gold,true)
-	local subtitle = K.text(box,"",84,97,336,24,15,K.muted,true)
+	K.button(box,"Ant.",17,71,66,49,K.blue,function() step(-1) end).Name="Anterior"
+	K.button(box,"Sig.",737,71,66,49,K.blue,function() step(1) end).Name="Siguiente"
+	local target = K.text(box,"",98,64,330,32,21,K.gold,true)
+	local subtitle = K.text(box,"",98,97,330,24,15,K.muted,true)
 	local icons = {}
 	for name,key in calibers do icons[name]=K.image(box,key,447,61,64) end
-	local caliber = K.text(box,"",521,69,220,48,18,K.teal,true)
+	local caliber = K.text(box,"",521,69,206,48,18,K.teal,true)
 	local rack = K.frame(box,"Marcos",18,134,786,116)
 	K.grid(rack,189,116,10)
 	local frames = {}
@@ -145,12 +160,12 @@ function Workshop.new(ctx)
 		empty.Visible=false
 		K.enable(clear,#slots>0 and not pending,K.red)
 		K.enable(undo,#slots>0 and not pending,K.blue)
-		local penalty="Cada pieza ajena resta 1 nivel de rareza y 25% de valor."
+		local penalty=warning(foreign)
 		if complete then
 			local preview=L.assemblePreview(id,slots)
 			local legacy=watch.needsLegacy
 			local allowed=not legacy or (s.parts.legacy or 0)>0
-			title.Text=preview.perfect and "Juego perfecto" or foreign.." de 4 piezas de otro reloj"
+			title.Text=preview.perfect and "Juego perfecto" or "Piezas de otro reloj · "..foreign.."/4"
 			outcome.Text=preview.name
 			sale.Text="Venta  "..ctx.fmt(G.saleQuote(preview.sell,1,s.coinMultiplier))
 			income.Text="Vitrina  +"..L.formatBig(L.watchIncomePerMinute(preview.key)*s.coinMultiplier).."/min"
@@ -166,11 +181,11 @@ function Workshop.new(ctx)
 		prepared,missing=G.prepare(s.pieces,id,slots)
 		local predicted=prepared and L.assemblePreview(id,prepared)
 		note.Text=predicted and (predicted.perfect and "Juego perfecto disponible · Completar solo coloca las piezas." or
-			"Al completar, "..predicted.foreign.." ajena(s).  "..penalty) or "Falta  ·  "..table.concat(missing,", ")
+			"De otro reloj · "..predicted.foreign.."/4.  "..warning(predicted.foreign)) or "Falta  ·  "..table.concat(missing,", ")
 		action.Text="Completar marcos"
 		K.enable(action,prepared~=nil and not pending,K.green)
 		sort.Text=modes[mode]
-		title.Text="Elige "..string.lower(D.PieceClasses[nextSlot].name).."   ·   "..#slots.."/4"
+		title.Text= "Bandeja · "..D.PieceClasses[nextSlot].name.."   ·   "..#slots.."/4"
 		-- Mantener desplazamiento y foco si solo cambiaron las monedas.
 		local keys={}
 		for k,n in s.pieces do table.insert(keys,k.."="..n) end

@@ -49,7 +49,6 @@ local COLORS = {
 }
 
 local PANEL_TITLES = {
-	workshop = "Taller de tu plot — Fabricar relojes",
 	shop = "Tienda — Vender y mejorar",
 	plot = "Tu plot — Vitrinas y mejoras",
 	backpack = "Mochila",
