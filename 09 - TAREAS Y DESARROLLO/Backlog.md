@@ -1655,3 +1655,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] DEV-031
 - **Objetivo** Verificar el arranque, controles, salto de escena y recogida del legado en PC y móvil sin reescribir el guion ni cambiar premios. Conciliar el tablero con entregas y pruebas.
 - **Entrega** Código 2f520e3. Ver [[Plan-de-Pruebas]] y [[Estado-del-Proyecto]].
+
+### QA-002 — Botín compartido y cierre de zona
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] QA-002
+- **Objetivo** Probar dos perfiles sobre el mismo mueble y los reinicios con piezas del Cronómetro. Evitar entregas tras el cierre, fuera de la casa o con una referencia caducada.
