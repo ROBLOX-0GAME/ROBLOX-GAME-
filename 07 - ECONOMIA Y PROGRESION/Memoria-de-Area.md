@@ -44,3 +44,6 @@
 
 ### DEV-032 · Caminadora · 2026-12-26
 Simulaciones y supuestos en [[Economia-y-Progresion]]. Se conserva DEC-024 y se mantienen precios y balance. Revisión de DEC-023 abierta. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-033 · Vitrinas y progresión · 2026-12-26
+180 simulaciones en memoria de ventas, exposición, entrenamiento y compañeros. Los ingresos permiten adelantar mejoras durante el entrenamiento. Ver [[Economia-y-Progresion]]. Balance sin cambios. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

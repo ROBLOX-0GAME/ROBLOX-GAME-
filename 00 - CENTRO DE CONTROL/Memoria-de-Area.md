@@ -38,3 +38,6 @@ Dashboard y Estado-del-Proyecto actualizados tras verificar 96 pruebas y la reno
 
 ### DEV-032 · Caminadora · 2026-12-26
 Tablero y métricas actualizados tras las pruebas de entrenamiento. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-033 · Vitrinas y progresión · 2026-12-26
+Se actualizan las cifras de prueba y el enlace a la simulación de progresión. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

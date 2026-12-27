@@ -62,3 +62,6 @@ LootClaim valida una vez el objeto del mueble, altura y zona abierta. Si dos vis
 
 ### DEV-032 · Caminadora · 2026-12-26
 TrainingService mide intervalos completos desde el comienzo de cada sesión. Recomprueba personaje y distancia antes de aplicar el progreso. El servidor detiene solo al solicitante. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-033 · Vitrinas y progresión · 2026-12-26
+Action admite swapDisplay con el par de claves entrante:saliente en el plot propio. Valida ambas pilas y capacidad. La sustitución conserva recetas, saldo y XP. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

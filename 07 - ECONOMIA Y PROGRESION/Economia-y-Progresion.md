@@ -151,6 +151,39 @@ Los tres escenarios llegan al nivel 27 y gastan 258.236.707.495 monedas. El salt
 
 **Recomendación para Zadiel y Jhonn.** Medir los ingresos de vitrinas y las ventas de una sesión representativa al entrar en las zonas 10 y 11 antes de decidir si hacen falta cambios. El límite actual ya permite alcanzar las doce zonas. Subirlo por sí solo no reduce los tiempos de acceso. La revisión de DEC-023 sigue abierta.
 
+## DEV-033 · Venta, vitrinas y compañero · 26 de diciembre de 2026
+
+Se ejecutaron 120 recorridos en memoria del servidor de Studio. Para cada semilla de 1 a 30 se probaron cuatro combinaciones. Las filas muestran medianas. No se han utilizado las cuentas de jugadores como fuente de tiempos, las cifras modelan escenarios y no sesiones reales.
+
+| Estrategia | Compañero inicial | Entrenamiento hasta zona 12 en segundos | Ahorro mediano frente a vender, misma semilla |
+|---|---|---:|---:|
+| Venta | Ninguno | 2.668.390,5 | — |
+| Cuatro vitrinas | Ninguno | 2.665.548 | 2.540,5 s |
+| Venta | Gato Engranaje | 2.425.617 | — |
+| Cuatro vitrinas | Gato Engranaje | 2.423.206,5 | 2.274 s |
+
+La estrategia de vitrinas redujo el tiempo en 30 de 30 pares con cada equipamiento. La mediana de las diferencias se calcula por semilla, por eso puede diferir de restar dos medianas. El efecto del gato domina al de las vitrinas en este escenario. En ambos grupos con exposición el nivel mediano al llegar fue 27.
+
+### Supuestos y reproducción
+
+- Empezar con PlayerLogic.newData y sin pases. En los grupos con mascota se equipa un Gato Engranaje desde el principio sin simular su adquisición. Los mismos números aleatorios se generan con Random.new(semilla) en cada variante.
+- Para cada zona, calcular el tiempo que falta con TrainingProgress.nextZone. Pagar el ingreso de las vitrinas en intervalos de diez segundos con arrastre de fracciones y comprar tantas mejoras de caminadora como permita el saldo. Si se puede comprar una antes de abrir la zona, dividir el entrenamiento en ese momento y recalcular.
+- Al llegar a cada zona del 1 al 11 se recogen 30 objetos a razón de uno cada 20 segundos. Se emplean rollPiece con suerte cero como en HouseService, stealPiece y depositLoot tras cada objeto. Se excluyen fallos de robo, tiempo de fabricación y traslados adicionales, tutorial, ruleta, desconexiones y mejoras ajenas a la caminadora.
+- Al cerrar el lote se repiten Gameplay.suggestTarget, prepare y craft hasta que falte una clase. En el grupo de venta se vende cada reloj. En el de exposición se llenan las cuatro vitrinas y se sustituye el reloj menos rentable solo cuando se supera su ingreso. Los relojes restantes y las piezas sobrantes se venden. Se reinvierte el saldo. La medición termina al abrir la zona 12.
+
+### Sensibilidad al volumen de botín
+
+Otras 60 ejecuciones con las semillas 1 a 15, Gato Engranaje, cuatro vitrinas y lotes de 30. Las cifras son las del recorrido de entrenamiento mediano para cada cantidad. El tiempo total incluye 20 segundos por objeto en 11 zonas.
+
+| Piezas por zona | Nivel final | Entrenamiento en segundos | Total modelado en horas |
+|---:|---:|---:|---:|
+| 30 | 27 | 2.422.829 | 674,8 |
+| 60 | 28 | 1.211.593 | 340,2 |
+| 90 | 28 | 985.995 | 279,4 |
+| 120 | 29 | 614.831 | 178,1 |
+
+**Propuesta para Zadiel y Jhonn.** Medir primero la frecuencia real de depósito y el tiempo entre mejoras de los niveles 27 a 30. El plazo estimado cambia mucho al cruzar un nivel de caminadora. Antes de alterar tasas o premios, contrastar el supuesto de 20 segundos por objeto con partidas reales en las zonas largas. Se conservan todas las cifras actuales.
+
 ## 12. Documentos relacionados
 
 - [[Dashboard]]

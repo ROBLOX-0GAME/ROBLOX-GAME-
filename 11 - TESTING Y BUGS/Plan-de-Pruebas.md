@@ -655,3 +655,9 @@ Studio 84500108687089 guardado sin publicar tras verificar seis fuentes y restau
 - TrainingService con personaje y perfil en memoria. Detener a los 350 ms no otorgó entrenamiento. Reiniciar durante 1,25 s otorgó un único intervalo. Al simular distancia excesiva se detuvo sin otro pago.
 - HUD de prueba con velocidad 98. Se mostraron 92% del tramo 75–100, tasa 0,5 y cuatro segundos restantes. En ambos tamaños Parar dio la solicitud stopTraining y cerró el panel con la respuesta simulada. No se usó el perfil de la cuenta para entrenar.
 - Comparación en memoria de niveles, coste de mejoras y pases en [[Economia-y-Progresion]]. No hubo compras reales.
+
+### DEV-033 · Vitrinas y progresión · 2026-12-26
+104/104 pruebas en PC e iPhone 17 Pro simulado. Studio 84500108687089 guardado sin publicar. Cinco fuentes comprobadas. El validador estático verificó 214 dependencias con el aviso anterior en Intro por la carga de PlayerModule.
+- Museum.spec cubre cotización con bonos, fracciones de ingreso, recetas de ambas piezas, estado obsoleto, capacidad y longitud de los pares de claves del catálogo.
+- En una copia temporal de Ui se utilizaron datos locales y un sustituto de Action que ejecutó PlayerLogic.swapDisplay. Con cuatro vitrinas ocupadas, se recorrieron dos opciones de retirada. Se comprobó que cancelar no emitía una acción y que confirmar movía una unidad en cada dirección. Prueba de pestañas en móvil. Sin modificar el perfil real. Falta prueba de red con dos cuentas.
+- 180 simulaciones económicas en memoria. El método, supuestos y resultados están en [[Economia-y-Progresion]].

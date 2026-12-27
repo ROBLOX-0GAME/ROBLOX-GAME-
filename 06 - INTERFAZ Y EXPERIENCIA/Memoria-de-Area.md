@@ -47,3 +47,6 @@ Intro conserva la narración y la escena de Blender. Continuar, Saltar y recogid
 
 ### DEV-032 · Caminadora · 2026-12-26
 El HUD indica zona, requisito, progreso desde el umbral anterior y tiempo a la tasa actual. Parar usa Action con stopTraining e id vacío. El plot permite comparar tiempos antes de mejorar. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-033 · Vitrinas y progresión · 2026-12-26
+Pestañas Vitrinas y Mejoras. Con todas las vitrinas ocupadas se compara primero con el reloj de menor ingreso. Anterior y Siguiente cambian el candidato. Se muestran ingreso por minuto y suerte proyectada. La tienda también indica la tasa de vitrina. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

@@ -1671,7 +1671,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código 21e481c. 100/100 PC y móvil simulado. Ver [[Plan-de-Pruebas]] y [[Economia-y-Progresion]].
 
 ### DEV-033 — Comparación de vitrinas y economía del recorrido
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-033
 - **Objetivo** Comparar venta, ingresos por minuto y suerte. Simplificar el cambio de un reloj por otro con confirmación en el plot sin duplicar recetas ni premios. Simular ventas, vitrinas y compañeros sin cambiar el balance.
+- **Entrega** Código 9873574. 104/104 PC y móvil simulado. Véanse [[Plan-de-Pruebas]] y [[Economia-y-Progresion]].
