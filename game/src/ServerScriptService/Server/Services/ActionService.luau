@@ -266,6 +266,18 @@ local function handle(player, actionName, id, amount)
 		return reply(false, "Acércate a tu plot para hacer eso.")
 	end
 
+	if player:GetAttribute("PaidRandomAllowed") ~= true then
+		if actionName == "hatchEgg" then
+			local egg = GameData.Eggs[id]
+			if egg and egg.cost and data.coins - data.paidCoins < egg.cost then
+				return reply(false, "Solo puedes abrir cápsulas con monedas ganadas jugando.")
+			end
+		elseif actionName == "openCapsule" and (data.capsules[id] or 0) <= (data.paidCapsules[id] or 0) then
+			return reply(false, "No hay cápsulas gratuitas de ese tipo.")
+		elseif actionName == "spinWheel" and not PlayerLogic.spinStatus(data, os.time()) then
+			return reply(false, "Tu próximo giro gratuito estará disponible mañana.")
+		end
+	end
 	local levelBefore = PlayerLogic.level(data)
 	local ok, message, extra = action.run(data, id, amount or 1, player)
 	if ok then

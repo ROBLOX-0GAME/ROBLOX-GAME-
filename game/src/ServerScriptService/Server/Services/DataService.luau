@@ -70,7 +70,7 @@ end
 
 local function writeProfile(player, profile, release)
 	if not store or not profile.canSave then
-		return true
+		return false
 	end
 	for attempt = 1, Config.SAVE_ATTEMPTS do
 		local lostLock = false
@@ -92,6 +92,7 @@ local function writeProfile(player, profile, release)
 			if lostLock then
 				warn("[DataService] Otro servidor tiene la sesión de", player.Name, "; no se sobrescribe.")
 				profile.canSave = false
+				return false
 			end
 			return true
 		end
@@ -182,6 +183,7 @@ local function onPlayerRemoving(player)
 	if not profile then
 		return
 	end
+	profile.closing = true
 	writeProfile(player, profile, true)
 	profiles[player] = nil
 end
@@ -233,8 +235,12 @@ function DataService.start()
 	end)
 end
 
--- Guarda ya (usado tras compras con Robux). Devuelve true si quedó guardado
--- o si la sesión no guarda (Studio sin acceso a API).
+function DataService.canSave(player)
+	local profile = profiles[player]
+	return store ~= nil and profile ~= nil and profile.canSave == true and not profile.closing
+end
+
+-- Nunca confirmar recibos basándose en un perfil temporal.
 function DataService.saveNow(player)
 	local profile = profiles[player]
 	if not profile then
@@ -277,6 +283,8 @@ function DataService.replicate(player)
 		Net.notify(player, message, "ok")
 	end
 	local view = PlayerLogic.buildView(data)
+	view.randomAllowed = player:GetAttribute("PaidRandomAllowed") == true
+	view.canPurchase = DataService.canSave(player)
 	Net.State:FireClient(player, view)
 	local leaderstats = player:FindFirstChild("leaderstats")
 	if leaderstats then

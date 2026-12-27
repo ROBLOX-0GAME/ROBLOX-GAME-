@@ -30,7 +30,23 @@ local MuseumService = require(script.Parent.MuseumService)
 
 local MonetizationService = {}
 
-local random = Random.new()
+local Commerce = require(Shared.Commerce)
+local PolicyService = game:GetService("PolicyService")
+
+local function readPolicy(player)
+	for attempt = 1, 3 do
+		if not player.Parent then return end
+		local ok, policy = pcall(PolicyService.GetPolicyInfoForPlayerAsync, PolicyService, player)
+		if ok and type(policy) == "table" and type(policy.ArePaidRandomItemsRestricted) == "boolean" then
+			if player.Parent then
+				player:SetAttribute("PaidRandomAllowed", Commerce.randomAllowed(policy))
+				DataService.replicate(player)
+			end
+			return
+		end
+		task.wait(2 ^ attempt)
+	end
+end
 local passKeyById = {}
 local productKeyById = {}
 for key, id in Config.GAMEPASS_IDS do
@@ -120,6 +136,10 @@ function MonetizationService.promptProduct(player, productKey)
 	if not product then
 		return false, "Ese producto no existe."
 	end
+	local data = DataService.get(player)
+	if not data or not DataService.canSave(player) then return false, "Compras en pausa. No se puede guardar." end
+	local reason = Commerce.productBlock(data, productKey, player:GetAttribute("PaidRandomAllowed") == true)
+	if reason then return false, reason end
 	local id = Config.PRODUCT_IDS[productKey]
 	if not id or id == 0 then
 		return false, "«" .. product.name .. "» estará disponible próximamente."
@@ -140,28 +160,21 @@ local function processReceipt(receipt)
 		return Enum.ProductPurchaseDecision.NotProcessedYet
 	end
 	local purchaseId = tostring(receipt.PurchaseId)
-	if PlayerLogic.hasReceipt(data, purchaseId) then
-		return Enum.ProductPurchaseDecision.PurchaseGranted -- ya entregado antes
+	if not DataService.canSave(player) then return Enum.ProductPurchaseDecision.NotProcessedYet end
+	local saved, message = Commerce.deliver(data, purchaseId, productKey, PlayerLogic, function()
+		return DataService.saveNow(player)
+	end)
+	if not saved then return Enum.ProductPurchaseDecision.NotProcessedYet end
+	if message and player.Parent then
+		Net.notify(player, message, "ok")
+		refreshPlayer(player)
 	end
-
-	local ok, message = PlayerLogic.grantProduct(data, productKey, random:NextNumber())
-	if not ok then
-		warn("[Monetization] No se pudo entregar", productKey, message)
-		return Enum.ProductPurchaseDecision.NotProcessedYet
-	end
-	PlayerLogic.addReceipt(data, purchaseId)
-	if not DataService.saveNow(player) then
-		-- No se confirmó el guardado: Roblox reintentará. El id ya está en
-		-- memoria, así que el reintento en esta sesión no entrega dos veces.
-		return Enum.ProductPurchaseDecision.NotProcessedYet
-	end
-	Net.notify(player, message, "ok")
-	refreshPlayer(player)
 	return Enum.ProductPurchaseDecision.PurchaseGranted
 end
 
 function MonetizationService.init()
 	DataService.onLoaded(function(player)
+		task.spawn(readPolicy, player)
 		syncPasses(player)
 	end)
 

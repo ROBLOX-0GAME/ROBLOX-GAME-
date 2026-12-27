@@ -1,5 +1,6 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Commerce=require(Shared.Commerce)
 local D=require(Shared.GameData)
 local L=require(Shared.PlayerLogic)
 local I=require(Shared.InterfaceLogic)
@@ -131,7 +132,9 @@ function Bag.new(ctx)
 				local r=row(60)
 				K.image(r,id=="cosmic" and "CosmicCapsule" or "GoldCapsule",6,3,54)
 				K.text(r,D.Eggs[id].name.."  ×"..n,78,0,451,58,18,K.gold,true)
-				K.button(r,"Abrir",583,6,205,45,K.green,function() ctx.request("openCapsule",id) end)
+				local allowed=s.randomAllowed or Commerce.freeCapsules(s,id)>0
+				local open=K.button(r,allowed and "Abrir" or "No disponible",583,6,205,45,K.green,function() ctx.request("openCapsule",id) end)
+				K.enable(open,allowed)
 			end
 			if order==0 then note("Consigue cápsulas en el Criadero o en Premios.") end
 		else
@@ -165,7 +168,7 @@ function Bag.new(ctx)
 		self.state=s
 		capacity.Text=string.format("%d / %d   ·   %d libres",s.partCount+s.carriedCount,s.capacity,s.freeSpace)
 		K.enable(auto,s.petCount>0)
-		local signature=game:GetService("HttpService"):JSONEncode({s.pieces,s.parts,s.carried,s.carriedPieces,s.pets,s.equipped,s.capsules,s.watches,s.recipes,s.freeSpace,s.petSlots,s.petBonuses})
+		local signature=game:GetService("HttpService"):JSONEncode({s.pieces,s.parts,s.carried,s.carriedPieces,s.pets,s.equipped,s.capsules,s.watches,s.recipes,s.freeSpace,s.petSlots,s.petBonuses,s.randomAllowed,s.paidCapsules})
 		if signature==self.signature then return end
 		self.signature=signature
 		render()

@@ -1,7 +1,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local D=require(Shared.GameData)
-local Config=require(Shared.Config)
+local Prices=require(script.Parent.MarketPrices)
 local K=require(script.Parent.Kit)
 local Shop={}
 local icons={phoenix="ChronoPhoenix",titan="QuartzTitan",chronolord="TimeLord",supremePet="SupremePet",
@@ -9,16 +9,14 @@ local icons={phoenix="ChronoPhoenix",titan="QuartzTitan",chronolord="TimeLord",s
 	vip="Star",extraSpin="Wheel",coinsSmall="Coin",coinsMedium="PartsCrate",coinsLarge="Gift"}
 function Shop.new(ctx)
 	local box=ctx.modals:window("robux","Tienda Robux","Robux",858,496)
-	local self={passes={}}
+	local self={quotes={}}
 	local function purchase(p,key,pass,x,y,w)
-		local item=(pass and D.GamePasses or D.Products)[key]
-		local available=((pass and Config.GAMEPASS_IDS or Config.PRODUCT_IDS)[key] or 0)>0
-		local price="Comprar · "..item.robux.." R$"
-		local b=K.button(p,price,x,y,w,36,K.green,function()
+		local b=K.button(p,"Consultar",x,y,w,36,K.green,function()
 			ctx.request(pass and "buyPass" or "buyProduct",key)
 		end)
-		if not available then b.Text="Próximamente" K.enable(b,false) end
-		if pass then self.passes[key]={button=b,price=b.Text,available=available} end
+		b.Name="Comprar_"..key
+		K.enable(b,false)
+		self.quotes[key]=Prices.bind(b,key,pass,"Comprar",K.green)
 	end
 	local hero=K.frame(box,"Suprema",20,117,212,356,Color3.fromHex("4A3155"),13,K.brass)
 	K.gradient(hero,Color3.new(1,1,1),Color3.fromHex("675599"))
@@ -48,7 +46,9 @@ function Shop.new(ctx)
 			title.TextWrapped=true
 			if item.coins then title.Text=item.name.." +"..ctx.fmt(item.coins) end
 			if item.trainSeconds then title.Text="Entrenar 5 min" end
-			if item.egg then
+			if key=="extraSpin" then
+				K.button(card,"Ver ruleta",9,65,169,36,K.blue,function() ctx.open("spin") end)
+			elseif item.egg then
 				K.button(card,"Ver premios",9,65,169,36,K.blue,function() self.choose(3) end)
 			else
 				purchase(card,key,pass,9,65,169)
@@ -82,11 +82,7 @@ function Shop.new(ctx)
 		task.delay(3,function() card.UIStroke.Color=K.edge end)
 	end
 	function self:update(s)
-		for key,p in self.passes do
-			local owned=s.passes[key]==true
-			p.button.Text=owned and "Comprado" or p.price
-			K.enable(p.button,p.available and not owned)
-		end
+		for _,quote in self.quotes do quote(s) end
 	end
 	return self
 end

@@ -2,7 +2,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Tween=game:GetService("TweenService")
 local Data=require(Shared.GameData)
-local Config=require(Shared.Config)
+local Prices=require(script.Parent.MarketPrices)
 local Logic=require(Shared.InterfaceLogic)
 local K=require(script.Parent.Kit)
 local Wheel={}
@@ -41,21 +41,24 @@ function Wheel.new(ctx)
 	local status=K.text(box,"",377,328,390,32,16,K.gold)
 	local self={busy=false}
 	local spin=K.button(box,"Girar",377,366,191,46,K.green)
-	local buy=K.button(box,"Giro extra · "..Data.Products.extraSpin.robux.." R$",576,366,191,46,K.blue,function()
+	local buy=K.button(box,"Giro extra",576,366,191,46,K.blue,function()
 		ctx.request("buyProduct","extraSpin")
 	end)
+	local quote=Prices.bind(buy,"extraSpin",false,"Giro extra",K.blue)
 	local function refresh()
 		if not self.data then return end
 		local s=self.data
+		local extra=self.state.randomAllowed and s.extra or 0
 		local left=math.max(0,self.resetAt-os.time())
 		local ready=s.canFree or left==0
-		extras.Text="Giros extra   ×"..s.extra
-		spin.Text=self.busy and "Girando…" or ready and "Girar · Gratis" or s.extra>0 and "Usar giro" or "Mañana"
+		extras.Text=extra<s.extra and "Extras en pausa" or "Giros extra   ×"..extra
+		spin.Text=self.busy and "Girando…" or ready and "Girar · Gratis" or extra>0 and "Usar giro" or "Mañana"
 		status.Text=self.notice or (ready and "Tu giro gratuito está listo" or string.format("Gratis en %02d:%02d:%02d",left//3600,left//60%60,left%60))
-		K.enable(spin,not self.busy and (ready or s.extra>0))
-		K.enable(buy,not self.busy and (Config.PRODUCT_IDS.extraSpin or 0)>0,K.blue)
+		K.enable(spin,not self.busy and (ready or extra>0))
+		quote(self.state,self.busy)
 	end
 	function self:update(state)
+		self.state=state
 		if self.data~=state.spin then
 			self.data=state.spin
 			self.resetAt=os.time()+state.spin.untilTomorrow

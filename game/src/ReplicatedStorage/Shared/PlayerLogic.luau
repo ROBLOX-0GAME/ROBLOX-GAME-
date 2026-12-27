@@ -12,6 +12,7 @@
 local Config = require(script.Parent.Config)
 local GameData = require(script.Parent.GameData)
 
+local Commerce = require(script.Parent.Commerce)
 local Interface = require(script.Parent.InterfaceLogic)
 local PlayerLogic = {}
 
@@ -23,6 +24,7 @@ function PlayerLogic.newData()
 	return {
 		version = Config.DATA_VERSION,
 		coins = Config.START_COINS,
+		paidCoins = 0, paidCapsules = {},
 		xp = 0,
 		parts = {}, -- [partId] = cantidad guardada (segura)
 		carried = {}, -- [partId] = botín robado que llevas encima; se pierde si te atrapan
@@ -267,6 +269,7 @@ function PlayerLogic.reconcile(data)
 	}
 
 	data.version = Config.DATA_VERSION
+	Commerce.reconcile(data)
 	return data
 end
 
@@ -964,6 +967,8 @@ function PlayerLogic.buildView(data, now)
 	return {
 		tutorial = tutorial,
 		capsules = table.clone(data.capsules),
+		earnedCoins = data.coins - data.paidCoins,
+		paidCapsules = table.clone(data.paidCapsules),
 		daily = { canClaim = canClaimDaily, streak = dailyStreak, untilTomorrow = untilTomorrow },
 		playtime = { seconds = playtimeSeconds, claimed = playtimeClaimed },
 		coins = data.coins,
@@ -1292,7 +1297,7 @@ function PlayerLogic.buyUpgrade(data, upgradeId)
 	if data.coins < cost then
 		return false, string.format("Te faltan %d monedas.", cost - data.coins)
 	end
-	data.coins -= cost
+	Commerce.spend(data, cost, false)
 	local newLevel = PlayerLogic.upgradeLevel(data, upgradeId) + 1
 	data.upgrades[upgradeId] = newLevel
 	return true, string.format("%s mejorada a nivel %d.", upgrade.name, newLevel)
@@ -1461,7 +1466,7 @@ function PlayerLogic.hatchEgg(data, eggId, roll)
 		return false, string.format("Te faltan %d monedas.", egg.cost - data.coins), nil
 	end
 	local petId = PlayerLogic.rollPet(eggId, roll)
-	data.coins -= egg.cost
+	Commerce.spend(data, egg.cost, true)
 	local _, message = PlayerLogic.grantPet(data, petId)
 	return true, egg.name .. ": " .. message, petId
 end
@@ -1593,6 +1598,7 @@ function PlayerLogic.grantProduct(data, productId, roll)
 	end
 	if product.coins then
 		data.coins += product.coins
+		data.paidCoins += product.coins
 		return true, string.format("Compra recibida: +%d monedas.", product.coins)
 	end
 	if product.trained then
@@ -1611,6 +1617,7 @@ function PlayerLogic.grantProduct(data, productId, roll)
 	if product.egg then
 		-- La cápsula comprada va a la Mochila: nunca se pierde aunque no quepan mascotas.
 		local _, message = PlayerLogic.giveReward(data, { capsule = product.egg, amount = 1 })
+		data.paidCapsules[product.egg] = math.min(data.capsules[product.egg], (data.paidCapsules[product.egg] or 0) + 1)
 		return true, "Compra recibida: " .. message
 	end
 	return false, "Producto sin contenido."
@@ -1678,6 +1685,9 @@ function PlayerLogic.openCapsule(data, capsuleId, roll)
 	end
 	local petId = PlayerLogic.rollPet(capsuleId, roll)
 	removeCount(data.capsules, capsuleId, 1)
+	if data.paidCapsules[capsuleId] then
+		data.paidCapsules[capsuleId] = math.min(data.paidCapsules[capsuleId], data.capsules[capsuleId] or 0)
+	end
 	local _, message = PlayerLogic.grantPet(data, petId)
 	return true, capsule.name .. ": " .. message, petId
 end

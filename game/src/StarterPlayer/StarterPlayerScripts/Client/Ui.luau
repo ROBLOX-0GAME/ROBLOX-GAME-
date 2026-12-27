@@ -22,6 +22,7 @@ local Workspace = game:GetService("Workspace")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local GameData = require(Shared.GameData)
+local Commerce = require(Shared.Commerce)
 local PlayerLogic = require(Shared.PlayerLogic) -- solo funciones de lectura (textos)
 
 local player = Players.LocalPlayer
@@ -901,7 +902,8 @@ local function addPetRows()
 end
 
 local function renderPets()
-	addHeader(string.format("Tus monedas: %s", formatNumber(state.coins)))
+	local eligible = state.randomAllowed and state.coins or state.earnedCoins
+	addHeader(string.format("Monedas para cápsulas: %s", formatNumber(eligible)))
 	for _, eggId in GameData.EggOrder do
 		local egg = GameData.Eggs[eggId]
 		local total = 0
@@ -930,26 +932,26 @@ local function renderPets()
 			price = formatNumber(egg.cost) .. " monedas"
 			table.insert(buttons, {
 				text = "Comprar y abrir",
-				enabled = state.coins >= egg.cost,
+				enabled = eligible >= egg.cost,
 				onActivated = function()
 					request("hatchEgg", eggId)
 				end,
 			})
 		elseif egg.robuxProduct then
-			local available = (Config.PRODUCT_IDS[egg.robuxProduct] or 0) ~= 0
-			local robuxText = "Próximamente"
+			local available = state.randomAllowed and state.canPurchase and (Config.PRODUCT_IDS[egg.robuxProduct] or 0) ~= 0
+			local robuxText = "No disponible"
 			if available then
-				robuxText = "Comprar (Robux)"
+				robuxText = "Ver en tienda"
 			end
 			table.insert(buttons, {
 				text = robuxText,
 				enabled = available,
 				onActivated = function()
-					request("buyProduct", egg.robuxProduct)
+					Ui.openPanel("robux","pets")
 				end,
 			})
 		end
-		local stored = state.capsules[eggId] or 0
+		local stored = state.randomAllowed and (state.capsules[eggId] or 0) or Commerce.freeCapsules(state,eggId)
 		if stored > 0 then
 			table.insert(buttons, {
 				text = string.format("Abrir guardada (%d)", stored),
@@ -1268,6 +1270,7 @@ function Ui.openPanel(panelId,focus)
 	openPanelId=panelId
 	if view then
 		view:update(state)
+		if focus=="pets" and panelId=="robux" then view.choose(3) end
 		if focus=="bigBackpack" and panelId=="robux" then view:focusBackpack() end
 		modals:show(panelId)
 	else
