@@ -1648,3 +1648,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] DEV-030
 - **Objetivo** Consultar precios del jugador, validar disponibilidad y restricciones de artículos aleatorios, asegurar la persistencia de entregas y ensayar reintentos sin gastar, publicar ni cambiar el catálogo.
 - **Entrega** Código d067f65. Studio guardado sin publicar. 92/92 en PC e iPhone simulado. Ver [[Plan-de-Pruebas]].
+
+### DEV-031 — Primera partida y continuidad
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-031
+- **Objetivo** Verificar el arranque, controles, salto de escena y recogida del legado en PC y móvil sin reescribir el guion ni cambiar premios. Conciliar el tablero con entregas y pruebas.
