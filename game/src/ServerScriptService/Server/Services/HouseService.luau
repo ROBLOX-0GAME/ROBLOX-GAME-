@@ -41,12 +41,13 @@ local houses = {}
 local npcFolder = nil
 
 -- Medidas de una casa
-local HOUSE_WIDTH = 26 -- eje X
-local HOUSE_DEPTH = 24 -- eje Z
+local RoutePlan = require(Shared.RoutePlan)
+local HOUSE_WIDTH = RoutePlan.width -- eje X
+local HOUSE_DEPTH = RoutePlan.depth -- eje Z
 local HOUSE_HEIGHT = 12
 local DOOR_WIDTH = 8
 local DOOR_HEIGHT = 9
-local HOUSE_OFFSET_X = 48 -- distancia del camino al centro de la casa
+local HOUSE_OFFSET_X = RoutePlan.offset -- distancia del camino al centro de la casa
 -- DEC-033. Dos muebles por pared, dejando libre la entrada y el centro.
 local FURNITURE = {
 	{8,-6,"Armario"}, {8,6,"Relojera"}, {3,-9,"Comoda"}, {3,9,"Estufa"},
@@ -557,11 +558,10 @@ function HouseService.init()
 	npcFolder.Parent = WorldService.Folder
 
 	for zoneIndex, zone in GameData.Zones do
-		local startZ, endZ = WorldService.zoneBounds(zoneIndex)
 		local zoneModel = WorldService.ZonesFolder:FindFirstChild(string.format("Zona%d_%s", zoneIndex, zone.id))
 		local houseIndex = 0
 		-- DEC-024: una fila al inicio y otra al fondo de la zona (más lejos cuanto más larga)
-		for _, rowZ in { startZ + 35, math.max(startZ + 95, endZ - 35) } do
+		for _, rowZ in RoutePlan.rows(zoneIndex) do
 			for _, side in { -1, 1 } do
 				houseIndex += 1
 				buildHouse(zoneModel, zoneIndex, zone, houseIndex, rowZ, side)

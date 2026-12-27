@@ -37,18 +37,9 @@ WorldService.Stations = {} -- [stationId] = BasePart
 
 -- Medidas del mapa
 local HALF_WIDTH = 130 -- el mapa va de X = -130 a X = 130 (DEV-010: cabe la media luna)
-local ZONE_START = 30 -- Z donde empieza la zona 1
--- DEC-024: cada zona es Config.ZONE_DEPTH_GROWTH veces más larga que la anterior,
--- con Config.ZONE_GAP entre zonas (ahí va la puerta de velocidad).
-local ZONE_BOUNDS = {} -- [zona] = { inicio, fin } en Z
-do
-	local z = ZONE_START
-	for index in GameData.Zones do
-		local depth = math.floor(Config.ZONE_BASE_DEPTH * Config.ZONE_DEPTH_GROWTH ^ (index - 1))
-		ZONE_BOUNDS[index] = { z, z + depth }
-		z += depth + Config.ZONE_GAP
-	end
-end
+local RoutePlan = require(Shared.RoutePlan)
+local ZONE_BOUNDS = RoutePlan.bounds
+local ZONE_START = ZONE_BOUNDS[1][1]
 local MAP_END = ZONE_BOUNDS[#GameData.Zones][2] + 20
 local MAP_BACK = -205 -- fondo de la base: detrás de los plots en media luna (DEV-010)
 local MAX_PART_LENGTH = 2000 -- Roblox no permite piezas de más de 2048 studs
