@@ -795,57 +795,92 @@ local function renderPlotUpgrades()
 	end
 end
 
-local function renderMuseum()
-	addHeader(
-		string.format(
-			"Vitrinas %d/%d · Ingreso pasivo +%.1f monedas/min",
-			state.museumCount,
-			state.museumSlots,
-			state.museumIncomePerMinute
-		)
-	)
-	addRow(
-		string.format(
-			"Vender da el 100%% del valor al momento. Exhibido, un reloj da el %d%% de su valor cada %d s.",
-			math.floor(Config.PLOT_INCOME_PERCENT * 100 + 0.5),
-			Config.PLOT_INCOME_PERIOD_SECONDS
-		)
-	)
-	local anyDisplayed = false
-	for _, entry in sortedWatches(state.museum) do -- DEC-028: relojes con rareza
-		anyDisplayed = true
-		local key = entry.key
-		addRow(string.format("<b>%s</b> × %d exhibido  ·  +%s/min c/u", entry.info.name, entry.amount, PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key) * state.coinMultiplier)), {
-			{
-				text = "Retirar",
-				onActivated = function()
-					request("withdraw", key)
-				end,
-			},
-		})
-	end
-	if not anyDisplayed then
-		addRow("Todavía no exhibes relojes. Cada reloj exhibido da monedas mientras juegas.")
-	end
+local comparison
+local function compareDisplay(incoming, outgoing)
+	comparison = incoming and {incoming=incoming, outgoing=outgoing} or nil
+	panelList.CanvasPosition=Vector2.zero
+	render(false)
+end
 
-	addHeader("En tu inventario")
-	local anyOwned = false
-	local hasSpace = state.museumCount < state.museumSlots
-	for _, entry in sortedWatches(state.watches) do
-		anyOwned = true
-		local key = entry.key
-		addRow(string.format("<b>%s</b> × %d  ·  vende %s o exhibe por +%s/min", entry.info.name, entry.amount, formatNumber(Gameplay.saleQuote(entry.info.sell,1,state.coinMultiplier)), PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key) * state.coinMultiplier)), {
-			{
-				text = "Exhibir",
-				enabled = hasSpace,
-				onActivated = function()
-					request("display", key)
-				end,
-			},
-		})
+local function signedIncome(value)
+	return (value<0 and "−" or "+")..PlayerLogic.formatBig(math.abs(value))
+end
+
+local function renderMuseum()
+	local active=sortedWatches(state.museum)
+	local inventory=sortedWatches(state.watches)
+	local full=state.museumCount>=state.museumSlots
+	addHeader(string.format("Vitrinas %d/%d  ·  +%s/min  ·  Suerte %.2f%%",
+		state.museumCount,state.museumSlots,PlayerLogic.formatBig(state.museumIncomePerMinute),state.plotLuck*100))
+	if comparison and full then
+		local incoming=comparison.incoming
+		local outgoing=comparison.outgoing
+		local estimate=Gameplay.displayQuote(state,incoming,outgoing)
+		if estimate then
+			local candidates={}
+			local index=1
+			for i=#active,1,-1 do
+				local key=active[i].key
+				if key~=incoming then
+					table.insert(candidates,key)
+					if key==outgoing then index=#candidates end
+				end
+			end
+			local function move(step)
+				compareDisplay(incoming,candidates[1+(index-1+step)%#candidates])
+			end
+			local room=(state.watches[outgoing] or 0)<Config.MAX_WATCHES_PER_TYPE
+			addRow(string.format("<b>Exhibir</b>  %s\n<b>Retirar %d/%d</b>  %s",PlayerLogic.watchInfo(incoming).name,
+				index,#candidates,PlayerLogic.watchInfo(outgoing).name),#candidates>1 and {
+				{text="Anterior",onActivated=function() move(-1) end},
+				{text="Siguiente",onActivated=function() move(1) end},
+			} or nil)
+			addRow(string.format("<b>%s/min</b>   ·   Total %s/min   ·   Suerte %.2f%% → %.2f%%\n%s",
+				signedIncome(estimate.delta),PlayerLogic.formatBig(estimate.total),state.plotLuck*100,estimate.luck*100,
+				room and "El reloj retirado vuelve a tu mochila." or "No hay espacio para retirar ese modelo."),{
+				{text="Confirmar",enabled=room,onActivated=function()
+					if not comparison or comparison.incoming~=incoming or comparison.outgoing~=outgoing then return end
+					comparison=nil
+					request("swapDisplay",incoming..":"..outgoing)
+					if openPanelId=="plot" then render(false) end
+				end},
+				{text="Cancelar",onActivated=function() compareDisplay(nil) end},
+			})
+			return
+		end
 	end
-	if not anyOwned then
-		addRow("No tienes relojes en el inventario.")
+	comparison=nil
+	if #inventory>0 then addHeader("En la mochila") end
+	for _,entry in inventory do
+		local key=entry.key
+		local outgoing=nil
+		if full then
+			for i=#active,1,-1 do
+				if active[i].key~=key then outgoing=active[i].key break end
+			end
+		end
+		local quote=Gameplay.displayQuote(state,key,outgoing)
+		local sale=Gameplay.saleQuote(entry.info.sell,1,state.coinMultiplier)
+		local income=PlayerLogic.watchIncomePerMinute(key)*state.coinMultiplier
+		local summary=string.format("<b>%s</b> × %d\nVenta %s   ·   Vitrina +%s/min",
+			entry.info.name,entry.amount,formatNumber(sale),PlayerLogic.formatBig(income))
+		if quote then
+			summary ..= full and ("   ·   Cambio "..signedIncome(quote.delta).."/min")
+				or string.format("   ·   Suerte total %.2f%%",quote.luck*100)
+		end
+		addRow(summary,{{text=full and (quote and "Comparar" or "Ya exhibido") or "Exhibir",
+			enabled=quote~=nil,onActivated=function()
+				if full then compareDisplay(key,outgoing) else request("display",key) end
+			end}})
+	end
+	addHeader("En exposición")
+	if #active==0 then addRow("Exhibe un reloj para recibir monedas sin venderlo.") end
+	for _,entry in active do
+		local key=entry.key
+		addRow(string.format("<b>%s</b> × %d   ·   +%s/min por reloj",entry.info.name,entry.amount,
+			PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(key)*state.coinMultiplier)),{
+			{text="Retirar",onActivated=function() request("withdraw",key) end},
+		})
 	end
 end
 
@@ -1219,7 +1254,7 @@ local RENDERERS = {
 	shop = renderShop,
 	plot = function()
 		renderMuseum()
-		renderPlotUpgrades()
+		if not comparison then renderPlotUpgrades() end
 	end,
 	boss = renderBoss,
 	pets = renderPets,
@@ -1270,6 +1305,7 @@ function render(keepSelection)
 end
 
 function Ui.closePanel()
+	comparison=nil
 	local active=views[openPanelId]
 	if active and active.reset then active:reset() end
 	openPanelId=nil
@@ -1283,6 +1319,7 @@ function Ui.openPanel(panelId,focus)
 	local previous=views[openPanelId]
 	if previous and previous.reset then previous:reset() end
 	if panelId=="workshop" and #bench.slots==0 then bench.target=Gameplay.suggestTarget(state) end
+	comparison=nil
 	openPanelId=panelId
 	if view then
 		view:update(state)
