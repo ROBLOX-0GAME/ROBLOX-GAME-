@@ -1676,3 +1676,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] DEV-033
 - **Objetivo** Comparar venta, ingresos por minuto y suerte. Simplificar el cambio de un reloj por otro con confirmación en el plot sin duplicar recetas ni premios. Simular ventas, vitrinas y compañeros sin cambiar el balance.
 - **Entrega** Código 9873574. 104/104 PC y móvil simulado. Véanse [[Plan-de-Pruebas]] y [[Economia-y-Progresion]].
+
+### DEV-034 — Rutas de botín y vuelta a la base
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-034
+- **Objetivo** Medir los recorridos hasta las casas y facilitar la elección y el retorno desde las doce zonas. Mantener acceso, recompensas y tutorial. Verificar en Studio sin publicar.
