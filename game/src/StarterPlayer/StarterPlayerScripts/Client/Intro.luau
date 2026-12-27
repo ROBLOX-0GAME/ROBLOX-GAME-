@@ -45,7 +45,62 @@ local function tween(instance, seconds, goal)
 	return animation
 end
 
--- Pieza luminosa en el suelo, delante del jugador (solo visible para él).
+-- Atajo accesible para el mismo ProximityPrompt, incluso si el objeto queda fuera de cámara.
+local function bindPickup(prompt, target)
+	local hud = player.PlayerGui:FindFirstChild("BuildAWatchUI")
+	if not hud then return end
+	local input = game:GetService("UserInputService")
+	local button = Kit.button(hud,"Recoger legado",0,0,276,46,Kit.green)
+	button.Name = "RecogerLegado"
+	button.AnchorPoint = Vector2.new(.5,0)
+	button.Position = UDim2.new(.5,0,0,8)
+	button.ZIndex = 8
+	local size = Kit.make("UIScale",button)
+	local bar = Kit.frame(button,"Tiempo",0,40,0,4,Kit.gold,2)
+	local holding = nil
+	local progress = nil
+	local function release()
+		if not holding then return end
+		holding = nil
+		if prompt.Parent then prompt:InputHoldEnd() end
+	end
+	button.InputBegan:Connect(function(event)
+		if not button.Active or holding or playing or not Prompts.Enabled then return end
+		if event.UserInputType == Enum.UserInputType.Touch or event.UserInputType == Enum.UserInputType.MouseButton1 then
+			holding = event
+			prompt:InputHoldBegin()
+		end
+	end)
+	local ended = input.InputEnded:Connect(function(event)
+		if event == holding or (holding and event.UserInputType == Enum.UserInputType.MouseButton1
+			and holding.UserInputType == event.UserInputType) then release() end
+	end)
+	prompt.PromptButtonHoldBegan:Connect(function()
+		progress = tween(bar,prompt.HoldDuration,{Size=UDim2.new(1,0,0,4)})
+	end)
+	prompt.PromptButtonHoldEnded:Connect(function()
+		if progress then progress:Cancel() end
+		bar.Size=UDim2.fromOffset(0,4)
+	end)
+	target.Destroying:Once(function()
+		ended:Disconnect()
+		button:Destroy()
+	end)
+	task.spawn(function()
+		while target.Parent and button.Parent do
+			local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			local distance=root and (target.Position-root.Position).Magnitude or math.huge
+			local near=distance<=prompt.MaxActivationDistance
+			if not near or not hud.Enabled then release() end
+			size.Scale=math.clamp(hud.AbsoluteSize.X/860,.55,1)
+			Kit.enable(button,near)
+			local key=input.TouchEnabled and "Mantén" or input.GamepadEnabled and "Mantén RB" or "Mantén F"
+			button.Text=near and (key.." · Recoger legado") or "Vuelve a la plaza por tu legado"
+			task.wait(.15)
+		end
+	end)
+end
+
 local function spawnPiece()
 	if claimed or piece or spawnPending then return end
 	spawnPending = true
@@ -93,6 +148,7 @@ local function spawnPiece()
 	end)
 
 	piece.Parent = Workspace
+	bindPickup(prompt,piece)
 	-- Arte (DEV-014): modelo de la pieza si existe; va soldado para flotar y girar con ella
 	AssetLibrary.dress(piece, "mdl_legado_espiral", { weld = true })
 	local current = piece
