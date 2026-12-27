@@ -209,3 +209,21 @@ DEC-022 se queda igual: no se sube el bloom ni la saturación. Solo falta compro
 **Estado:** Borrador inicial  
 **Aprobación:** Pendiente del equipo
 
+### UI-010 · Rediseño de Build a Watch · 26 de diciembre de 2026
+
+Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]] y referencias de la raíz. Zadiel es responsable y Jhonn revisa. El cliente se construye desde StarterPlayerScripts/Client con Rojo. No requiere duplicar ScreenGui en StarterGui.
+
+| Vista | Estado y entradas | Acción por Remotes.Action |
+| --- | --- | --- |
+| WatchHud y Ui | coins, level, levelXp, levelNeed, speed, carriedCount, carryCapacity, tutorial, daily, playtime, settings.scale. Atributos Training y VIP del jugador, RaceOpen y RaceCloseAt de Workspace | B mochila, V marcha, P premios, R ruleta, M tienda, O ajustes. Mando Y y cruceta. |
+| ModalController y Kit | OpenPanel, X, Escape, B del mando o fuera de la ventana. Escala según espacio disponible. | Sin petición al servidor |
+| DailyWheelModal | spin.canFree, extra, untilTomorrow y GameData.SpinPrizes | spinWheel con id vacío entrega el índice en result.extra. buyProduct con extraSpin inicia el flujo existente. |
+| RobuxShopModal | passes, GamePassOrder, ProductOrder, Eggs y Pets | buyPass y buyProduct con clave de catálogo |
+| SpeedHudController | Humanoid.WalkSpeed, lobbySpeed, walkSpeed, settings.runSpeed y lockSpeed | setSetting con id runSpeed o lockSpeed y valor numérico. Pasos de una, cinco o diez unidades. Fijar conserva el límite actual al entrenar. |
+| BackpackModal | pets, petBonuses, equipped, pieces, carriedPieces, parts, carried, capsules, watches, recipes, freeSpace | equipBest, equipPet, unequipPet, openCapsule, discardPart y dismantle. Mejorar abre el pase bigBackpack sin comprarlo. |
+
+Main mantiene los RemoteEvents State, OpenPanel, Notify y Sound. Ui escucha Announce. Action sigue siendo RemoteFunction. Interiors usa HouseWakeAt. No se crean remotos ni atributos de jugador adicionales.
+
+InterfaceLogic reparte pilas ordenadas entre tipos de compañero únicamente para la vista. La pertenencia sigue siendo común. El servidor guarda las cuatro claves originales en recipes o museumRecipes y expone la última receta por grupo. Desmontar confirma modelo y claves, valida propiedad y espacio, retira una unidad, devuelve la herencia si procede y marca piezas en recovered. Al rearmar, solo la fracción de piezas nuevas aporta XP. Solo recetas completamente nuevas suman al contador de fabricación. No se reconstruyen recetas de relojes anteriores.
+
+Blender regenera UIDockArt, UICardArt, UIFaceArt y UIWheelArt con art/blender/scripts/ui_atlas.py. UIAssets usa texturas locales con EditableImage, IDs de Config.ICON_IDS como respaldo y acepta opcionalmente PNG individuales aprobados en lugar de cada rbxassetid://0. Sin hojas de sprites ni ImageRectOffset. Las tarjetas usan precios definidos en GameData y los IDs existentes de Config. Verificar precios regionales y permisos del propietario antes de publicar.

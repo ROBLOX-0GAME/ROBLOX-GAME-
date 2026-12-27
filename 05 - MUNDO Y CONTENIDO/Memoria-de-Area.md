@@ -57,3 +57,6 @@
 - 2026-12-26 · [[Backlog]] DEV-028 · Cuenta A · Zadiel y revisión de Jhonn. HouseService identifica la clase y zona de las piezas normales. La guía prioriza las clases pendientes en casas accesibles con existencias. Las piezas antiguas se excluyen de la búsqueda de marcos. Sin cambios de probabilidades ni distribución.
 
 - 2026-12-26 · [[Backlog]] DEV-029 · Cuenta A · Zadiel y revisión de Jhonn. Los dueños navegan con MoveTo y solicitan una ruta si encuentran una barrera. Verificado el paso por puertas para perseguir hasta otra casa. Sin cambios de distribución ni de velocidad.
+
+### UI-010 · 2026-12-26
+Atelier conserva el mundo y deja el HUD a WatchHud. Interiors desplaza el temporizador. Blender incorpora referencias, retratos de MascotasRelojeras e iconos de piezas existentes al atlas de UIAssets. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.

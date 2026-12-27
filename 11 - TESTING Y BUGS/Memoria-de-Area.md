@@ -39,3 +39,6 @@
 - 2026-12-26 · [[Backlog]] DEV-028 · Cuenta A · Zadiel y revisión de Jhonn. 75/75 en PC e iPhone simulado. Se usaron inventarios temporales para ensayar armado, vuelta y venta. Sin transacciones reales. Detalle en [[Plan-de-Pruebas]] DEV-028.
 
 - 2026-12-26 · [[Backlog]] DEV-029 · Cuenta A · Zadiel y revisión de Jhonn. 81/81 tanto en PC como en simulación iPhone. En Play se comprobaron cobertura, cruce entre casas, captura, base y reinicio. Ver [[Plan-de-Pruebas]] DEV-029. Pendiente concurrencia con jugadores reales.
+
+### UI-010 · 2026-12-26
+86 de 86 pruebas en escritorio e iPhone simulado. Perfiles temporales para ruleta, desmontaje y bloqueo de marcha. Ver [[Plan-de-Pruebas]]. Falta QA física con mando y móvil. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.

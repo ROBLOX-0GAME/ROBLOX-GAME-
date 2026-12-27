@@ -35,3 +35,6 @@
 - 2026-12-26 · [[Backlog]] DEV-028 · Cuenta A · Zadiel y revisión de Jhonn. La mesa sugiere el modelo con más clases distintas y ofrece completar marcos respetando los elegidos. Prioriza el mismo modelo y, entre equivalentes, usa la menor rareza. El jugador revisa y confirma. Los precios de venta y las rentas de vitrina reflejan los bonos actuales.
 
 - 2026-12-26 · [[Backlog]] DEV-029 · Cuenta A · Zadiel y revisión de Jhonn. TiempoDeBusqueda muestra alerta de despertar y proximidad del dueño que persigue al jugador. Una segunda casa conserva su cuenta atrás. Los mensajes distinguen captura en la calle, expulsión y botín en riesgo perdido.
+
+### UI-010 · 2026-12-26
+Dock de iconos y ventanas separadas. En táctil de poca altura el dock usa dos columnas para liberar el salto. UIAssets conserva el respaldo de Config. Contratos y regeneración en [[UI-UX]]. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.

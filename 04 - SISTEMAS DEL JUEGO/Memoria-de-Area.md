@@ -50,3 +50,6 @@
 - 2026-12-26 · [[Backlog]] DEV-028 · Cuenta A · Zadiel y revisión de Jhonn. Gameplay calcula sugerencias sin escribir en el perfil. Si faltan clases tras el quinto depósito se mantiene la búsqueda. La guía vuelve a la base con botín durante el tutorial y después con carga o mochila llena, respetando Ajustes. La venta usa el redondeo del lote. No se alteraron recompensas, economía ni validación de acciones.
 
 - 2026-12-26 · [[Backlog]] DEV-029 · Cuenta A · Zadiel y revisión de Jhonn. Pursuit resuelve la prioridad de base, tiempo y distancia antes de permitir la captura. Las paredes físicas de Zonas bloquean la captura. HouseService cancela la persecución al reiniciar y evita que el dueño antiguo alcance al personaje nuevo. Se conserva la economía y la pérdida solo de carga en tránsito.
+
+### UI-010 · 2026-12-26
+Agrupación visual de pilas sin transferencia. El servidor valida desmontaje por receta nueva, capacidad, venta y vitrina. Las piezas reutilizadas no repiten XP y el límite de marcha se aplica solo en la base. Ver [[UI-UX]]. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.
