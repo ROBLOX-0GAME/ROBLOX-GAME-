@@ -44,3 +44,6 @@ Cotizaciones por jugador en tienda y ruleta. El criadero deriva las compras de R
 
 ### DEV-031 · Primera partida · 2026-12-26
 Intro conserva la narración y la escena de Blender. Continuar, Saltar y recogida con F, RB o botón táctil. La pieza se ancla a Aparicion. El HUD suspende la apertura de menús durante la historia. Fuente [[Backlog]], [[Registro-de-Decisiones]] y comprobaciones de Studio. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-032 · Caminadora · 2026-12-26
+El HUD indica zona, requisito, progreso desde el umbral anterior y tiempo a la tasa actual. Parar usa Action con stopTraining e id vacío. El plot permite comparar tiempos antes de mejorar. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

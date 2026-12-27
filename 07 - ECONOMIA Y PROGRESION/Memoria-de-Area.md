@@ -41,3 +41,6 @@
 - 2026-11-20 · DEV-001 (Jhonn, en revisión): cifras iniciales implementadas como propuesta en `game/src/ReplicatedStorage/Shared/Config.luau` y `GameData.luau` (moneda: monedas; 4 relojes de 60 a 1200; 5 mejoras con precio base × crecimiento^nivel; museo +1 a +25 cada 10 s). Propuesta DEC-003, pendiente de aprobación.
 
 **Inicio:** 2026-11-19. **Actualización:** al cerrar una tarea del área.
+
+### DEV-032 · Caminadora · 2026-12-26
+Simulaciones y supuestos en [[Economia-y-Progresion]]. Se conserva DEC-024 y se mantienen precios y balance. Revisión de DEC-023 abierta. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

@@ -1664,7 +1664,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código 410f04e. Studio guardado sin publicación. 96/96 y 48/48 con dos perfiles de prueba, sin simular clientes de red. Ver [[Plan-de-Pruebas]].
 
 ### DEV-032 — Progreso de la caminadora
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-032
 - **Objetivo** Medir la progresión con los valores de main. Mostrar el avance y tiempo de entrenamiento hasta la próxima zona y permitir detenerse desde el HUD. Verificar el cómputo del tiempo por jugador y no cambiar precios ni balance.
+- **Entrega** Código 21e481c. 100/100 PC y móvil simulado. Ver [[Plan-de-Pruebas]] y [[Economia-y-Progresion]].

@@ -648,3 +648,10 @@ Studio 84500108687089. Play de escritorio y simulación iPhone 17 Pro con 96 pru
 - En el servidor de Play se copió un hueco de cada casa y dos perfiles en memoria solicitaron su mismo objeto en orden. El primer ensayo con velocidad 1e12 dio 40/48 por los límites de las dos últimas zonas. Con 1e14 se obtuvo una sola entrega y ninguna copia en 48/48 casas, tanto en escritorio como con emulación móvil. Los objetos originales se conservaron.
 - Durante una avería simulada se contaron 240 piezas de reloj y 48 antiguas antes y después de resetAll. Ninguna entrega con la referencia antigua ni durante el cierre. Al desactivar la avería quedaron 240 y 0. La prueba no simula la latencia de dos clientes conectados.
 - Pendiente repetir desde dos cuentas reales con latencia de red, temporizadores visibles y reconexión.
+
+### DEV-032 · Caminadora · 2026-12-26
+Studio 84500108687089 guardado sin publicar tras verificar seis fuentes y restaurar el simulador. 100/100 en escritorio e iPhone 17 Pro simulado. 209 dependencias comprobadas. Permanece el aviso de PlayerModule dinámico en Intro.
+- Training.spec verifica sesiones breves, cálculo de la primera puerta y mejora, mascotas y pases sin acumulación, doce zonas y tope.
+- TrainingService con personaje y perfil en memoria. Detener a los 350 ms no otorgó entrenamiento. Reiniciar durante 1,25 s otorgó un único intervalo. Al simular distancia excesiva se detuvo sin otro pago.
+- HUD de prueba con velocidad 98. Se mostraron 92% del tramo 75–100, tasa 0,5 y cuatro segundos restantes. En ambos tamaños Parar dio la solicitud stopTraining y cerró el panel con la respuesta simulada. No se usó el perfil de la cuenta para entrenar.
+- Comparación en memoria de niveles, coste de mejoras y pases en [[Economia-y-Progresion]]. No hubo compras reales.

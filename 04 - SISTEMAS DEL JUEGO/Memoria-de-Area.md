@@ -59,3 +59,6 @@ El servidor consulta PolicyService, distingue saldo pagado y ganado y serializa 
 
 ### QA-002 · Botín compartido · 2026-12-26
 LootClaim valida una vez el objeto del mueble, altura y zona abierta. Si dos visitantes cumplen el tiempo se prioriza la entrada más antigua con desempate estable. Los temporizadores son independientes. Fuente [[Plan-de-Pruebas]], QA-002. Zadiel, Cuenta A. Revisión de Jhonn.
+
+### DEV-032 · Caminadora · 2026-12-26
+TrainingService mide intervalos completos desde el comienzo de cada sesión. Recomprueba personaje y distancia antes de aplicar el progreso. El servidor detiene solo al solicitante. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

@@ -35,3 +35,6 @@ Conciliados Dashboard, Estado-del-Proyecto y los cuatro cierres documentales DOC
 
 ### QA-002 · Botín compartido · 2026-12-26
 Dashboard y Estado-del-Proyecto actualizados tras verificar 96 pruebas y la renovación de piezas del Cronómetro. Fuente [[Plan-de-Pruebas]], QA-002. Zadiel, Cuenta A. Revisión de Jhonn.
+
+### DEV-032 · Caminadora · 2026-12-26
+Tablero y métricas actualizados tras las pruebas de entrenamiento. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.

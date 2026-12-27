@@ -51,3 +51,6 @@
 
 ### QA-002 · Botín compartido · 2026-12-26
 Pruebas 96/96 y reparto único de 48/48 objetos con dobles de servidor. Falta la prueba en red. Fuente [[Plan-de-Pruebas]], QA-002. Zadiel, Cuenta A. Revisión de Jhonn.
+
+### DEV-032 · Caminadora · 2026-12-26
+100/100 en ambas configuraciones de Studio. Contabilidad de intervalos y HUD con datos temporales. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
