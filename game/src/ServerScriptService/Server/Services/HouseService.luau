@@ -101,13 +101,8 @@ local function getRoot(player)
 	return character and character:FindFirstChild("HumanoidRootPart")
 end
 
-local function isInside(house, position)
-	return position.X >= house.min.X
-		and position.X <= house.max.X
-		and position.Z >= house.min.Z
-		and position.Z <= house.max.Z
-		and position.Y <= house.max.Y
-end
+local LootClaim = require(script.Parent.LootClaim)
+local isInside = LootClaim.inside
 
 local function cancelChase(house)
 	local chase = house.chasing
@@ -186,38 +181,18 @@ local function spawnSpot(house, spot)
 	prompt.RequiresLineOfSight = false
 	prompt.Parent = item
 
-	local taken = false
 	prompt.Triggered:Connect(function(player)
-		if taken or spot.item ~= item then
-			return
-		end
 		local data = DataService.get(player)
 		local root = getRoot(player)
-		if not data or not root or not isInside(house,root.Position) or (root.Position - item.Position).Magnitude > Config.INTERACT_DISTANCE then
-			return
-		end
-		-- Defensa en el servidor: la puerta de velocidad se abre en el cliente.
-		if not PlayerLogic.canEnterZone(data, house.zoneIndex) then
-			Net.notify(
-				player,
-				string.format("Necesitas velocidad %s para robar en %s.", PlayerLogic.formatBig(house.zone.minSpeed), house.zone.name),
-				"error"
-			)
-			return
-		end
-		local ok, message
-		if isPiece then
-			ok, message = PlayerLogic.stealPiece(data, key, random:NextNumber(), house.zone.lootCoins)
-		else
-			ok, message = PlayerLogic.stealPart(data, partId, random:NextNumber(), house.zone.lootCoins)
-		end
+		local humanoid = root and root.Parent:FindFirstChildOfClass("Humanoid")
+		if not data or not humanoid or humanoid.Health <= 0 then return end
+		local ok, message = LootClaim.take(house, spot, item, data, root.Position,
+			workspace:GetAttribute("RaceOpen") == true, random:NextNumber())
 		if not ok then
-			Net.notify(player, message, "error")
+			if message then Net.notify(player, message, "error") end
 			return
 		end
-		taken = true
 		item:Destroy()
-		spot.item = nil
 		Net.notify(player, message, "ok")
 		Net.sound(player, "robar")
 		DataService.replicate(player)
@@ -240,6 +215,7 @@ local function spawnSpot(house, spot)
 	else
 		AssetLibrary.dress(item, AssetLibrary.PART_ASSETS[partId]) -- arte (DEV-014)
 	end
+	spot.key = key or partId
 	spot.item = item
 
 	-- DEC-029: aviso a todo el servidor si la pieza es Mítica o superior
@@ -530,13 +506,9 @@ local function tick()
 				player:SetAttribute("HouseWakeAt",workspace:GetServerTimeNow()+Config.OWNER_WAKE_SECONDS)
 			end
 		end
-		if not house.chasing then
-			for player, enteredAt in house.visitors do
-				if now - enteredAt >= Config.OWNER_WAKE_SECONDS then
-					startChase(house,player)
-					break
-				end
-			end
+		if not house.chasing and workspace:GetAttribute("RaceOpen") == true then
+			local player = LootClaim.nextVisitor(house.visitors, now)
+			if player then startChase(house, player) end
 		end
 	end
 
