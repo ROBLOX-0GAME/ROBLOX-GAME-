@@ -423,237 +423,7 @@ end
 -- Contenido de cada menú
 -- ---------------------------------------------------------------------------
 
--- Mesa de armado (DEC-028): 4 marcos verdes en orden caja → calibre → esfera →
--- manecillas. La pieza de otro reloj se puede poner, pero resta rareza y valor.
-local render -- se define más abajo (redibuja el menú abierto)
-local bench = { target = nil, slots = {}, sort = "watch" }
-
-local SORT_MODES = {
-	{ id = "watch", text = "Por reloj" },
-	{ id = "up", text = "Rareza ↑" },
-	{ id = "down", text = "Rareza ↓" },
-}
-
--- Piezas libres: las de la mochila menos las que ya están en los marcos.
-local function freePieces()
-	local free = table.clone(state.pieces or {})
-	for _, key in bench.slots do
-		if free[key] then
-			free[key] -= 1
-		end
-	end
-	return free
-end
-
-local function renderWorkshop()
-	bench.target = bench.target or Gameplay.suggestTarget(state)
-	local targetId = GameData.WatchOrder[bench.target]
-	local target = GameData.Watches[targetId]
-	-- Si una pieza de un marco ya no está en la mochila, se vacían los marcos
-	local check = table.clone(state.pieces or {})
-	for _, key in bench.slots do
-		if not check[key] or check[key] < 1 then
-			bench.slots = {}
-			break
-		end
-		check[key] -= 1
-	end
-
-	addHeader(string.format("Mesa de armado · piezas en la mochila %d/%d", state.partCount, state.capacity))
-	addRow(string.format(
-		"Reloj elegido: <b>%s</b>  <font color=\"#aaaab9\">(%s · calibre %s)</font>",
-		target.name,
-		target.zone and ("exclusivo de la zona " .. target.zone) or "general",
-		target.caliber
-	), {
-		{
-			text = "◀ Anterior",
-			onActivated = function()
-				bench.target = (bench.target - 2) % #GameData.WatchOrder + 1
-				bench.slots = {}
-				render(true)
-			end,
-		},
-		{
-			text = "Siguiente ▶",
-			onActivated = function()
-				bench.target = bench.target % #GameData.WatchOrder + 1
-				bench.slots = {}
-				render(true)
-			end,
-		},
-	})
-
-	if #bench.slots < #GameData.PieceClasses then
-		local prepared,missing = Gameplay.prepare(state.pieces,targetId,bench.slots)
-		if prepared then
-			local preview = PlayerLogic.assemblePreview(targetId,prepared)
-			if preview then
-				local hint = preview.perfect and "Juego perfecto" or (preview.foreign == 1 and "1 pieza de otro modelo" or string.format("%d piezas de otro modelo",preview.foreign))
-				addRow(hint .. " · Revisa la selección antes de armar.", {{
-					text = "Completar marcos",
-					onActivated = function()
-						bench.slots = prepared
-						render(true)
-						task.defer(function()
-							if openPanelId == "workshop" and bench.slots == prepared then
-								panelList.CanvasPosition = Vector2.new(0,math.max(0,panelList.AbsoluteCanvasSize.Y-panelList.AbsoluteWindowSize.Y))
-							end
-						end)
-					end,
-				}})
-			end
-		else
-			addRow("Te falta: " .. table.concat(missing,", "))
-		end
-	end
-
-	-- Los 4 marcos verdes, en orden
-	local nextSlot = #bench.slots + 1
-	for slot, class in GameData.PieceClasses do
-		local key = bench.slots[slot]
-		local text
-		if key then
-			local info = PlayerLogic.pieceInfo(key)
-			local foreign = info.watchId ~= targetId
-			text = string.format(
-				"<b>%d · %s</b>: %s (%s)%s",
-				slot,
-				class.name,
-				info.name,
-				rarityTag(info.rarityName),
-				foreign and '  <font color="#F2C14E">⚠ de otro reloj: −1 rareza y −25%</font>' or "  ✔"
-			)
-		elseif slot == nextSlot then
-			text = string.format("<b>%d · %s</b>: elige abajo una pieza ▼", slot, class.name)
-		else
-			text = string.format('<font color="#aaaab9">%d · %s: vacío</font>', slot, class.name)
-		end
-		local buttons = nil
-		if key and slot == #bench.slots then
-			buttons = {
-				{
-					text = "Quitar",
-					onActivated = function()
-						bench.slots[slot] = nil
-						render(true)
-					end,
-				},
-			}
-		end
-		local row = addRow(text, buttons)
-		local frameColor = Color3.fromRGB(76, 175, 106) -- verde
-		if key and PlayerLogic.pieceInfo(key).watchId ~= targetId then
-			frameColor = Color3.fromRGB(242, 193, 78) -- amarillo: pieza ajena
-		end
-		new("UIStroke", {
-			Color = frameColor,
-			Thickness = (slot == nextSlot) and 4 or 2,
-			Transparency = (key or slot == nextSlot) and 0 or 0.6,
-			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-		}).Parent = row
-	end
-
-	-- Vista previa y botón de armar
-	if #bench.slots == #GameData.PieceClasses then
-		local info = PlayerLogic.assemblePreview(targetId, bench.slots)
-		if info then
-			addRow(string.format(
-				"Resultado: <b>%s</b> · %s · vende %s · exhibido +%s/min · suerte +%.2f%%%s",
-				info.name,
-				rarityTag(info.rarityName),
-				formatNumber(Gameplay.saleQuote(info.sell,1,state.coinMultiplier)),
-				PlayerLogic.formatBig(PlayerLogic.watchIncomePerMinute(info.key) * state.coinMultiplier),
-				info.luck * 100,
-				info.perfect and "  <b>✦ ¡Reloj perfecto!</b>" or ""
-			), {
-				{
-					text = "ARMAR RELOJ",
-					enabled = not target.needsLegacy or (state.parts.legacy or 0) > 0,
-					onActivated = function()
-						local result = request("craft", tostring(bench.target) .. ":" .. table.concat(bench.slots, ","))
-						if result and result.ok then
-							bench.slots = {}
-							bench.target = nil
-							render(true)
-						end
-					end,
-				},
-				{
-					text = "Vaciar",
-					onActivated = function()
-						bench.slots = {}
-						render(true)
-					end,
-				},
-			})
-			if target.needsLegacy then
-				addRow("El Reloj del Legado usa además tu pieza del legado.")
-			end
-		end
-		return
-	end
-
-	-- Bandeja: piezas de la clase del siguiente marco
-	local class = GameData.PieceClasses[nextSlot]
-	local sortButtons = {}
-	for _, mode in SORT_MODES do
-		table.insert(sortButtons, {
-			text = mode.text,
-			enabled = bench.sort ~= mode.id,
-			onActivated = function()
-				bench.sort = mode.id
-				render(true)
-			end,
-		})
-	end
-	addHeader(string.format("Tus piezas: %s", class.name))
-	addRow("Ordenar:", sortButtons)
-	local list = {}
-	for key, amount in freePieces() do
-		local info = PlayerLogic.pieceInfo(key)
-		if info and amount > 0 and info.classIndex == nextSlot then
-			table.insert(list, { key = key, amount = amount, info = info })
-		end
-	end
-	table.sort(list, function(a, b)
-		if bench.sort == "up" then
-			return a.info.rarity < b.info.rarity
-		elseif bench.sort == "down" then
-			return a.info.rarity > b.info.rarity
-		end
-		-- Por reloj: primero las del reloj elegido, luego agrupadas por reloj
-		local aMine, bMine = a.info.watchId == targetId, b.info.watchId == targetId
-		if aMine ~= bMine then
-			return aMine
-		end
-		if a.info.watchId ~= b.info.watchId then
-			return (GameData.WatchIndex[a.info.watchId] or 0) < (GameData.WatchIndex[b.info.watchId] or 0)
-		end
-		return a.info.rarity > b.info.rarity
-	end)
-	if #list == 0 then
-		addRow(string.format("No tienes %s libres. Roba más piezas en las casas.", string.lower(class.name)))
-	end
-	for _, entry in list do
-		local mine = entry.info.watchId == targetId
-		addRow(string.format(
-			"%s %s × %d  %s",
-			mine and "✔" or "⚠",
-			entry.info.name,
-			entry.amount,
-			rarityTag(entry.info.rarityName)
-		), {
-			{
-				text = mine and "Poner" or "Poner (ajena)",
-				onActivated = function()
-					table.insert(bench.slots, entry.key)
-					render(true)
-				end,
-			},
-		})
-	end
-end
+local render
 
 -- El servidor sigue comprobando existencias, distancia y precio al vender.
 local function saleRow(name,owned,price,action,key)
@@ -1279,7 +1049,6 @@ local function bossKey()
 end
 
 local RENDERERS = {
-	workshop = renderWorkshop,
 	shop = renderShop,
 	plot = function()
 		if comparison and (state.museumCount<state.museumSlots or
@@ -1349,7 +1118,7 @@ function Ui.openPanel(panelId,focus)
 	if not state or not (view or RENDERERS[panelId]) then return end
 	local previous=views[openPanelId]
 	if previous and previous.reset then previous:reset() end
-	if panelId=="workshop" and #bench.slots==0 then bench.target=Gameplay.suggestTarget(state) end
+	if panelId=="workshop" then view:prepare(state) end
 	comparison=nil
 	plotTab=1
 	openPanelId=panelId
@@ -1624,6 +1393,7 @@ local function buildHud()
 		Ui.closePanel()
 		updateGuide()
 	end
+	views.workshop=require(script.Parent.WorkshopModal).new(ctx)
 	views.routes=require(script.Parent.RoutesModal).new(ctx)
 	views.spin=require(script.Parent.DailyWheelModal).new(ctx)
 	views.robux=require(script.Parent.RobuxShopModal).new(ctx)
