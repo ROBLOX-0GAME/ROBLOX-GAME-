@@ -184,6 +184,20 @@ Otras 60 ejecuciones con las semillas 1 a 15, Gato Engranaje, cuatro vitrinas y 
 
 **Propuesta para Zadiel y Jhonn.** Medir primero la frecuencia real de depósito y el tiempo entre mejoras de los niveles 27 a 30. El plazo estimado cambia mucho al cruzar un nivel de caminadora. Antes de alterar tasas o premios, contrastar el supuesto de 20 segundos por objeto con partidas reales en las zonas largas. Se conservan todas las cifras actuales.
 
+### DEV-034 · Tiempo de viaje al primer par de casas
+
+Medición del 26 de diciembre de 2026 en Studio. Cinco humanoides de prueba controlados por el servidor recorrieron en paralelo el carril desde Z = 20 hasta la altura de la primera puerta y regresaron a la base. Cada uno usó la velocidad física que corresponde al mínimo de su zona, con las barreras de velocidad excluidas para esos modelos. Una muestra por zona. El selector añade 35 studs laterales por sentido y redondea hacia arriba. Las dos últimas columnas dividen el viaje estimado entre las piezas transportadas.
+
+| Zona | Velocidad física | Ida medida (s) | Viaje medido (s) | Con acceso lateral (s) | s/pieza con 1 | s/pieza con 3 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 31,7 | 1,43 | 2,93 | 6 | 6 | 2 |
+| 6 | 94,3 | 14,73 | 29,64 | 31 | 31 | 10,3 |
+| 10 | 131,7 | 40,20 | 80,65 | 81 | 81 | 27 |
+| 11 | 140,9 | 51,39 | 103,06 | 104 | 104 | 34,7 |
+| 12 | 150 | 65,77 | 131,83 | 132 | 132 | 44 |
+
+El supuesto de 20 segundos por pieza de DEV-033 es optimista para los viajes completos de las últimas zonas, incluso llevando tres piezas. En la zona 12, diez viajes con tres piezas sumarían unos 22 minutos de desplazamiento frente a los 10 minutos presupuestados para 30 piezas. Faltan búsqueda, trayectos dentro de casas, persecuciones y reinicios que pueden acortar el regreso. No extrapolar a la duración total de una partida. Pendiente contrastar los depósitos reales con dos jugadores antes de proponer cambios de balance.
+
 ## 12. Documentos relacionados
 
 - [[Dashboard]]

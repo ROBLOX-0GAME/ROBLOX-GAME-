@@ -23,8 +23,8 @@ function Routes.new(ctx)
 		local title = K.text(b,zone.name,50,4,184,29,17,K.white,true)
 		local coin = K.image(b,"Coin",48,34,26)
 		local lock = K.image(b,"Bolt",48,34,26)
-		local value = K.text(b,"",77,34,72,26,15,K.gold,true)
-		local eta = K.text(b,"",146,34,93,26,14,K.teal)
+		local value = K.text(b,"",77,34,66,26,15,K.gold,true)
+		local eta = K.text(b,"",152,34,84,26,14,K.teal)
 		cards[i] = {button=b,num=num,title=title,coin=coin,lock=lock,value=value,eta=eta}
 		b.Activated:Connect(function()
 			if b.Active then ctx.chooseRoute(i) end
@@ -49,7 +49,7 @@ function Routes.new(ctx)
 			or s.freeSpace == 0 and s.carriedCount == 0 and "Libera espacio en la mochila"
 			or not ready and "Carga llena · Vuelve a la base"
 			or s.highestZone == 0 and "Entrena para abrir la primera zona"
-			or "Elige una zona para marcar el camino"
+			or "Elige una zona para ver la ruta"
 		for i, c in cards do
 			local zone = D.Zones[i]
 			local unlocked = i <= s.highestZone
@@ -60,9 +60,9 @@ function Routes.new(ctx)
 			c.title.TextColor3 = unlocked and K.white or K.muted
 			c.coin.Visible,c.lock.Visible = unlocked,not unlocked
 			c.value.Text = ctx.fmt(unlocked and math.floor(zone.lootCoins*s.coinMultiplier) or zone.minSpeed)
-			c.eta.Text = unlocked and "~"..Progress.duration(seconds) or "Velocidad"
+			c.eta.Text = unlocked and "~"..Progress.duration(seconds) or "Vel. mín."
 			c.eta.TextColor3 = late and K.gold or unlocked and K.teal or K.muted
-			if ready and late then info.Text = "Tiempo en oro · El cierre puede alcanzarte" end
+			if ready and late then info.Text = "En oro · Posible cierre en ruta" end
 		end
 	end
 	return self
