@@ -17,7 +17,7 @@ local function worker()
 		entry.price = ok and Commerce.quote(info) or nil
 		entry.expires = os.clock() + (entry.price and 300 or 15)
 		entry.loading = false
-		for _, paint in entry.bindings do paint() end
+		for _, updateButton in entry.bindings do updateButton() end
 	end
 	running -= 1
 end

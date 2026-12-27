@@ -34,10 +34,10 @@ function Commerce.reconcile(data)
 	end
 	data.paidCoins = count(data.paidCoins, data.coins)
 	local old = type(data.paidCapsules) == "table" and data.paidCapsules or {}
-	data.paidCapsules = {
-		gold = count(old.gold, data.capsules.gold or 0),
-		cosmic = data.capsules.cosmic or 0,
-	}
+	data.paidCapsules = {}
+	for id, n in data.capsules do
+		data.paidCapsules[id] = id == "cosmic" and n or count(old[id], n)
+	end
 end
 
 function Commerce.freeCapsules(data, id)
@@ -55,22 +55,25 @@ end
 -- Si vuelve el recibo se reintenta el guardado sin volver a conceder el premio.
 local pending = setmetatable({}, {__mode = "k"})
 function Commerce.deliver(data, id, key, logic, save)
-	local job = pending[data]
-	if job and (job.busy or job.id ~= id) then return false end
+	local jobs = pending[data] or {}
+	local job = jobs[id]
+	if job and job.busy then return false end
 	if not job then
 		if logic.hasReceipt(data, id) then return true end
 		if Commerce.productBlock(data, key, true) then return false end
+		if #data.receipts >= Config.MAX_RECEIPTS and jobs[data.receipts[1]] then return false end
 		local ok, message = logic.grantProduct(data, key)
 		if not ok then return false end
 		logic.addReceipt(data, id)
 		job = {id = id, message = message}
-		pending[data] = job
+		jobs[id] = job
+		pending[data] = jobs
 	end
 	job.busy = true
 	local ok, saved = pcall(save)
 	job.busy = false
 	if not ok or saved ~= true then return false end
-	pending[data] = nil
+	jobs[id] = nil
 	return true, job.message
 end
 

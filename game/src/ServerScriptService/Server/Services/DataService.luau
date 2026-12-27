@@ -68,7 +68,7 @@ local function tryLoad(player)
 	return "ok", loaded
 end
 
-local function writeProfile(player, profile, release)
+local function persist(player, profile, release)
 	if not store or not profile.canSave then
 		return false
 	end
@@ -102,6 +102,19 @@ local function writeProfile(player, profile, release)
 		end
 	end
 	return false
+end
+
+-- Un autoguardado anterior no puede terminar después del cierre o de un recibo.
+local function writeProfile(player, profile, release)
+	if release then profile.closing = true end
+	while profile.saving do task.wait() end
+	if profile.released or (profile.closing and not release) then return false end
+	profile.saving = true
+	local ok, saved = pcall(persist, player, profile, release)
+	if release and ok and saved then profile.released = true end
+	profile.saving = false
+	if not ok then warn("[DataService] Error interno de persistencia", saved) end
+	return ok and saved == true
 end
 
 local function setupLeaderstats(player)

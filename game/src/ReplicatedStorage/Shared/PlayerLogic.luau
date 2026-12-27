@@ -1814,7 +1814,16 @@ function PlayerLogic.spinWheel(data, now, roll)
 	end
 	local index = PlayerLogic.rollSpin(roll)
 	local prize = GameData.SpinPrizes[index]
-	local _, message = PlayerLogic.giveReward(data, prize.reward)
+	local reward = prize.reward
+	local before = reward.capsule and (data.capsules[reward.capsule] or 0) or 0
+	local _, message = PlayerLogic.giveReward(data, reward)
+	if not free then
+		if reward.coins then data.paidCoins += reward.coins end
+		if reward.capsule then
+			local id = reward.capsule
+			data.paidCapsules[id] = (data.paidCapsules[id] or 0) + data.capsules[id] - before
+		end
+	end
 	return true, "Ruleta: " .. message, index
 end
 
