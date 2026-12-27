@@ -795,7 +795,21 @@ local function renderPlotUpgrades()
 	end
 end
 
+local Kit = require(script.Parent.Kit)
 local comparison
+local plotTab = 1
+local function plotTabs()
+	local tabBar=Kit.frame(panelList,"Pestañas",0,0,580,52)
+	for index,title in {"Vitrinas","Mejoras"} do
+		local chosen=plotTab==index
+		local tab=Kit.button(tabBar,title,(index-1)*295,1,284,45,chosen and Kit.blue or Kit.card,function()
+			plotTab=index
+			panelList.CanvasPosition=Vector2.zero
+			render(false)
+		end)
+		tab.TextColor3=chosen and Kit.gold or Kit.muted
+	end
+end
 local function compareDisplay(incoming, outgoing)
 	comparison = incoming and {incoming=incoming, outgoing=outgoing} or nil
 	panelList.CanvasPosition=Vector2.zero
@@ -830,22 +844,37 @@ local function renderMuseum()
 				compareDisplay(incoming,candidates[1+(index-1+step)%#candidates])
 			end
 			local room=(state.watches[outgoing] or 0)<Config.MAX_WATCHES_PER_TYPE
-			addRow(string.format("<b>Exhibir</b>  %s\n<b>Retirar %d/%d</b>  %s",PlayerLogic.watchInfo(incoming).name,
-				index,#candidates,PlayerLogic.watchInfo(outgoing).name),#candidates>1 and {
-				{text="Anterior",onActivated=function() move(-1) end},
-				{text="Siguiente",onActivated=function() move(1) end},
-			} or nil)
-			addRow(string.format("<b>%s/min</b>   ·   Total %s/min   ·   Suerte %.2f%% → %.2f%%\n%s",
-				signedIncome(estimate.delta),PlayerLogic.formatBig(estimate.total),state.plotLuck*100,estimate.luck*100,
-				room and "El reloj retirado vuelve a tu mochila." or "No hay espacio para retirar ese modelo."),{
-				{text="Confirmar",enabled=room,onActivated=function()
-					if not comparison or comparison.incoming~=incoming or comparison.outgoing~=outgoing then return end
-					comparison=nil
-					request("swapDisplay",incoming..":"..outgoing)
-					if openPanelId=="plot" then render(false) end
-				end},
-				{text="Cancelar",onActivated=function() compareDisplay(nil) end},
-			})
+			local body=Kit.frame(panelList,"Comparacion",0,0,580,350)
+			body.LayoutOrder=2
+			local function watchCard(x,key,title,edge)
+				local info=PlayerLogic.watchInfo(key)
+				local frame=Kit.frame(body,"Reloj",x,3,281,138,Kit.card,12,edge)
+				Kit.image(frame,"Blueprint",12,10,38)
+				Kit.text(frame,title,58,8,212,39,18,edge,true)
+				Kit.text(frame,info.name,12,54,256,41,18,Kit.white,true).TextWrapped=true
+				local income=PlayerLogic.watchIncomePerMinute(key)*state.coinMultiplier
+				Kit.text(frame,"+"..PlayerLogic.formatBig(income).."/min",12,99,257,31,19,Kit.teal,true)
+			end
+			watchCard(2,outgoing,string.format("Retirar  %d/%d",index,#candidates),Kit.gold)
+			watchCard(295,incoming,"Exhibir",Kit.teal)
+			if #candidates>1 then
+				Kit.button(body,"Anterior",2,151,135,43,Kit.blue,function() move(-1) end)
+				Kit.button(body,"Siguiente",148,151,135,43,Kit.blue,function() move(1) end)
+			end
+			Kit.text(body,signedIncome(estimate.delta).."/min",295,151,281,43,22,
+				estimate.delta>=0 and Kit.teal or Kit.gold)
+			Kit.text(body,string.format("Total %s/min    ·    Suerte %.2f%% → %.2f%%",
+				PlayerLogic.formatBig(estimate.total),state.plotLuck*100,estimate.luck*100),3,203,571,36,19)
+			Kit.text(body,room and "El reloj retirado vuelve a tu mochila." or "No hay espacio para retirar ese modelo.",
+				3,242,571,32,17,Kit.muted)
+			Kit.button(body,"Cancelar",2,289,281,50,Kit.card,function() compareDisplay(nil) end)
+			local confirm=Kit.button(body,"Confirmar",295,289,281,50,Kit.green,function()
+				if not comparison or comparison.incoming~=incoming or comparison.outgoing~=outgoing then return end
+				comparison=nil
+				request("swapDisplay",incoming..":"..outgoing)
+				if openPanelId=="plot" then render(false) end
+			end)
+			Kit.enable(confirm,room)
 			return
 		end
 	end
@@ -1253,8 +1282,10 @@ local RENDERERS = {
 	workshop = renderWorkshop,
 	shop = renderShop,
 	plot = function()
-		renderMuseum()
-		if not comparison then renderPlotUpgrades() end
+		if comparison and (state.museumCount<state.museumSlots or
+			not Gameplay.displayQuote(state,comparison.incoming,comparison.outgoing)) then comparison=nil end
+		if not comparison then plotTabs() end
+		if plotTab==1 then renderMuseum() else renderPlotUpgrades() end
 	end,
 	boss = renderBoss,
 	pets = renderPets,
@@ -1274,7 +1305,7 @@ local function selectFirstButton()
 	local first = nil
 	local bestOrder = math.huge
 	for _, descendant in panelList:GetDescendants() do
-		if descendant:IsA("TextButton") then
+		if descendant:IsA("TextButton") and descendant.Active and descendant.Selectable then
 			local row = descendant.Parent.Parent
 			if row.LayoutOrder < bestOrder then
 				bestOrder = row.LayoutOrder
@@ -1320,6 +1351,7 @@ function Ui.openPanel(panelId,focus)
 	if previous and previous.reset then previous:reset() end
 	if panelId=="workshop" and #bench.slots==0 then bench.target=Gameplay.suggestTarget(state) end
 	comparison=nil
+	plotTab=1
 	openPanelId=panelId
 	if view then
 		view:update(state)
