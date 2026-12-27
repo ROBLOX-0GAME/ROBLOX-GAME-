@@ -1641,3 +1641,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] UI-010
 - **Objetivo** Implementar las siete referencias UI, ruleta de servidor, tienda, mochila agrupada con desmontaje, límite de base y modales adaptables. Validar integración y compatibilidad en Studio sin compras ni publicación.
 - **Entrega** Código hasta ba04e0d, Studio guardado sin publicación, 86/86 pruebas. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
+
+### DEV-030 — Tienda y entregas seguras
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-030
+- **Objetivo** Consultar precios del jugador, validar disponibilidad y restricciones de artículos aleatorios, asegurar la persistencia de entregas y ensayar reintentos sin gastar, publicar ni cambiar el catálogo.
