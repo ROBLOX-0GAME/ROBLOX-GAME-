@@ -56,3 +56,6 @@ Agrupación visual de pilas sin transferencia. El servidor valida desmontaje por
 
 ### DEV-030 · 26 de diciembre de 2026
 El servidor consulta PolicyService, distingue saldo pagado y ganado y serializa las escrituras del perfil. Los recibos solo se confirman después de guardar. El historial conserva el límite vigente de 50 recibos. Revisar el tratamiento conservador de saldos antiguos con recibos. Fuente DEV-030, seguimiento de UI-010. Zadiel, Cuenta A. Revisa Jhonn. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
+
+### QA-002 · Botín compartido · 2026-12-26
+LootClaim valida una vez el objeto del mueble, altura y zona abierta. Si dos visitantes cumplen el tiempo se prioriza la entrada más antigua con desempate estable. Los temporizadores son independientes. Fuente [[Plan-de-Pruebas]], QA-002. Zadiel, Cuenta A. Revisión de Jhonn.

@@ -32,3 +32,6 @@
 
 ### DEV-031 · Primera partida · 2026-12-26
 Conciliados Dashboard, Estado-del-Proyecto y los cuatro cierres documentales DOC-003 a DOC-006 con sus resultados y reservas. Se mantienen pendientes las revisiones de contenido. Fuente [[Backlog]], [[Registro-de-Decisiones]] y comprobaciones de Studio. Zadiel, Cuenta A. Revisa Jhonn.
+
+### QA-002 · Botín compartido · 2026-12-26
+Dashboard y Estado-del-Proyecto actualizados tras verificar 96 pruebas y la renovación de piezas del Cronómetro. Fuente [[Plan-de-Pruebas]], QA-002. Zadiel, Cuenta A. Revisión de Jhonn.

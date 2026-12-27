@@ -1657,7 +1657,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código 2f520e3. Ver [[Plan-de-Pruebas]] y [[Estado-del-Proyecto]].
 
 ### QA-002 — Botín compartido y cierre de zona
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] QA-002
 - **Objetivo** Probar dos perfiles sobre el mismo mueble y los reinicios con piezas del Cronómetro. Evitar entregas tras el cierre, fuera de la casa o con una referencia caducada.
+- **Entrega** Código 410f04e. Studio guardado sin publicación. 96/96 y 48/48 con dos perfiles de prueba, sin simular clientes de red. Ver [[Plan-de-Pruebas]].

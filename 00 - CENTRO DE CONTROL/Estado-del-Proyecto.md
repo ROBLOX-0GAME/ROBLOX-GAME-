@@ -1,10 +1,10 @@
 # 📍 ESTADO DEL PROYECTO — BUILD A WATCH!
 
-> Actualización de DEV-031, 26 de diciembre de 2026. Fuentes [[Backlog]], [[Registro-de-Decisiones]], [[Plan-de-Pruebas]] y el árbol Rojo. Los cierres técnicos mantienen las revisiones humanas indicadas.
+> Actualización de QA-002, 26 de diciembre de 2026. Fuentes [[Backlog]], [[Registro-de-Decisiones]], [[Plan-de-Pruebas]] y el árbol Rojo. Los cierres técnicos mantienen las revisiones humanas indicadas.
 
 ## 1. En una frase
 
-Build a Watch está guardado sin publicar en Studio, con 92 pruebas correctas en escritorio y móvil simulado. La validación con dos cuentas, los dispositivos físicos y las compras reales siguen abiertos.
+Build a Watch está guardado sin publicar en Studio, con 96 pruebas correctas en escritorio y móvil simulado. La validación con dos cuentas, los dispositivos físicos y las compras reales siguen abiertos.
 
 ## 2. Datos clave
 
@@ -12,10 +12,10 @@ Build a Watch está guardado sin publicar en Studio, con 92 pruebas correctas en
 |---|---|
 | Place oficial | **84500108687089** («Reloj creation oficial 1»), universo **10778093657** |
 | Dueño | Jhonn (**Lubu465**); Zadiel (**zadiel799**) colabora en Team Create |
-| Versión guardada | Guardado en Studio el 26 de diciembre tras DEV-031. **Sin publicar** |
+| Versión guardada | Guardado en Studio el 26 de diciembre tras QA-002. **Sin publicar** |
 | Repositorio | `ROBLOX-0GAME/ROBLOX-GAME-` (**público**), rama `main`, flujo directo (DEC-009) |
 | Equipo | Zadiel y Jhonn deciden y revisan todo (DEC-020); Cuenta B sin asignar |
-| Código | `game/src` (62 scripts Luau con Rojo). `default.project.json` apunta a la place oficial |
+| Código | `game/src` (63 scripts Luau con Rojo). `default.project.json` apunta a la place oficial |
 | Arte | `art/` (Blender, Material Maker, Krita, Audacity) + **ForgeGUI** ([[ForgeGUI]], INFRA-009) |
 | Arranque de sesión | `.claude/PROMPT_DE_ARRANQUE.md` (DOC-005, histórico del 23 de diciembre. Ver esta nota para las prioridades actuales) |
 
@@ -36,7 +36,7 @@ Simulador de Roblox de **fabricar relojes de lujo ficticios** (sin marcas ni log
 
 ## 5. Pruebas realizadas
 
-El detalle de cada ensayo y sus límites está en [[Plan-de-Pruebas]]. Se consultaron 23 artículos sin comprar. Se simularon inventarios, recibos, bloqueo de sesión y primer ingreso. No se modificaron permisos. La compilación estática de game/tools/build.py --check comprueba 193 dependencias y avisa de la carga dinámica de PlayerModule en Intro.
+QA-002 confirmó una sola entrega por objeto en copias de las 48 casas con dos perfiles de servidor y comprobó el reinicio del Cronómetro. El detalle de cada ensayo y sus límites está en [[Plan-de-Pruebas]]. Se consultaron 23 artículos sin comprar. Se simularon inventarios, recibos, bloqueo de sesión y primer ingreso. No se modificaron permisos. La compilación estática de game/tools/build.py --check comprueba 199 dependencias y avisa de la carga dinámica de PlayerModule en Intro.
 
 ## 6. Pendientes
 

@@ -640,3 +640,11 @@ Studio 84500108687089, guardado sin publicar. Escritorio e iPhone 17 Pro simulad
 - En Play, una copia del módulo Intro recibió un perfil nuevo en memoria y una función de recogida local con PlayerLogic.claimLegacy. Sin modificar el inventario de la cuenta. Se verificaron las cuatro frases, la vista PlazaLegado, restauración de cámara, HUD y avisos, recogida con F y repetición sin nueva entrega. La pieza quedó a seis unidades del punto de aparición aunque el personaje inicial de prueba estaba en su parcela.
 - En móvil simulado se comprobó la presentación, Saltar y el botón táctil. Una pulsación de 100 ms no entregó pieza. Una de 850 ms entregó una, restauró controles y retiró el objeto. También se probó el salto por teclado.
 - Este ensayo cubre la presentación de R-005. Sigue pendiente una cuenta nueva real con reconexión y la comprobación física del mando. El guion, la caja y el NPC siguen sujetos a revisión. No se cambiaron las reglas de recompensa.
+
+### QA-002 · Botín compartido · 2026-12-26
+Studio 84500108687089. Play de escritorio y simulación iPhone 17 Pro con 96 pruebas correctas, 0 fallidas. Tres fuentes verificadas. Guardado sin publicar y simulador devuelto al modo de escritorio. Validación estática de 199 dependencias. Aviso previo en Intro.luau por el PlayerModule dinámico.
+
+- Loot.spec comprueba competencia por una pieza común y una antigua, mochila llena, reinicio, velocidad de zona, altura, distancia, cierre y orden de visitantes. El personaje nuevo con 75 de velocidad no entra en la primera zona, que requiere 100. Se entrenaron los perfiles de los ensayos válidos.
+- En el servidor de Play se copió un hueco de cada casa y dos perfiles en memoria solicitaron su mismo objeto en orden. El primer ensayo con velocidad 1e12 dio 40/48 por los límites de las dos últimas zonas. Con 1e14 se obtuvo una sola entrega y ninguna copia en 48/48 casas, tanto en escritorio como con emulación móvil. Los objetos originales se conservaron.
+- Durante una avería simulada se contaron 240 piezas de reloj y 48 antiguas antes y después de resetAll. Ninguna entrega con la referencia antigua ni durante el cierre. Al desactivar la avería quedaron 240 y 0. La prueba no simula la latencia de dos clientes conectados.
+- Pendiente repetir desde dos cuentas reales con latencia de red, temporizadores visibles y reconexión.
