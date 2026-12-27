@@ -45,3 +45,7 @@ Se actualizan las cifras de prueba y el enlace a la simulación de progresión. 
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 Studio guardado sin publicar. Selector de rutas integrado, 108/108 en PC y móvil simulado. Mediciones en [[Economia-y-Progresion]] y alcance en [[Plan-de-Pruebas]]. Revisión humana pendiente.
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+DEV-035 guardada en Studio y verificada en [[Plan-de-Pruebas]]. Sin compras, permisos ni publicación.

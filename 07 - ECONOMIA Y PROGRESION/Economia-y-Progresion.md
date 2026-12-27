@@ -198,6 +198,10 @@ Medición del 26 de diciembre de 2026 en Studio. Cinco humanoides de prueba cont
 
 El supuesto de 20 segundos por pieza de DEV-033 es optimista para los viajes completos de las últimas zonas, incluso llevando tres piezas. En la zona 12, diez viajes con tres piezas sumarían unos 22 minutos de desplazamiento frente a los 10 minutos presupuestados para 30 piezas. Faltan búsqueda, trayectos dentro de casas, persecuciones y reinicios que pueden acortar el regreso. No extrapolar a la duración total de una partida. Pendiente contrastar los depósitos reales con dos jugadores antes de proponer cambios de balance.
 
+### DEV-035 · Medición en partida
+
+Carga → Mis viajes muestra las últimas cinco entregas locales de la sesión. El servidor mide la salida y el depósito con el ciclo de HouseService de 0,2 s. La media suma los segundos de viajes sin cierre y divide entre las piezas de esos viajes. Los viajes vacíos y el tiempo entre salidas quedan fuera. Es una medida del viaje con entrega, no del ritmo total de progresión. Las muestras de [[Plan-de-Pruebas]] son sintéticas. Para revisar balance, comparar viajes de jugadores en la misma zona y registrar por separado fallos y tiempo en la base.
+
 ## 12. Documentos relacionados
 
 - [[Dashboard]]

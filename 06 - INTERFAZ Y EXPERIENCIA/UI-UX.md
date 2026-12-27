@@ -238,3 +238,7 @@ Referencias de Roblox [precios regionales](https://create.roblox.com/docs/produc
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 Carga abre las doce rutas con toque, G o L3. Cada tarjeta muestra monedas estimadas por pieza y tiempo desde la base hasta la primera fila y vuelta, o la velocidad mínima para acceder. El oro avisa si el cierre podría alcanzarte. Con la mochila o carga llena la guía indica la salida y el regreso. Quitar ruta restaura el objetivo habitual. La preferencia de guía y el legado tienen prioridad. El destino elegido dura solo en el cliente. Ver [[Plan-de-Pruebas]].
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+La brújula del objetivo gira con la cámara. En persecución señala la puerta y la base solo para el objetivo del dueño. Carga → Mis viajes muestra las últimas cinco entregas de la sesión, zona o mezcla, piezas, monedas y tiempo. Media por pieza ponderada sin regresos por cierre. No persiste ni concede premios.

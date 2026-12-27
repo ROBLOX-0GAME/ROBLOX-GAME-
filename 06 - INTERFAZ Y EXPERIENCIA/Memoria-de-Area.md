@@ -54,3 +54,7 @@ Pestañas Vitrinas y Mejoras. Con todas las vitrinas ocupadas se compara primero
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 RoutesModal y WatchHud usan el arte de UI-010. Carga abre las doce rutas con toque, G o L3. Cada tarjeta muestra monedas estimadas por pieza y tiempo desde la base hasta la primera fila y vuelta, o la velocidad mínima para acceder. El oro avisa si el cierre podría alcanzarte. Con la mochila o carga llena la guía indica la salida y el regreso. Quitar ruta restaura el objetivo habitual. La preferencia de guía y el legado tienen prioridad. Fuente [[UI-UX]]. Pendiente revisión de Jhonn y validación de mando físico.
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+Arte de Blender en BrujulaRuta.blend, route_compass.py y UICompassArt. Referencia ui6.jpeg. La búsqueda gratuita en ForgeGUI no devolvió una brújula. Flecha alternativa si falla EditableImage. Ver [[UI-UX]].

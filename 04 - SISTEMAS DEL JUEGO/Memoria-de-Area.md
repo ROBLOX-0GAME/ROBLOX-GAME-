@@ -69,3 +69,7 @@ Action admite swapDisplay con el par de claves entrante:saliente en el plot prop
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 RoutePlan comparte medidas con WorldService y HouseService. Ui usa la vista existente, los atributos RaceOpen y RaceCloseAt de Workspace y ZonaPieza y ClasePieza del objeto. Sin nuevos remotos, cambios de perfil ni recompensas. Ver [[Plan-de-Pruebas]].
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+HouseService cronometra desde el primer muestreo fuera de la base hasta depositLoot. Announce con kind trip usa FireClient al titular. TripLog no toca el perfil. Duenos.Objetivo determina la prioridad de la guía. Ver [[UI-UX]].

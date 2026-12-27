@@ -668,3 +668,10 @@ Studio 84500108687089 guardado sin publicar tras verificar seis fuentes y restau
 - PC con G, zona 3, apertura desde Carga y Quitar ruta. Móvil desde Carga, zona 4 bloqueada y zona 2 seleccionada. La cuadrícula completa cabe en horizontal. Simulación local de RaceCloseAt a dos segundos y RaceOpen desactivado y reactivado. El aviso apareció y la selección se bloqueó solo durante el cierre. Simulador restaurado a default.
 - Con vista y personaje de prueba locales se verificaron guía a zona 12 desde Z=100, pieza dentro de casa, carga llena hacia la salida en X=29 y Z=65, retorno al objetivo habitual y desactivación de guía. Las 48 puertas coincidieron con las filas del plan. Ver tiempos de cinco recorridos en [[Economia-y-Progresion]].
 - 69 scripts, 227 referencias verificadas. Sigue el aviso conocido de PlayerModule dinámico en Intro. Siete fuentes contrastadas en Studio. Faltan mando, móvil físico y depósitos con dos clientes.
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+113/113 pruebas en PC e iPhone 17 Pro simulado. 72 scripts, 234 dependencias con la advertencia conocida de Intro. Nueve fuentes contrastadas y Studio guardado sin publicar. Simulador restaurado.
+- Copia de HouseService en Play, perfil y raíz temporales, seis depósitos con tiempos de ensayo, tres piezas por entrega. 18 piezas, 4200 monedas y cinco entradas visibles, media de 20 s/pieza. Se usó el RemoteEvent existente tras detectar que volver a requerir Net desde la consola duplicaba los remotos en el ensayo. En móvil se añadió un retorno por cierre simulado, media de 22,5 s/pieza en las cuatro restantes. Sin datos de perfiles reales.
+- Cambio de cámara de 90° en cuatro direcciones. Vista de prueba dentro de la casa, dueño dirigido primero a otro usuario y después al local. La guía cambió de pieza a salida y de calle a base. Reanudó la pieza al retirar al perseguidor. Se apagó al desactivar guía.
+- Los 30 archivos coinciden con sus hashes. No hay carpetas autorizadas para importación. Quedan dos clientes reales y rendimiento físico.

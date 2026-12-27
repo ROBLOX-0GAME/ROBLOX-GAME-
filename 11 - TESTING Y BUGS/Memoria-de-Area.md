@@ -61,3 +61,7 @@ Pruebas 96/96 y reparto único de 48/48 objetos con dobles de servidor. Falta la
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 108/108 en escritorio e iPhone simulado. Recorridos, cierre y puertas en [[Plan-de-Pruebas]]. Falta contraste en dispositivos físicos y con dos jugadores.
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+113/113 en escritorio y móvil simulado. Ver [[Plan-de-Pruebas]] para historial, cierre y persecución.

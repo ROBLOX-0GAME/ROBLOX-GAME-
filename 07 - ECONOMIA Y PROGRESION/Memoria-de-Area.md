@@ -51,3 +51,7 @@ Simulaciones y supuestos en [[Economia-y-Progresion]]. Se conserva DEC-024 y se 
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 El viaje recto de zona 12 tomó 131,83 s. Con tres piezas, el viaje estimado hasta la puerta equivale a 44 s por pieza sin búsqueda. Ver alcance y límites en [[Economia-y-Progresion]]. Se mantiene el balance hasta revisión humana.
+
+### DEV-035 · Brújula y resumen de viajes · 2026-12-26
+
+Media por pieza disponible en Mis viajes, pendiente medir con jugadores reales. Alcance en [[Economia-y-Progresion]].
