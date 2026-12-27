@@ -234,3 +234,7 @@ MarketPrices consulta GetProductInfoAsync desde el cliente al abrir la tienda o 
 El evento State incluye randomAllowed, canPurchase, earnedCoins y paidCapsules. El atributo PaidRandomAllowed del jugador solo se activa con respuesta expresa de PolicyService en el servidor. Ante restricciones o ausencia de respuesta se conservan los giros gratuitos, las cápsulas ganadas y el saldo ganado para el criadero. No se permite gastar saldo de pago en artículos aleatorios. Los perfiles antiguos con recibos y sin procedencia conservan sus saldos completos. Por precaución se trata el saldo anterior como de pago para esa comprobación. Revisar este criterio con Jhonn antes de publicar.
 
 Referencias de Roblox [precios regionales](https://create.roblox.com/docs/production/monetization/regional-pricing) y [artículos aleatorios](https://create.roblox.com/docs/production/monetization/virtual-items).
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+Carga abre las doce rutas con toque, G o L3. Cada tarjeta muestra monedas estimadas por pieza y tiempo desde la base hasta la primera fila y vuelta, o la velocidad mínima para acceder. El oro avisa si el cierre podría alcanzarte. Con la mochila o carga llena la guía indica la salida y el regreso. Quitar ruta restaura el objetivo habitual. La preferencia de guía y el legado tienen prioridad. El destino elegido dura solo en el cliente. Ver [[Plan-de-Pruebas]].

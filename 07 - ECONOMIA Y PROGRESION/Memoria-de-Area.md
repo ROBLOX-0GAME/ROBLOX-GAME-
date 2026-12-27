@@ -47,3 +47,7 @@ Simulaciones y supuestos en [[Economia-y-Progresion]]. Se conserva DEC-024 y se 
 
 ### DEV-033 · Vitrinas y progresión · 2026-12-26
 180 simulaciones en memoria de ventas, exposición, entrenamiento y compañeros. Los ingresos permiten adelantar mejoras durante el entrenamiento. Ver [[Economia-y-Progresion]]. Balance sin cambios. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+El viaje recto de zona 12 tomó 131,83 s. Con tres piezas, el viaje estimado hasta la puerta equivale a 44 s por pieza sin búsqueda. Ver alcance y límites en [[Economia-y-Progresion]]. Se mantiene el balance hasta revisión humana.

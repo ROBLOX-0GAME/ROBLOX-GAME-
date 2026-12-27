@@ -661,3 +661,10 @@ Studio 84500108687089 guardado sin publicar tras verificar seis fuentes y restau
 - Museum.spec cubre cotización con bonos, fracciones de ingreso, recetas de ambas piezas, estado obsoleto, capacidad y longitud de los pares de claves del catálogo.
 - En una copia temporal de Ui se utilizaron datos locales y un sustituto de Action que ejecutó PlayerLogic.swapDisplay. Con cuatro vitrinas ocupadas, se recorrieron dos opciones de retirada. Se comprobó que cancelar no emitía una acción y que confirmar movía una unidad en cada dirección. Prueba de pestañas en móvil. Sin modificar el perfil real. Falta prueba de red con dos cuentas.
 - 180 simulaciones económicas en memoria. El método, supuestos y resultados están en [[Economia-y-Progresion]].
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+- Studio 84500108687089, guardado sin publicar. 108/108 tanto en PC como en iPhone 17 Pro simulado. Cuatro pruebas nuevas en Routes.spec. El primer ensayo mostró que redondear dos veces ocultaba diferencias inferiores a un segundo. Ahora se conserva precisión hasta presentar la duración.
+- PC con G, zona 3, apertura desde Carga y Quitar ruta. Móvil desde Carga, zona 4 bloqueada y zona 2 seleccionada. La cuadrícula completa cabe en horizontal. Simulación local de RaceCloseAt a dos segundos y RaceOpen desactivado y reactivado. El aviso apareció y la selección se bloqueó solo durante el cierre. Simulador restaurado a default.
+- Con vista y personaje de prueba locales se verificaron guía a zona 12 desde Z=100, pieza dentro de casa, carga llena hacia la salida en X=29 y Z=65, retorno al objetivo habitual y desactivación de guía. Las 48 puertas coincidieron con las filas del plan. Ver tiempos de cinco recorridos en [[Economia-y-Progresion]].
+- 69 scripts, 227 referencias verificadas. Sigue el aviso conocido de PlayerModule dinámico en Intro. Siete fuentes contrastadas en Studio. Faltan mando, móvil físico y depósitos con dos clientes.

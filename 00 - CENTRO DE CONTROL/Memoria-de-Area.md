@@ -41,3 +41,7 @@ Tablero y métricas actualizados tras las pruebas de entrenamiento. Fuente [[Bac
 
 ### DEV-033 · Vitrinas y progresión · 2026-12-26
 Se actualizan las cifras de prueba y el enlace a la simulación de progresión. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+Studio guardado sin publicar. Selector de rutas integrado, 108/108 en PC y móvil simulado. Mediciones en [[Economia-y-Progresion]] y alcance en [[Plan-de-Pruebas]]. Revisión humana pendiente.

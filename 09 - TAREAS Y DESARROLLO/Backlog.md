@@ -1678,7 +1678,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código 9873574. 104/104 PC y móvil simulado. Véanse [[Plan-de-Pruebas]] y [[Economia-y-Progresion]].
 
 ### DEV-034 — Rutas de botín y vuelta a la base
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-034
 - **Objetivo** Medir los recorridos hasta las casas y facilitar la elección y el retorno desde las doce zonas. Mantener acceso, recompensas y tutorial. Verificar en Studio sin publicar.
+- **Entrega** Código hasta b3c678e. Selector de doce zonas, guía de retorno y mediciones en [[Economia-y-Progresion]]. Studio guardado sin publicar. 108/108 en PC e iPhone simulado, ver [[Plan-de-Pruebas]].

@@ -50,3 +50,7 @@ El HUD indica zona, requisito, progreso desde el umbral anterior y tiempo a la t
 
 ### DEV-033 · Vitrinas y progresión · 2026-12-26
 Pestañas Vitrinas y Mejoras. Con todas las vitrinas ocupadas se compara primero con el reloj de menor ingreso. Anterior y Siguiente cambian el candidato. Se muestran ingreso por minuto y suerte proyectada. La tienda también indica la tasa de vitrina. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+RoutesModal y WatchHud usan el arte de UI-010. Carga abre las doce rutas con toque, G o L3. Cada tarjeta muestra monedas estimadas por pieza y tiempo desde la base hasta la primera fila y vuelta, o la velocidad mínima para acceder. El oro avisa si el cierre podría alcanzarte. Con la mochila o carga llena la guía indica la salida y el regreso. Quitar ruta restaura el objetivo habitual. La preferencia de guía y el legado tienen prioridad. Fuente [[UI-UX]]. Pendiente revisión de Jhonn y validación de mando físico.

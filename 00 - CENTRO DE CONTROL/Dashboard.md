@@ -52,14 +52,14 @@
 |---|---|
 | Visión / diseño / jugabilidad | [[Resumen-de-Diseno-y-Jugabilidad]] y [[Propuesta-Arranque-y-Casas]]. Casas, carga y avisos integrados. Revisión narrativa abierta. |
 | Game Design Document | Propuesta 1.0 + §15 implementado; detalle histórico, no canon automático |
-| Arquitectura técnica | 66 scripts en game/src. Place 84500108687089 guardada sin publicar. |
+| Arquitectura técnica | 69 scripts en game/src. Place 84500108687089 guardada sin publicar. |
 | Sistemas del juego | 12 zonas, 18 relojes, 12 rarezas, mejoras, mascotas, jefe y DataStore implementados; [[Lista-de-Sistemas]] reordenada |
 | Mundo y contenido | Base en media luna + 12 zonas + jefe; [[Diseño-del-Mundo]] reordenada; ART-018 con reserva liberada, bocetos pendientes de revisión de Jhonn |
 | Interfaz y experiencia | [[UI-UX]], HUD y menús UI-010. Precios DEV-030 y primera partida DEV-031 probados en Studio. |
 | Economía y progresión | DEC-033 y DEC-034 integradas. Balance alto DEC-023 en revisión. Sin compras reales. |
 | Multijugador | Robo por servidor, dueños y Cronómetro Maestro implementados; servidor real con segunda cuenta pendiente |
 | Desarrollo | Trabajo directo en main (DEC-009). Ver [[ACTIVE_TASKS]]. Blender y búsqueda gratuita de ForgeGUI disponibles. |
-| Testing | 104/104 en PC y móvil simulado. [[Plan-de-Pruebas]] incluye ensayos con perfiles temporales. |
+| Testing | 108/108 en PC y móvil simulado. [[Plan-de-Pruebas]] incluye ensayos con perfiles temporales. |
 | Documentación de IA | Estado vigente en [[Estado-del-Proyecto]]. El prompt de DOC-005 refleja la situación del 23 de diciembre. |
 
 ---

@@ -60,3 +60,7 @@
 
 ### UI-010 · 2026-12-26
 Atelier conserva el mundo y deja el HUD a WatchHud. Interiors desplaza el temporizador. Blender incorpora referencias, retratos de MascotasRelojeras e iconos de piezas existentes al atlas de UIAssets. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+WorldService y HouseService consultan RoutePlan para el trazado existente. Las 48 puertas coinciden con las dos filas por zona. Ver [[Plan-de-Pruebas]].

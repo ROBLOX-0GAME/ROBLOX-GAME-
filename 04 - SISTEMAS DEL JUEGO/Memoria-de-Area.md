@@ -65,3 +65,7 @@ TrainingService mide intervalos completos desde el comienzo de cada sesión. Rec
 
 ### DEV-033 · Vitrinas y progresión · 2026-12-26
 Action admite swapDisplay con el par de claves entrante:saliente en el plot propio. Valida ambas pilas y capacidad. La sustitución conserva recetas, saldo y XP. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+RoutePlan comparte medidas con WorldService y HouseService. Ui usa la vista existente, los atributos RaceOpen y RaceCloseAt de Workspace y ZonaPieza y ClasePieza del objeto. Sin nuevos remotos, cambios de perfil ni recompensas. Ver [[Plan-de-Pruebas]].

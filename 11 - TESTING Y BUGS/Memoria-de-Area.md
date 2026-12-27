@@ -57,3 +57,7 @@ Pruebas 96/96 y reparto único de 48/48 objetos con dobles de servidor. Falta la
 
 ### DEV-033 · Vitrinas y progresión · 2026-12-26
 104/104 en ambas configuraciones. Ensayos de cambio, cancelación y devolución de recetas. Ver [[Plan-de-Pruebas]]. Fuente [[Backlog]] y [[Plan-de-Pruebas]]. Zadiel, Cuenta A. Revisa Jhonn.
+
+### DEV-034 · Rutas de botín · 2026-12-26
+
+108/108 en escritorio e iPhone simulado. Recorridos, cierre y puertas en [[Plan-de-Pruebas]]. Falta contraste en dispositivos físicos y con dos jugadores.
