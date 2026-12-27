@@ -37,6 +37,11 @@ return function(t)
 		local summary = Trip.finish(run,8,3,80,true)
 		t.ok(summary.mixed and summary.closed,"identificar regreso por cierre")
 	end)
+	t.test("Media de viajes ponderada sin retornos por cierre",function()
+		t.eq(Trip.average({}),nil,"sin viajes")
+		local log = {{count=3,seconds=60},{count=1,seconds=40},{count=1,seconds=1,closed=true}}
+		t.eq(Trip.average(log),25,"100 segundos y cuatro piezas")
+	end)
 	t.test("Historial privado limitado a cinco entregas recientes",function()
 		local a,b = {},{}
 		for i=1,8 do Trip.record(a,{zone=i}) end

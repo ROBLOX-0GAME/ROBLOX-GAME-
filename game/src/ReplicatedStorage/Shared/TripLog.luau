@@ -25,4 +25,16 @@ function TripLog.record(log, result)
 	if #log > 5 then table.remove(log) end
 end
 
+-- Media ponderada por piezas. El reinicio puede acortar artificialmente un regreso.
+function TripLog.average(log)
+	local seconds,count = 0,0
+	for _,result in log do
+		if not result.closed then
+			seconds += result.seconds
+			count += result.count
+		end
+	end
+	return count > 0 and seconds / count or nil
+end
+
 return TripLog

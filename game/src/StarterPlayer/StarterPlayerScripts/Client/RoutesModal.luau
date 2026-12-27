@@ -52,7 +52,11 @@ function Routes.new(ctx)
 			rate=K.text(row,"",587,3,156,48,16,K.teal),
 		}
 	end
-	local empty = K.text(history,"Vuelve a la base con botín para registrar tu primer viaje",0,0,754,180,19,K.muted)
+	local empty = K.frame(history,"PrimerViaje",0,0,754,300,K.card,12,K.edge)
+	K.image(empty,"PartsCrate",319,30,116)
+	K.text(empty,"Tu primera entrega",60,157,634,38,22,K.gold)
+	K.text(empty,"Elige una zona, recoge piezas y vuelve a la base.",50,199,654,35,18,K.white)
+	K.text(empty,"Aquí verás las monedas y el tiempo por pieza.",50,235,654,33,16,K.muted)
 	local tab = K.button(box,"Mis viajes",555,10,165,36,K.blue)
 	local function refresh()
 		empty.Visible = #log == 0
@@ -95,7 +99,9 @@ function Routes.new(ctx)
 		local ready = guide and open and s.freeSpace > 0 and s.carriedCount < s.carryCapacity
 		K.enable(home,guide and ctx.outside(),K.green)
 		if history.Visible then
-			info.Text = "Cierre = regreso al reiniciarse las zonas"
+			local avg = TripLog.average(log)
+			info.Text = avg and string.format("Media sin cierres · %.1f s/pieza",avg)
+				or (#log == 0 and "Sin entregas en esta sesión" or "Todos los regresos fueron por cierre")
 			return
 		end
 		local selected = ctx.route()

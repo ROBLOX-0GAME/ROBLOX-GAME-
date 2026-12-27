@@ -1512,6 +1512,17 @@ local function waypoint(root, id, need)
 	return findGuideTarget(id)
 end
 
+local function underPursuit()
+	local map = Workspace:FindFirstChild("Mapa")
+	local owners = map and map:FindFirstChild("Duenos")
+	if owners then
+		for _,owner in owners:GetChildren() do
+			if owner:GetAttribute("Objetivo") == player.UserId then return true end
+		end
+	end
+	return false
+end
+
 local function updateGuide()
 	local enabled = state and state.settings and state.settings.guide ~= 0
 	local character = player.Character
@@ -1522,17 +1533,23 @@ local function updateGuide()
 		selectedRoute = RoutePlan.resolve(state,selectedRoute,p.Z < Config.HUB_MAX_Z)
 		if selectedRoute then id = selectedRoute == "home" and "home" or "house" end
 	end
+	local outside = root and root.Position.Z >= Config.HUB_MAX_Z
+	local escaping = enabled and outside and underPursuit()
+	if escaping then id = "home" end
 	local target, point = waypoint(root,id,neededSlots)
 	local text,urgent
-	if selectedRoute and root then
+	if root and (selectedRoute or (id == "home" and outside)) then
 		local inBase = root.Position.Z < Config.HUB_MAX_Z
 		local seconds = inBase and RoutePlan.trip(selectedRoute,state.walkSpeed) or RoutePlan.homeTime(root.Position,state.walkSpeed)
 		local estimate = (inBase and "Ida y vuelta ~" or "Regreso ~")..Progress.duration(seconds)
 		local closeAt = Workspace:GetAttribute("RaceCloseAt")
 		urgent = closeAt and closeAt - Workspace:GetServerTimeNow() <= seconds + Config.RACE_WARNING_SECONDS
-		local destination = selectedRoute == "home" and "Base" or "Z"..selectedRoute.." · "..GameData.Zones[selectedRoute].name
+		local destination = id == "home" and "Base" or "Z"..selectedRoute.." · "..GameData.Zones[selectedRoute].name
 		if Workspace:GetAttribute("RaceOpen") == false then
 			text = "Renovando el botín"
+		elseif escaping then
+			urgent = true
+			text = (RoutePlan.exit(root.Position) and "Sal por la puerta" or "Corre a la base").." · "..estimate
 		elseif not target then
 			text = destination.." · Sin piezas visibles"
 		elseif urgent then
