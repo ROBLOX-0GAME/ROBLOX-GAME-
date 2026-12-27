@@ -2,6 +2,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local K=require(script.Parent.Kit)
 local L=require(Shared.PlayerLogic)
+local Progress=require(Shared.TrainingProgress)
+local player=game:GetService("Players").LocalPlayer
 local Hud={}
 local shortcuts={
 	{"backpack","Backpack","B"},{"speed","Bolt","V"},{"rewards","Gift","P"},
@@ -69,11 +71,41 @@ function Hud.new(ctx)
 		l.Visible=false
 		return K.trim(l,9)
 	end
-	self.training=notice(12,K.teal)
+	local session=K.frame(gui,"Entrenamiento",0,0,458,78,K.panel,13,K.brass)
+	session.AnchorPoint=Vector2.new(.5,1)
+	session.Position=UDim2.new(.5,0,1,-12)
+	local size=K.make("UIScale",session)
+	K.image(session,"Bolt",10,14,48)
+	local target=K.text(session,"",68,6,268,25,17,K.gold,true)
+	local rate=K.text(session,"",68,31,268,25,15,K.teal,true)
+	local line=K.frame(session,"Meta",68,59,268,6,K.ink,3)
+	local bar=K.frame(line,"Avance",0,0,0,6,K.teal,3)
+	local stop=K.button(session,"Parar",350,14,96,50,K.red,function()
+		ctx.request("stopTraining","")
+	end)
+	local function visibility()
+		session.Visible=player:GetAttribute("Training")==true
+		if session.Visible and self.state then self:progress(self.state) end
+	end
+	function self:progress(s)
+		local goal=Progress.nextZone(s)
+		if goal then
+			target.Text=string.format("Z%d · %s  /  %s",goal.index,goal.name,L.formatBig(goal.target))
+			rate.Text="+"..L.formatBig(goal.rate).."/s   ·   "..Progress.duration(goal.seconds)
+			bar.Size=UDim2.fromScale(goal.fraction,1)
+		else
+			target.Text="Todas las zonas abiertas"
+			rate.Text="+"..L.formatBig(s.trainPerSecond*s.speedMultiplier).."/s"
+			bar.Size=K.fill
+		end
+	end
+	player:GetAttributeChangedSignal("Training"):Connect(visibility)
+	visibility()
 	local loot=notice(45,K.gold)
 	local function resize()
 		local v=gui.AbsoluteSize
 		local zoom=ctx.modals.zoom
+		size.Scale=math.clamp(math.min(zoom,(v.X-(touch and 254 or 60))/458),.48,1.18)
 		local compact=touch and v.Y<560
 		if compact then
 			dock.AnchorPoint=Vector2.new(1,0)
@@ -94,6 +126,11 @@ function Hud.new(ctx)
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	resize()
 	function self:update(s,route,pending)
+		if self.state and session.Visible and s.highestZone>self.state.highestZone then
+			ctx.toast("Zona "..s.highestZone.." desbloqueada","ok")
+		end
+		self.state=s
+		self:progress(s)
 		local zoom=({.85,1,1.18})[s.settings.scale] or 1
 		if zoom~=ctx.modals.zoom then ctx.modals.zoom=zoom ctx.modals:resize() end
 		resize()
