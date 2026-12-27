@@ -1669,3 +1669,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] DEV-032
 - **Objetivo** Medir la progresión con los valores de main. Mostrar el avance y tiempo de entrenamiento hasta la próxima zona y permitir detenerse desde el HUD. Verificar el cómputo del tiempo por jugador y no cambiar precios ni balance.
 - **Entrega** Código 21e481c. 100/100 PC y móvil simulado. Ver [[Plan-de-Pruebas]] y [[Economia-y-Progresion]].
+
+### DEV-033 — Comparación de vitrinas y economía del recorrido
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-033
+- **Objetivo** Comparar venta, ingresos por minuto y suerte. Simplificar el cambio de un reloj por otro con confirmación en el plot sin duplicar recetas ni premios. Simular ventas, vitrinas y compañeros sin cambiar el balance.
