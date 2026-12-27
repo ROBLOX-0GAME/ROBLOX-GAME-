@@ -242,3 +242,7 @@ Carga abre las doce rutas con toque, G o L3. Cada tarjeta muestra monedas estima
 ### DEV-035 · Brújula y resumen de viajes · 2026-12-26
 
 La brújula del objetivo gira con la cámara. En persecución señala la puerta y la base solo para el objetivo del dueño. Carga → Mis viajes muestra las últimas cinco entregas de la sesión, zona o mezcla, piezas, monedas y tiempo. Media por pieza ponderada sin regresos por cierre. No persiste ni concede premios.
+
+### DEV-036 · Taller visual · 2026-12-26
+
+WorkshopModal mantiene cuatro marcos a la vista, permite ordenar la bandeja por modelo o rareza y distingue piezas de otros relojes. Completar prepara y Armar envía la receta. La vista previa muestra venta, vitrina, suerte y legado requerido. Con cuatro piezas ajenas muestra el factor genérico de Config. Se conservan las reglas de DEC-028.

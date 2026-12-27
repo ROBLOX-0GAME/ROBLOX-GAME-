@@ -73,3 +73,7 @@ RoutePlan comparte medidas con WorldService y HouseService. Ui usa la vista exis
 ### DEV-035 · Brújula y resumen de viajes · 2026-12-26
 
 HouseService cronometra desde el primer muestreo fuera de la base hasta depositLoot. Announce con kind trip usa FireClient al titular. TripLog no toca el perfil. Duenos.Objetivo determina la prioridad de la guía. Ver [[UI-UX]].
+
+### DEV-036 · Taller visual · 2026-12-26
+
+El taller mantiene OpenPanel workshop y Action con craft, índice y cuatro claves ordenadas. Sin cambios en remotos, atributos, inventario ni balance. Ver [[UI-UX]].

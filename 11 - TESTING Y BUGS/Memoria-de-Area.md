@@ -65,3 +65,7 @@ Pruebas 96/96 y reparto único de 48/48 objetos con dobles de servidor. Falta la
 ### DEV-035 · Brújula y resumen de viajes · 2026-12-26
 
 113/113 en escritorio y móvil simulado. Ver [[Plan-de-Pruebas]] para historial, cierre y persecución.
+
+### DEV-036 · Taller visual · 2026-12-26
+
+113/113 en PC y móvil simulado más 90 recetas aisladas con los 18 relojes. Ver [[Plan-de-Pruebas]].

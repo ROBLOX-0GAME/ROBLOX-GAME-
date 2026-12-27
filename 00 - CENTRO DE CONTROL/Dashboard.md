@@ -52,7 +52,7 @@
 |---|---|
 | Visión / diseño / jugabilidad | [[Resumen-de-Diseno-y-Jugabilidad]] y [[Propuesta-Arranque-y-Casas]]. Casas, carga y avisos integrados. Revisión narrativa abierta. |
 | Game Design Document | Propuesta 1.0 + §15 implementado; detalle histórico, no canon automático |
-| Arquitectura técnica | 72 scripts en game/src. Place 84500108687089 guardada sin publicar. |
+| Arquitectura técnica | 74 scripts en game/src. Place 84500108687089 guardada sin publicar. |
 | Sistemas del juego | 12 zonas, 18 relojes, 12 rarezas, mejoras, mascotas, jefe y DataStore implementados; [[Lista-de-Sistemas]] reordenada |
 | Mundo y contenido | Base en media luna + 12 zonas + jefe; [[Diseño-del-Mundo]] reordenada; ART-018 con reserva liberada, bocetos pendientes de revisión de Jhonn |
 | Interfaz y experiencia | [[UI-UX]], HUD y menús UI-010. Precios DEV-030 y primera partida DEV-031 probados en Studio. |

@@ -49,3 +49,7 @@ Studio guardado sin publicar. Selector de rutas integrado, 108/108 en PC y móvi
 ### DEV-035 · Brújula y resumen de viajes · 2026-12-26
 
 DEV-035 guardada en Studio y verificada en [[Plan-de-Pruebas]]. Sin compras, permisos ni publicación.
+
+### DEV-036 · Taller visual · 2026-12-26
+
+DEV-036 guardada sin publicar, detalle en [[Plan-de-Pruebas]]. Revisión humana del taller pendiente.

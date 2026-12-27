@@ -58,3 +58,7 @@ RoutesModal y WatchHud usan el arte de UI-010. Carga abre las doce rutas con toq
 ### DEV-035 · Brújula y resumen de viajes · 2026-12-26
 
 Arte de Blender en BrujulaRuta.blend, route_compass.py y UICompassArt. Referencia ui6.jpeg. La búsqueda gratuita en ForgeGUI no devolvió una brújula. Flecha alternativa si falla EditableImage. Ver [[UI-UX]].
+
+### DEV-036 · Taller visual · 2026-12-26
+
+UIAssets y UICaliberArt incluyen los calibres mecánico, automático y de cuarzo empaquetados en Blender por caliber_icons.py. La búsqueda gratuita de ForgeGUI no aportó un recurso adicional. Se usaron las tres imágenes del repositorio sin subirlas. Ver [[UI-UX]].

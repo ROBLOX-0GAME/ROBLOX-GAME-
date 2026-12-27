@@ -1692,7 +1692,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código hasta da64327. Studio guardado sin publicar. Ver [[Plan-de-Pruebas]] y [[UI-UX]].
 
 ### DEV-036 — Taller visual y calibres
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-036
 - **Objetivo** Mostrar los tres calibres y los cuatro marcos en un modal propio. Conservar mezcla, selección, orden, penalizaciones, legado y armado confirmado. Verificar en Studio.
+- **Entrega** Código hasta 744b4e8. Studio guardado sin publicar. Ver [[Plan-de-Pruebas]] y [[UI-UX]].
