@@ -628,3 +628,9 @@ Zadiel, Cuenta A. Revisor Jhonn. Studio guardado sin publicar. Comparación de 2
 - Datos de prueba en memoria. El séptimo premio quedó a menos de un píxel del eje del puntero tras el giro, sin consumir giros reales. Confirmación de desmontaje devolvió originales. Control de marcha ajustado a 28, bloqueo activado y segundo intento de cambio ignorado.
 - Interface.spec verifica siete ángulos, agrupación única, guardar y retirar de vitrina, rearmado sin nuevos premios, venta, espacio, reloj sin receta y límite de velocidad.
 - Pendiente de QA física con mando, teléfono y medición de rendimiento. Sin compras de Marketplace, publicación ni cambios de permisos.
+
+### DEV-030 · 26 de diciembre de 2026
+Estado comprobado en Studio 84500108687089, guardado sin publicar. 92/92 en escritorio y simulador iPhone 17 Pro, 192 require verificados y un aviso previo de Intro. 11 fuentes coincidentes. Catálogo de 16 pases y 7 productos consultado con la sesión de prueba. 22 botones de tienda y 1 de ruleta con precio. No acredita otras regiones ni una compra.
+- Commerce.spec incluye cotizaciones, política, reintento de recibo, inventario lleno, saldo y migración. Con UI temporal restringida, giro diario activo y compra de extra, cápsula cósmica y apertura de cápsula de pago desactivadas.
+- Copia aislada de DataService con almacén en memoria. Rechazó confirmar en perfil temporal o bloqueo ajeno. Al solapar guardado y salida terminó sin bloqueo. El aviso de PruebaEnMemoria es intencionado.
+- Falta validación física y, solo con autorización, compra real. No se modificaron precios ni permisos.

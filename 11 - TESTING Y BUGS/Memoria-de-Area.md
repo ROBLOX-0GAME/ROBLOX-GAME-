@@ -42,3 +42,6 @@
 
 ### UI-010 · 2026-12-26
 86 de 86 pruebas en escritorio e iPhone simulado. Perfiles temporales para ruleta, desmontaje y bloqueo de marcha. Ver [[Plan-de-Pruebas]]. Falta QA física con mando y móvil. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.
+
+### DEV-030 · 26 de diciembre de 2026
+92/92 PC y móvil simulado. Validación de recibos, bloqueo y reintentos con perfiles temporales. Fuente DEV-030, seguimiento de UI-010. Zadiel, Cuenta A. Revisa Jhonn. Ver [[UI-UX]] y [[Plan-de-Pruebas]].

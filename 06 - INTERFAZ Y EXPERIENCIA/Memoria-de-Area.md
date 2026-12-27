@@ -38,3 +38,6 @@
 
 ### UI-010 · 2026-12-26
 Dock de iconos y ventanas separadas. En táctil de poca altura el dock usa dos columnas para liberar el salto. UIAssets conserva el respaldo de Config. Contratos y regeneración en [[UI-UX]]. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.
+
+### DEV-030 · 26 de diciembre de 2026
+Cotizaciones por jugador en tienda y ruleta. El criadero deriva las compras de Robux a la ficha con probabilidades. Fuente DEV-030, seguimiento de UI-010. Zadiel, Cuenta A. Revisa Jhonn. Ver [[UI-UX]] y [[Plan-de-Pruebas]].

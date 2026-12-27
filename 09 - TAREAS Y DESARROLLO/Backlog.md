@@ -1643,7 +1643,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código hasta ba04e0d, Studio guardado sin publicación, 86/86 pruebas. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
 
 ### DEV-030 — Tienda y entregas seguras
-- **Estado** En desarrollo
+- **Estado** Completada · revisión humana pendiente
 - **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
 - **Rutas** [[ACTIVE_TASKS]] DEV-030
 - **Objetivo** Consultar precios del jugador, validar disponibilidad y restricciones de artículos aleatorios, asegurar la persistencia de entregas y ensayar reintentos sin gastar, publicar ni cambiar el catálogo.
+- **Entrega** Código d067f65. Studio guardado sin publicar. 92/92 en PC e iPhone simulado. Ver [[Plan-de-Pruebas]].

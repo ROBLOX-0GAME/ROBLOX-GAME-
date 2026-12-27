@@ -53,3 +53,6 @@
 
 ### UI-010 · 2026-12-26
 Agrupación visual de pilas sin transferencia. El servidor valida desmontaje por receta nueva, capacidad, venta y vitrina. Las piezas reutilizadas no repiten XP y el límite de marcha se aplica solo en la base. Ver [[UI-UX]]. Fuente [[Registro-de-Decisiones#DEC-034 — Interfaz y recuperación de piezas|DEC-034]], Zadiel, Cuenta A. Revisa Jhonn. Guardado en Studio sin publicación.
+
+### DEV-030 · 26 de diciembre de 2026
+El servidor consulta PolicyService, distingue saldo pagado y ganado y serializa las escrituras del perfil. Los recibos solo se confirman después de guardar. El historial conserva el límite vigente de 50 recibos. Revisar el tratamiento conservador de saldos antiguos con recibos. Fuente DEV-030, seguimiento de UI-010. Zadiel, Cuenta A. Revisa Jhonn. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
