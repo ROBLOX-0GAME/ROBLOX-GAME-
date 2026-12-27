@@ -1683,3 +1683,9 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] DEV-034
 - **Objetivo** Medir los recorridos hasta las casas y facilitar la elección y el retorno desde las doce zonas. Mantener acceso, recompensas y tutorial. Verificar en Studio sin publicar.
 - **Entrega** Código hasta b3c678e. Selector de doce zonas, guía de retorno y mediciones en [[Economia-y-Progresion]]. Studio guardado sin publicar. 108/108 en PC e iPhone simulado, ver [[Plan-de-Pruebas]].
+
+### DEV-035 — Brújula y resumen de viajes
+- **Estado** En desarrollo
+- **Responsable** Zadiel · **Revisor** Jhonn · Cuenta A · 2026-12-26
+- **Rutas** [[ACTIVE_TASKS]] DEV-035
+- **Objetivo** Orientación respecto de la cámara, seguimiento de viajes con entrega confirmada y tiempos por pieza. Sin cambios de premios ni persistencia. Comprobar en PC y móvil simulado.
