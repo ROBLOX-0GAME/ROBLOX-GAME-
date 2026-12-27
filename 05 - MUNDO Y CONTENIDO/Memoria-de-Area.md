@@ -22,6 +22,7 @@
 
 ## Memoria reciente
 
+- 2026-12-27 · DEC-032 aprobada (Jhonn y Zadiel; DEC-020); [[Registro-de-Decisiones]] DEC-032 pasa a **Aprobada**. Los 6 scripts de [[Backlog]] ART-019 se integraron en [[ART-030]]; la carga en la place y la prueba §35 en Play siguen pendientes. ART-019 reabierto («En desarrollo» en [[ACTIVE_TASKS]]).
 - 2026-12-23 · DOC-006 (Jhonn y Zadiel; Claude Cuenta A): reserva de **ART-018** liberada («Cancelada» en [[ACTIVE_TASKS]]) por decisión de Jhonn, **sin dar el trabajo por terminado**. Quedan pendientes la revisión de los bocetos del Lunamaster y del reloj de bolsillo por Jhonn, el contrato §7.3, los iconos `ico_pz_*`/`ico_calibre_*`, láminas `vfx_*`, 14 sonidos nuevos y su integración con [[ForgeGUI]] tras autorizar coste/permisos; requiere nueva reserva. Fuente: [[Backlog]] DOC-006 y [[Pipeline-de-Arte]] §10.
 - 2026-12-23 · DOC-004 (Jhonn y Zadiel; Claude Cuenta A): propuesta abierta [[Propuesta-Arranque-y-Casas]] para cambiar la cinemática de entrada (abandono en el pueblo, caja y NPC) y las casas (**5 piezas** en muebles variables y **30 s**); **no aprobada ni implementada**. Enlaces: [[Resumen-de-Diseno-y-Jugabilidad]] §5, [[Backlog]] DOC-004.
 - 2026-11-20 · ART-015 (Zadiel): los 13 modelos de ART-014 están en `ReplicatedStorage/Assets` (18/18 *Approved*, IDs en `ids_roblox.md`). `WorldService` coloca la torre en la plaza y la decoración propia de cada zona, con respaldo al genérico. Sin probar en Play ni guardar.

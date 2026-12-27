@@ -62,3 +62,5 @@ Arte de Blender en BrujulaRuta.blend, route_compass.py y UICompassArt. Referenci
 ### DEV-036 · Taller visual · 2026-12-26
 
 UIAssets y UICaliberArt incluyen los calibres mecánico, automático y de cuarzo empaquetados en Blender por caliber_icons.py. La búsqueda gratuita de ForgeGUI no aportó un recurso adicional. Se usaron las tres imágenes del repositorio sin subirlas. Ver [[UI-UX]].
+
+- 2026-12-27 · DEC-032 aprobada (Jhonn y Zadiel; DEC-020); [[Registro-de-Decisiones]] DEC-032 pasa a **Aprobada**. Los 6 scripts de [[Backlog]] ART-019 se integraron en [[ART-030]]; [[Plan-de-Pruebas]] §35 sigue pendiente de ejecutar en Play.
