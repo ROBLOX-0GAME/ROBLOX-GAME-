@@ -529,7 +529,7 @@ Play en la place oficial el 2026-11-21 con los 4 scripts de `main` cargados (`Ga
 
 ## 35. Pruebas de ART-019 (renovación visual de la lobby, estaciones, plots y cliente)
 
-Cambios en `main` (`WorldService`, `PlotService`, `BossService`, `PetService`, `Vfx`, `Ui`) como propuesta `DEC-032`. Sin conexión MCP a Studio en esta sesión: las pruebas en Play quedan pendientes de cargar el código en la place.
+Cambios en `main` (`WorldService`, `PlotService`, `BossService`, `PetService`, `Vfx`, `Ui`) autorizados por `DEC-032` (integrados en `ART-030`). Sin conexión MCP a Studio en esta sesión: las pruebas en Play quedan pendientes de cargar el código en la place.
 
 | Prueba | Tipo | Estado |
 |---|---|---|
@@ -544,7 +544,7 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 
 | Prueba | Tipo | Estado |
 |---|---|---|
-| ART-019 / DEC-032 (§35), en PC y móvil | Studio / Play | **Pendiente:** decidir aprobación, cargar los 6 scripts de `main` y ejecutar §35 |
+| ART-019 / DEC-032 (§35), en PC y móvil | Studio / Play | **Pendiente:** ejecutar §35 en Play (PC y móvil) tras cargar los 6 scripts de `main` en la place (DEC-032 ya autorizada; integración en `ART-030`) |
 | DataStores con *Enable Studio Access to API Services* | Studio / servidor | **Pendiente** |
 | Compra real de pase/producto con otra cuenta | Servidor real | **Pendiente** |
 | Servidor real con segunda cuenta (texturas, guardado, mascotas ajenas, `[VIP]`) | Servidor real | **Pendiente** |

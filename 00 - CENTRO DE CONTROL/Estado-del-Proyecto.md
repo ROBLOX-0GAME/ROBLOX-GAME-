@@ -79,7 +79,7 @@ Dos jugadores intentan recoger la misma pieza. Comprobar que solo uno obtiene el
 > ### 4.2 Código del juego
 > - **DEV-001…027:** base técnica (DataStore con bloqueo de sesión, remotos seguros), robo por zonas con dueños y persecución, taller, tienda, museo, jefe, tutorial, plot propio, mascotas, ruleta, HUD multiplataforma, capacidad de carga, 12 zonas, 12 rarezas, 18 relojes, mejoras y pases. Reglas puras en `PlayerLogic` con pruebas en `game/src/ServerScriptService/Server/Tests/PlayerLogic.spec.luau`.
 > - **ART-015/ART-016:** identidad visual «taller de relojería fantástico» y HUD pulido, probados en Play (53/53, [[Plan-de-Pruebas]] §34) y guardados en versión 37.
-> - **ART-019 (en `main`, sin cargar en la place):** 6 scripts con la renovación visual dopamínica (propuesta DEC-032), validados solo con `build.py`. Pendiente de decisión, carga en Studio y prueba §35.
+> - **ART-019 (en `main`, sin cargar en la place):** 6 scripts con la renovación visual dopamínica (autorizada DEC-032), validados solo con `build.py`. Pendiente de carga en Studio y prueba §35.
 >
 > ### 4.3 Arte
 > - **ART-001…011:** pipeline low-poly y PBR, 11 materiales de Material Maker, paleta común, iconos y sonidos base, script de subida.
@@ -103,11 +103,11 @@ Dos jugadores intentan recoger la misma pieza. Comprobar que solo uno obtiene el
 >
 > ### 🔴 Bloquea la fase online
 > 1. **DataStores:** activar *Enable Studio Access to API Services* en Studio; sin esto el juego va en «Modo de prueba» y no guarda.
-> 2. **Cargar y probar ART-019 / DEC-032:** si Jhonn y Zadiel aprueban la renovación visual, cargar los 6 scripts de `main` en la place, ejecutar [[Plan-de-Pruebas]] §35 en Play (PC y móvil), comprobar 53/53 y guardar **sin publicar**. Hoy solo pasa `build.py`.
+> 2. **Cargar y probar ART-019 / DEC-032:** cargar los 6 scripts de `main` en la place, ejecutar [[Plan-de-Pruebas]] §35 en Play (PC y móvil), comprobar 53/53 y guardar **sin publicar**. Hoy solo pasa `build.py` (la integración de los cambios está hecha en [[Backlog]] ART-030).
 > 3. **DOC-004 (propuesta abierta):** decidir los 7 puntos de [[Propuesta-Arranque-y-Casas]] (cinemática con abandono + caja + NPC, 5 piezas/casa en 30 s, carga F2P hasta 3 y aviso Mítico+ de 3 s) y registrar la decisión nueva antes de programar; modifica DEC-027 y DEC-029.
 >
 > ### 🟠 Pendiente de aprobación (Zadiel y Jhonn, DEC-020)
-> 4. **DEC-032** (renovación visual), **DEC-025** (identidad «taller de relojería fantástico», ya aplicada en código) y **revisión de Zadiel de DEC-023** (precios y pases de entrenamiento, decidida por Jhonn). Registrar en [[Registro-de-Decisiones]].
+> 4. **DEC-025** (identidad «taller de relojería fantástico», ya aplicada en código) y **revisión de Zadiel de DEC-023** (precios y pases de entrenamiento, decidida por Jhonn). Registrar en [[Registro-de-Decisiones]].
 > 5. **ForgeGUI:** decidir plugin oficial vs `.mcp.json`, crear la API key con scopes mínimos y probar `library_search` gratis; cualquier generación de pago o importación requiere OK explícito.
 >
 > ### 🟡 Pruebas y configuración pendientes

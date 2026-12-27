@@ -185,7 +185,7 @@ Hoy todos se ven a la vez hasta 120–220 studs y en la salida se superponen tre
 
 DEC-022 se queda igual: no se sube el bloom ni la saturación. Solo falta comprobar en Studio que `Technology = Future` está puesto.
 
-### 12.7 Renovación visual de la lobby y feedback en cliente (ART-019, propuesta DEC-032)
+### 12.7 Renovación visual de la lobby y feedback en cliente (ART-019, DEC-032 autorizada)
 
 - **Carteles en mundo (`WorldService.makeSign`):** tarjetas oscuras redondeadas (`270×78`) con `UIStroke` en el color de acento de la estación/zona, `UIGradient` vertical, título en `GothamBlack` y recuadro para el icono.
 - **Guía espacial en la base:** tarima central en `PlazaCenter`, 6 radios hacia los plots, halo en `SpawnLocation`, pasarela central con 7 chevrones animados hacia la salida y portal luminoso en `FRONT_WALL_Z`.

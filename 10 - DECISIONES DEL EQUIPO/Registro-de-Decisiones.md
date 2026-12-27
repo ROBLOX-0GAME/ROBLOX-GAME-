@@ -372,8 +372,8 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
 
 #### DEC-032 — Renovación visual dopamínica de la lobby («Taller de Relojería Vibrante»)
 
-- **Fecha:** 2026-12-12. **Estado:** **Propuesta** (ART-019, dirección solicitada por el equipo y aplicada en código pendiente de probar en Studio). **Área:** Mundo / interfaz / efectos. **Revisan:** Jhonn y Zadiel (DEC-020).
-- **Propuesta:** evolucionar la lobby desde la explanada plana inicial (DEC-025) hacia un estilo simulador de Roblox más vibrante y legible, conservando al 100 % las mecánicas, posiciones funcionales y nombres:
+- **Fecha:** 2026-12-12. **Estado:** **Aprobada** (autorizada el 2026-12-27 por Jhonn y Zadiel; DEC-020). **Área:** Mundo / interfaz / efectos. **Revisan:** Jhonn y Zadiel (DEC-020).
+- **Decisión:** evolucionar la lobby desde la explanada plana inicial (DEC-025) hacia un estilo simulador de Roblox más vibrante y legible, conservando al 100 % las mecánicas, posiciones funcionales y nombres:
   - **Plaza y recorridos:** base en tono pizarra oscuro (`48, 54, 72`) para dar contraste a los acentos en oro y cian; tarima central escalonada bajo la Torre del Reloj con halo giratorio; radios luminosos hacia los 6 plots; halo de aparición y pasarela central con chevrones animados hacia el portal de Salida.
   - **Estaciones y carteles:** `BillboardGui` estilizados como tarjetas oscuras con borde del color de cada estación, más pad circular en el suelo y emblema 3D flotante giratorio encima de cada estación (fuera del modelo vestido por `AssetLibrary.dress`).
   - **Plots y vitrinas:** marco perimetral luminoso (cian para el plot propio, oro para otros ocupados, azul apagado si está libre), pads de suelo en Caminadora/Taller/Panel, aro base en vitrinas y refuerzo por rareza (1 `PointLight` en Raro+ y partículas suaves en Mítico+, dentro del presupuesto de renderizado).
@@ -388,7 +388,6 @@ Propuestas de DEV-001 a DEV-006, integradas por DEV-007 y renumeradas para no ch
 | Asunto | Situación actual | Qué se requiere |
 |---|---|---|
 | **DOC-004 — Arranque, casas y avisos** | Casas, carga y avisos integrados en ART-030 conforme a DEC-033. | Mantener abierta la revisión del guion, la caja y el NPC inicial. |
-| **DEC-032 — Renovación visual** | Seis scripts integrados y probados en ART-030 por autorización de Zadiel. | Revisión artística de Zadiel y Jhonn antes de publicar. |
 | **DEC-025 — Identidad «taller de relojería fantástico»** | Propuesta ya aplicada en `game/src` (ART-015/016) y probada en Play. | Aprobación formal de Zadiel y Jhonn. |
 | **DEC-023 — Precios y pases de entrenamiento** | Decidida por Jhonn; pendiente de revisión de Zadiel. `Config.MAX_TRAINED` limita hoy los pases altos. | Revisión de Zadiel y ajuste de balance/mundo si procede. |
 | **ForgeGUI (INFRA-009)** | Integrada en archivos ([[ForgeGUI]], `.mcp.json`, validador), sin credenciales ni generaciones. | Decidir plugin oficial vs `.mcp.json`, scopes mínimos y límite de coste antes de generar o importar assets. |

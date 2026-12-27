@@ -11,7 +11,8 @@ Documentar la estructura real del mundo de **BUILD A WATCH!**: base, zonas, esta
 
 - **Nombre del mundo:** Ciudad de la relojería (nombre de trabajo; **no hay nombre canónico aprobado**).
 - **Temática / ambientación:** relojería de lujo y taller fantástico, donde los relojes valen fortunas y se roban piezas en casas vigiladas.
-- **Estilo visual:** **Aprobado** low-poly colorido con paleta común (DEC-016), relojes y piezas PBR (DEC-018) e iluminación `Future` + bloom suave (DEC-022). **Propuestas** aplicadas en código a falta de aprobación: DEC-025 (carbón, marfil, latón, oro, cian; carteles por contexto) y DEC-032 («Taller de Relojería Vibrante», plaza escalonada, chevrones, pads, emblemas 3D, marcos de plot por dueño; ART-019 pendiente de cargar y probar).
+- **Estilo visual:** **Aprobado** low-poly colorido con paleta común (DEC-016), relojes y piezas PBR (DEC-018) e iluminación `Future` + bloom suave (DEC-022). **Propuestas** aplicadas en código a falta de aprobación: DEC-025 (carbón, marfil, latón, oro, cian; carteles por contexto).
+- **Aprobada con cambios aplicados en código:** DEC-032 («Taller de Relojería Vibrante», plaza escalada, chevones, pads, emblemas 3D, marcos de plot por dueño; ART-019 integrado en ART-030).
 - **Narrativa principal (propuesta, DEV-011):** huérfano con pasión relojera que a los 18 años llega a la ciudad, recibe una Pieza del Legado y busca superarse y ayudar a su familia. Tono: superación y éxito con humildad.
 
 ## 3. Estructura geográfica
@@ -25,7 +26,7 @@ Dos grandes ámbitos: **Base segura (media luna)** y **Ruta de las 12 zonas de c
 - **6 plots** personales: mesa de armado, caminadora y vitrinas con ingreso pasivo.
 - **Muro frontal con 6 estaciones:** Tienda, Criadero, Museo, Cronómetro, Mochila y Carga.
 - **Torre de reloj** en la plaza central y **portal de Salida**; Animaciones y ajustes en el HUD.
-- Presentación actual en `main`: ART-019/DEC-032 (en revisión) y estética base (DEC-025, propuesta).
+- Presentación actual en `main`: DEC-032 (autorizada, integrada en ART-030) y estética base (DEC-025, propuesta).
 
 ### Las 12 zonas (DEC-024, aprobada) y reloj exclusivo (DEC-031, aprobada)
 

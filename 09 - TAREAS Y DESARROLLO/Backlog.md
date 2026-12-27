@@ -1367,11 +1367,12 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Presentación visual / lobby / interfaz / efectos.
 - **Prioridad:** Alta.
-- **Estado:** Cancelada (reserva liberada el 2026-12-23 por Jhonn en DOC-006; DEC-032 sigue como propuesta pendiente de prueba y aprobación).
+- **Estado:** En desarrollo (reabierto el 2026-12-27 con nueva reserva; DEC-032 autorizada el 2026-12-27 y sus 6 scripts se integraron en [[ART-030]]; la carga en la place y la prueba §35 en Play siguen pendientes).
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-12.
+- **Fecha de reanudación:** 2026-12-27.
 
-**Descripción:** renovación visual de la lobby y del feedback en pantalla hacia un estilo simulador de Roblox más vivo y dopamínico («Taller de Relojería Vibrante», propuesta DEC-032), conservando al 100 % las mecánicas, posiciones funcionales, etiquetas y reglas del juego:
+**Descripción:** renovación visual de la lobby y del feedback en pantalla hacia un estilo simulador de Roblox más vivo y dopamínico («Taller de Relojería Vibrante», DEC-032 autorizada), conservando al 100 % las mecánicas, posiciones funcionales, etiquetas y reglas del juego:
 - Plaza con plataforma central escalonada, radios luminosos hacia los plots, pasarela central con chevrones animados hacia la salida y portal luminoso.
 - Pads circulares brillantes y emblemas/hologramas 3D giratorios sobre las estaciones, más carteles estilizados tipo tarjeta.
 - Plots con marcos perimetrales luminosos por dueño, pads de piso en Caminadora/Taller/Panel y aros/destellos de vitrina mejorados.
@@ -1382,9 +1383,12 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] Plaza, pasarela de salida, estaciones y plots renovados en `WorldService`, `PlotService`, `BossService` y `PetService` sin alterar lógica ni ocultar los nuevos elementos con `AssetLibrary.dress`.
 - [x] Animaciones ambientales en la base, popups de ganancia y pulido visual de HUD/botones en `Vfx.luau` y `Ui.luau`, respetando el ajuste «Efectos visuales» y controles de teclado/mando/táctil.
 - [x] `python game/tools/build.py` sin errores (27 scripts, 113 `require` verificados; `.rbxlx` generado).
-- [ ] Propuesta DEC-032 aprobada por el equipo y prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).
+- [x] DEC-032 autorizada por el equipo ([[Registro-de-Decisiones]]).
+- [ ] Prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).
 
-**Nota de cierre de reserva (2026-12-23, DOC-006):** Jhonn liberó la reserva de ART-019 («Cancelada» en [[ACTIVE_TASKS]]) para desbloquear las rutas de código y documentación. Los 6 scripts siguen en `main` **sin cargar en la place**; **DEC-032 no está aprobada** y la prueba §35 no se ha ejecutado. Zadiel y Jhonn deben decidir si se carga y prueba o se descarta, con nueva reserva.
+**Nota de cierre de reserva (2026-12-23, DOC-006):** Jhonn liberó la reserva de ART-019 («Cancelada» en [[ACTIVE_TASKS]]) para desbloquear las rutas de código y documentación. Los 6 scripts siguen en `main` **sin cargar en la place**; **DEC-032 sí está autorizada** ([[Registro-de-Decisiones]]) y se integraron en [[ART-030]]; la prueba §35 en Play sigue pendiente.
+
+**Nota de reserva (2026-12-27):** ART-019 reabierto con nueva reserva (Jhonn y Zadiel, DEC-020). DEC-032 ya autorizada ([[Registro-de-Decisiones]]) y sus 6 scripts se integraron en [[ART-030]]; quedan pendientes cargar los 6 scripts en la place y ejecutar §35 en Play.
 
 ### INFRA-009 — Integrar ForgeGUI en los archivos del juego
 

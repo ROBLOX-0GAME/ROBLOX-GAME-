@@ -24,7 +24,7 @@ Organizar los sistemas funcionales de **BUILD A WATCH!**, su estado real de impl
 | 2.11 | **Economía y tienda** | Venta de piezas sueltas y de relojes armados; compras con monedas, pases y productos | Implementado; compra real con otra cuenta pendiente de probar |
 | 2.12 | **Guardado de datos** | DataStore `BuildAWatch_PlayerData_v1`, bloqueo de sesión, autoguardado, recibos de compra | Implementado; **falta activar *Enable Studio Access to API Services*** |
 | 2.13 | **Seguridad y red** | El servidor decide todo; remotos `State`, `Notify`, `OpenPanel`, `Action`, `Sound`, `Announce`; límite de peticiones | Implementado |
-| 2.14 | **Interfaz y feedback** | HUD multiplataforma con `UIScale`, barra de velocidad, panel plegable, ajuste «Efectos visuales», popups, emblemas y HUD de gradiente | Implementado; ART-019/DEC-032 **en revisión**, integrado en ART-030 |
+| 2.14 | **Interfaz y feedback** | HUD multiplataforma con `UIScale`, barra de velocidad, panel plegable, ajuste «Efectos visuales», popups, emblemas y HUD de gradiente | Implementado; DEC-032 **aprobada**, integrado en ART-030 |
 | 2.15 | **Narrativa y tutorial** | Cinemática inicial, Pieza del Legado aleatoria, tutorial e ingreso pasivo | Implementado; canon narrativo y R-005 sin probar con jugador nuevo |
 | 2.16 | **Pipeline de assets (ForgeGUI)** | Generación/preparación de modelos, GUI, VFX y audio con validación previa `game/tools/forgegui.py` | **INFRA-009 integrada**; uso sujeto a aprobación de coste, permisos e importación |
 

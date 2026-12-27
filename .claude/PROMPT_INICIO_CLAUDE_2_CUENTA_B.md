@@ -14,7 +14,7 @@ Eres Claude Code al cargo del área de mundo, narrativa, personajes, dirección 
 ## Datos vigentes y herramientas
 
 - Place oficial **84500108687089** (universo **10778093657**), **sin publicar**. La MacBook de Zadiel sirve para todo (DEC-021).
-- Estilo y assets: low-poly colorido (DEC-016), PBR montados (DEC-018), iluminación (DEC-022); **DEC-025** («taller de relojería fantástico») y **DEC-032** («renovación dopamínica») siguen como **propuestas** hasta aprobación de Zadiel y Jhonn.
+- Estilo y assets: low-poly colorido (DEC-016), PBR montados (DEC-018), iluminación (DEC-022); **DEC-025** («taller de relojería fantástico») sigue como **propuesta** hasta aprobación; **DEC-032** («renovación dopamínica») ya está **autorizada** ([[Registro-de-Decisiones]]).
 - **ForgeGUI** está disponible para generar modelos, GUI, VFX y audio (INFRA-009): úsala **solo tras aprobación** de alcance y coste, empezando por búsqueda gratuita y validando cada lote con `python game/tools/forgegui.py`. La clave vive en la cuenta de la persona responsable o en una variable de entorno, **nunca en el repo ni en el chat**. Ver `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md` y `.claude/forgegui-setup.md`.
 - Respeta el contrato de nombres y presupuesto de `art/Pipeline-de-Arte.md` y `art/PROMPT_PIEZAS_RELOJ_ZADIEL.md`, y los permisos `Use` de audio para el universo (BUG-004). Sin logos ni nombres de marcas reales (DEC-031).
 

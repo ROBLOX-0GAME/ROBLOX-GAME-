@@ -65,7 +65,8 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 ### Dirección visual (qué es canon y qué no)
 
 - **Aprobado:** low-poly colorido con paleta común (DEC-016), relojes y piezas PBR (DEC-018), iluminación `Future` + bloom suave (DEC-022).
-- **Propuestas aplicadas en código a falta de aprobación:** DEC-025 («taller de relojería fantástico»: carbón, marfil, latón, oro, cian; carteles por contexto y efectos breves) y **DEC-032** («Taller de Relojería Vibrante»: plaza escalonada, chevrones animados, pads y emblemas 3D, marcos de plot por dueño, popups y HUD con gradientes; ART-019 integrado en ART-030).
+- **Propuestas aplicadas en código a falta de aprobación:** DEC-025 («taller de relojería fantástico»: carbón, marfil, latón, oro, cian; carteles por contexto y efectos breves).
+- **Aprobada con cambios aplicados en código:** **DEC-032** («Taller de Relojería Vibrante»: plaza escalada, chevrones animados, pads y emblemas 3D, marcos de plot por dueño, popups y HUD con gradientes; ART-019 integrado en ART-030).
 
 ---
 
@@ -91,7 +92,7 @@ Además de los 12 exclusivos hay **6 relojes generales** (bolsillo, pulsera, cro
 ## 5. Qué NO está aprobado todavía (para no presentarlo como canon)
 
 - **[[Propuesta-Arranque-y-Casas]]**. Guion y recompensa de arranque siguen abiertos. Casas, carga y avisos implementados en ART-030 según DEC-033.
-- **DEC-025 y DEC-032**. Dirección artística en revisión. Los seis scripts de ART-019 se integraron en ART-030.
+- **DEC-025**. Dirección artística en revisión.
 - **DEC-023** (precios y pases): decidida por Jhonn, pendiente de revisión de Zadiel; `MAX_TRAINED` limita hoy los pases altos.
 - **Cifras de balance** de DEC-003 a DEC-015 y la narrativa/personajes: propuestas documentales; lo jugable hoy se rige por las decisiones aprobadas arriba.
 - **ART-018** (piezas, iconos, `vfx_*` y 14 sonidos nuevos): reserva liberada en DOC-006; bocetos pendientes de revisión de Jhonn y contrato §7.3 sin completar.

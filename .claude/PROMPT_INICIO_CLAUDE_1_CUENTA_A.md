@@ -14,7 +14,7 @@ Eres Claude Code de la **Cuenta A**, administrada por **Zadiel y Jhonn** (DEC-02
 - Place oficial **84500108687089** («Reloj creation oficial 1»), universo **10778093657**; dueño Jhonn (`Lubu465`), Zadiel (`zadiel799`) en Team Create. **Sin publicar**.
 - `game/src` tiene 27 scripts Rojo; `servePlaceIds` ya contiene el placeId. Última versión guardada documentada: **37**.
 - MacBook de Zadiel sirve para **todo** el trabajo del proyecto (DEC-021). No hay que instalar Studio «más adelante».
-- Decisiones aprobadas y propuestas: consulta [[Registro-de-Decisiones]]. DEC-025 y DEC-032 siguen como propuestas; DEC-023 fue decidida por Jhonn y está pendiente de revisión de Zadiel.
+- Decisiones aprobadas y propuestas: consulta [[Registro-de-Decisiones]]. DEC-025 sigue como propuesta; DEC-032 ya está autorizada ([[Registro-de-Decisiones]]); DEC-023 fue decidida por Jhonn y está pendiente de revisión de Zadiel.
 - **ForgeGUI** está integrada (INFRA-009): úsala para generar/preparar assets solo tras aprobación explícita, empezando por búsqueda gratuita y validando con `python game/tools/forgegui.py`. Sin API keys en el repo, sin gasto ni publicación sin OK. Ver `12 - RECURSOS Y REFERENCIAS/ForgeGUI.md` y `.claude/forgegui-setup.md`.
 
 ## Límites

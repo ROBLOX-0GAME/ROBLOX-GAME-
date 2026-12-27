@@ -25,7 +25,7 @@ Empezar con **75 de velocidad** y una **Pieza del Legado** irremplazable, robar 
 2. **Robo con tensión:** piezas únicas por servidor, dueños que duermen y despiertan, botín que se pierde si atrapan al jugador.
 3. **Artesanía con identidad:** 4 clases de pieza por reloj, mesa guiada, 12 rarezas y penalización por piezas mezcladas (DEC-028).
 4. **Plot propio y economía viva:** vitrinas con ingreso pasivo y offline, mejoras, mascotas y hitos diarios (DEC-027, DEC-030).
-5. **Presentación legible y vibrante:** low-poly + PBR (DEC-016, DEC-018), iluminación (DEC-022) y feedback inmediato; la dirección «Taller de Relojería Vibrante» es **propuesta** (DEC-025, DEC-032).
+5. **Presentación legible y vibrante:** low-poly + PBR (DEC-016, DEC-018), iluminación (DEC-022) y feedback inmediato; la dirección «Taller de Relojería Vibrante» (DEC-032, **autorizada**; DEC-025, **propuesta**).
 
 > Estos cinco pilares se redactan a partir del código y el Registro; **la lista oficial de pilares del formulario sigue pendiente de aprobación formal** en esta nota.
 
@@ -39,13 +39,13 @@ Empezar con **75 de velocidad** y una **Pieza del Legado** irremplazable, robar 
 
 ## 6. Diferenciación
 
-La combinación de **simulador de velocidad con robo de piezas de relojería** y **armado artesanal con vitrinas productivas**, en un entorno low-poly/PBR de lectura rápida y catálogo propio sin marcas reales (DEC-031). La identidad narrativa y visual definitiva aún requiere aprobación (DEC-025, DEC-032).
+La combinación de **simulador de velocidad con robo de piezas de relojería** y **armado artesanal con vitrinas productivas**, en un entorno low-poly/PBR de lectura rápida y catálogo propio sin marcas reales (DEC-031). La identidad narrativa y visual definitiva aún requiere aprobación de DEC-025; DEC-032 ya está **autorizada**.
 
 ## 7. Objetivos del proyecto
 
 ### Corto plazo
 - Cerrar **INFRA-009** (ForgeGUI: decisión de plugin vs `.mcp.json`, API key propia y comprobación gratuita).
-- Cerrar **ART-018** (iconos, VFX y audio pendientes de subida/permisos e integración) y **ART-019 / DEC-032** (carga en place, pruebas §35 en PC y móvil, aprobación).
+- Cerrar **ART-018** (iconos, VFX y audio pendientes de subida/permisos e integración) y **ART-019 / DEC-032** (carga en place, pruebas §35 en PC y móvil; DEC-032 ya autorizada).
 - Revisar **DEC-023** (Zadiel), activar DataStores (API Services) y completar pruebas de compra y servidor real.
 
 ### Medio plazo
