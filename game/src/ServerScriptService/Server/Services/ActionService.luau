@@ -22,6 +22,7 @@ local BossService = require(script.Parent.BossService)
 local PetService = require(script.Parent.PetService)
 local MonetizationService = require(script.Parent.MonetizationService)
 local PlotService = require(script.Parent.PlotService)
+local TrainingService = require(script.Parent.TrainingService)
 
 local random = Random.new()
 
@@ -44,6 +45,12 @@ local ACTION_SOUNDS = {
 
 -- acción → estación requerida y función que la ejecuta
 local ACTIONS = {
+	stopTraining = {
+		run = function(_, _, _, player)
+			if not TrainingService.stop(player) then return false, "No estás entrenando." end
+			return true, "Dejaste de entrenar."
+		end,
+	},
 	-- station: estación compartida · plotPart: parte del plot PROPIO (DEV-008)
 	craft = {
 		plotPart = "workshop",

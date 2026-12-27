@@ -23,6 +23,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
 local GameData = require(Shared.GameData)
 local Commerce = require(Shared.Commerce)
+local Progress = require(Shared.TrainingProgress)
 local PlayerLogic = require(Shared.PlayerLogic) -- solo funciones de lectura (textos)
 
 local player = Players.LocalPlayer
@@ -751,7 +752,7 @@ local function renderPlotUpgrades()
 		string.format(
 			"Caminadora ×%s (+%s/s) · velocidad entrenada %s · suerte del plot +%.1f%%",
 			PlayerLogic.formatBig(state.treadmillMultiplier),
-			PlayerLogic.formatBig(state.trainPerSecond),
+			PlayerLogic.formatBig(state.trainPerSecond * state.speedMultiplier),
 			PlayerLogic.formatBig(state.trained),
 			state.plotLuck * 100
 		)
@@ -766,7 +767,16 @@ local function renderPlotUpgrades()
 			buttonText = "Comprar " .. formatNumber(cost)
 			enabled = state.coins >= cost
 		end
-		addRow(string.format("<b>%s</b>  (nivel %d/%d)\n%s", upgrade.name, level, upgrade.maxLevel, upgrade.desc), {
+		local detail = upgrade.desc
+		if upgradeId == "treadmill" and cost then
+			local goal = Progress.nextZone(state)
+			if goal then
+				local improved = Progress.nextZone(state, true)
+				detail = string.format("Zona %d · %s → %s de entrenamiento", goal.index,
+					Progress.duration(goal.seconds), Progress.duration(improved.seconds))
+			end
+		end
+		addRow(string.format("<b>%s</b>  (nivel %d/%d)\n%s", upgrade.name, level, upgrade.maxLevel, detail), {
 			{
 				text = buttonText,
 				enabled = enabled,
@@ -1516,16 +1526,6 @@ local function watchDistance()
 				elseif not isTraining and loop.IsPlaying then
 					loop:Stop()
 				end
-			end
-			if player:GetAttribute("Training") and state then
-				hud.training.Visible = true
-				hud.training.Text = string.format(
-					"Entrenando +%s/s · velocidad %s (pulsa la caminadora para parar)",
-					PlayerLogic.formatBig(state.trainPerSecond),
-					PlayerLogic.formatBig(state.speed)
-				)
-			else
-				hud.training.Visible = false
 			end
 			if openPanelId == "boss" then
 				local key = bossKey()

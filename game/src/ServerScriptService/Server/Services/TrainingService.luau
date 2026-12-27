@@ -14,6 +14,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared.Config)
+local Progress = require(Shared.TrainingProgress)
 local PlayerLogic = require(Shared.PlayerLogic)
 local CharacterService = require(script.Parent.CharacterService)
 local DataService = require(script.Parent.DataService)
@@ -22,7 +23,7 @@ local PlotService = require(script.Parent.PlotService)
 
 local TrainingService = {}
 
-local training = {} -- [Player] = true
+local training = {} -- [Player] = sesión propia de la caminadora
 
 local function getRoot(player)
 	local character = player.Character
@@ -31,13 +32,37 @@ end
 
 function TrainingService.stop(player, message)
 	if not training[player] then
-		return
+		return false
 	end
 	training[player] = nil
 	player:SetAttribute("Training", nil)
 	CharacterService.apply(player)
 	if message then
 		Net.notify(player, message, "info")
+	end
+	return true
+end
+
+local function runSession(player, session)
+	local interval = Config.TRAIN_TICK_SECONDS
+	while training[player] == session do
+		task.wait(math.max(0, session.last + interval - os.clock()))
+		if training[player] ~= session then return end
+		local data = DataService.get(player)
+		local root = getRoot(player)
+		local humanoid = root and root.Parent:FindFirstChildOfClass("Humanoid")
+		if not data or not humanoid or humanoid.Health <= 0 or not PlotService.isNear(player, "treadmill", Config.TREADMILL_DISTANCE) then
+			TrainingService.stop(player, "Dejaste de entrenar.")
+			return
+		end
+		local elapsed = Progress.elapsed(session.last, os.clock())
+		if elapsed > 0 then
+			session.last += elapsed
+			if PlayerLogic.trainTick(data, elapsed) > 0 then DataService.replicate(player) end
+		end
+		if data.trained >= Config.MAX_TRAINED then
+			TrainingService.stop(player, "¡Velocidad de entrenamiento al máximo!")
+		end
 	end
 end
 
@@ -56,7 +81,9 @@ local function start(player)
 		Net.notify(player, "Guarda tu botín antes de entrenar.", "error")
 		return
 	end
-	training[player] = true
+	local session = {last = os.clock()}
+	training[player] = session
+	task.defer(runSession, player, session)
 	player:SetAttribute("Training", true)
 	root.CFrame = CFrame.new(plot.treadmill.Position + Vector3.new(0, 3.5, 0))
 	CharacterService.apply(player)
@@ -64,7 +91,7 @@ local function start(player)
 		player,
 		string.format(
 			"Entrenando: +%s de velocidad por segundo. Pulsa la caminadora otra vez para parar.",
-			PlayerLogic.formatBig(Config.TRAIN_RATE * PlayerLogic.treadmillMultiplier(data))
+			PlayerLogic.formatBig(Config.TRAIN_RATE * PlayerLogic.treadmillMultiplier(data) * PlayerLogic.speedMultiplier(data))
 		),
 		"ok"
 	)
@@ -90,25 +117,6 @@ function TrainingService.init()
 	end
 	Players.PlayerRemoving:Connect(function(player)
 		training[player] = nil
-	end)
-
-	task.spawn(function()
-		while true do
-			task.wait(Config.TRAIN_TICK_SECONDS)
-			for player in training do
-				local data = DataService.get(player)
-				if not data or not PlotService.isNear(player, "treadmill", Config.TREADMILL_DISTANCE) then
-					TrainingService.stop(player, "Dejaste de entrenar.")
-				else
-					if PlayerLogic.trainTick(data, Config.TRAIN_TICK_SECONDS) > 0 then
-						DataService.replicate(player)
-					end
-					if data.trained >= Config.MAX_TRAINED then
-						TrainingService.stop(player, "¡Velocidad de entrenamiento al máximo!")
-					end
-				end
-			end
-		end
 	end)
 end
 
