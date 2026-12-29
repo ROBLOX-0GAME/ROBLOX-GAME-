@@ -1703,66 +1703,79 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Entrega** Código hasta 744b4e8. Studio guardado sin publicar. Ver [[Plan-de-Pruebas]] y [[UI-UX]].
 
 ### QA-003 — Multijugador
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-003
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-003
 - **Criterio** Verificar exclusión de botín, cierre y dos clientes.
+- **Resultado** Dos clientes simulados en Studio, diez rondas alternando zona abierta y cerrada. Cinco entregas únicas, mascota ajena y atributo VIP replicados, salida de un cliente. Quedan dos cuentas humanas, persecución y jefe cooperativo. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### QA-004 — Persistencia
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-004
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-004
 - **Criterio** Verificar bloqueo de sesión, recuperación y reconexión.
+- **Resultado** Bloqueo único por carga y rechazo de escrituras tardías. Cien reconexiones en memoria conservaron moneda, pieza y entrenamiento. Falta reconexión persistente de una cuenta de prueba. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### QA-005 — Rendimiento
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-005
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-005
 - **Criterio** Medir tiempos de fotograma y memoria por dispositivo.
+- **Resultado** Diagnóstico en ventanas de diez segundos. Escritorio e iPhone 17 Pro simulado, sin medición física ni mando. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### DEV-037 — Progresión
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-037
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-037
 - **Criterio** Comparar depósitos y tiempos con una variante desactivada.
+- **Resultado** Medición por zona, CSV y variante BetaEntrenamiento apagada. Ver [[Economia-y-Progresion]]. Faltan partidas humanas antes de revisar cifras. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### ART-031 — Relojes y piezas
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-031
+- **Estado** Entrega técnica en revisión
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-031
 - **Criterio** Entregar 18 diseños y cuatro piezas verificables.
+- **Resultado** Collection.blend, catálogo y 18 modelos en el visor de recompensas. Cuatro grupos de montaje por modelo, 926 piezas visuales comprobadas en conjunto. Revisión artística pendiente. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### ART-032 — Efectos y animación
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-032
+- **Estado** Entrega técnica en revisión
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-032
 - **Criterio** Animar ensamblaje y rareza con limpieza.
+- **Resultado** Montaje por grupos, giro y fundido en el visor con ruta de detalle reducido. Comprobada presentación de Astronomía y reconstrucción de los 18 modelos. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### ART-033 — Audio
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-033
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-033
 - **Criterio** Verificar archivos y conectar música y efectos con IDs válidos.
+- **Resultado** 26 archivos decodificados, música y efectos conectados por configuración. Faltan IDs de dos pistas y catorce efectos y su prueba de reproducción en la place. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### ART-034 — Cinemática
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-034
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-034
 - **Criterio** Pulir secuencia y ofrecer guion alternativo optativo.
+- **Resultado** Ritmo de lectura, marcas, cierre de cámara y guion BetaGuion apagado. Pendiente revisión narrativa y artística del equipo. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### UI-011 — Interfaz
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] UI-011
+- **Estado** Entrega técnica en revisión
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] UI-011
 - **Criterio** Mejorar legibilidad y navegación del taller.
+- **Resultado** Progreso de montaje y foco vertical entre filas en taller. Ensayo de navegación en móvil simulado. Pendiente mando físico. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### DEV-038 — Monetización
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-038
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-038
 - **Criterio** Validar catálogo, recibos y restricciones sin cobrar.
+- **Resultado** 23 precios regionales coincidentes y 7 productos con recibo reintentado y restaurado. Faltan otras regiones y compra autorizada. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### DEV-039 — Analíticas y retención
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-039
+- **Estado** Entrega técnica en revisión
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-039
 - **Criterio** Medir primera sesión y regreso desde servidor.
+- **Resultado** Cinco hitos para seis objetivos, regreso, duración y depósitos. Sin recogida en Studio. Falta validar eventos en una versión publicada por el equipo. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### QA-006 — Beta cerrada
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-006
+- **Estado** Validación pendiente
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-006
 - **Criterio** Preparar y verificar criterios de salida con evidencias.
+- **Resultado** Validación local y protocolo en [[11 - TESTING Y BUGS/Memoria-de-Area]]. Sin convocatoria externa. Faltan participantes y evidencia de dispositivos y persistencia. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
 
 ### ART-035 — Promoción
-- **Estado** En desarrollo
-- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-035
+- **Estado** Entrega técnica en revisión
+- Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-035
 - **Criterio** Entregar icono, miniaturas y avance de la colección.
+- **Resultado** Icono de 512, tres miniaturas de 1920 × 1080 y montaje promocional de 9 segundos con música del proyecto en art/promo. Sin publicación. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].

@@ -1,10 +1,10 @@
 # 📍 ESTADO DEL PROYECTO — BUILD A WATCH!
 
-> Actualización de DEV-036, 26 de diciembre de 2026. Fuentes [[Backlog]], [[Registro-de-Decisiones]], [[Plan-de-Pruebas]] y el árbol Rojo. Los cierres técnicos mantienen las revisiones humanas indicadas.
+> Actualización de la beta interna, 28 de diciembre de 2026. Fuentes [[Backlog]], [[Registro-de-Decisiones]], [[Plan-de-Pruebas]] y el árbol Rojo. Los cierres técnicos mantienen las revisiones humanas indicadas.
 
 ## 1. En una frase
 
-Build a Watch está guardado sin publicar en Studio, con 113 pruebas correctas en escritorio y móvil simulado. La validación con dos cuentas, los dispositivos físicos y las compras reales siguen abiertos.
+Build a Watch está guardado sin publicar en Studio, con 118 pruebas correctas en escritorio y móvil simulado. La validación con dos cuentas, los dispositivos físicos y las compras reales siguen abiertos.
 
 ## 2. Datos clave
 
@@ -12,10 +12,10 @@ Build a Watch está guardado sin publicar en Studio, con 113 pruebas correctas e
 |---|---|
 | Place oficial | **84500108687089** («Reloj creation oficial 1»), universo **10778093657** |
 | Dueño | Jhonn (**Lubu465**); Zadiel (**zadiel799**) colabora en Team Create |
-| Versión guardada | Guardado en Studio el 26 de diciembre tras DEV-036. **Sin publicar** |
+| Versión guardada | Guardado en Studio el 28 de diciembre, versión 114. **Sin publicar** |
 | Repositorio | `ROBLOX-0GAME/ROBLOX-GAME-` (**público**), rama `main`, flujo directo (DEC-009) |
 | Equipo | Zadiel y Jhonn deciden y revisan todo (DEC-020); Cuenta B sin asignar |
-| Código | `game/src` (74 scripts Luau con Rojo). `default.project.json` apunta a la place oficial |
+| Código | `game/src` (85 scripts Luau con Rojo). `default.project.json` apunta a la place oficial |
 | Arte | `art/` (Blender, Material Maker, Krita, Audacity) + **ForgeGUI** ([[ForgeGUI]], INFRA-009) |
 | Arranque de sesión | `.claude/PROMPT_DE_ARRANQUE.md` (DOC-005, histórico del 23 de diciembre. Ver esta nota para las prioridades actuales) |
 
@@ -46,9 +46,16 @@ DEV-035 añade brújula, guía de escape e historial de cinco entregas con tiemp
 
 DEV-034 incorpora rutas desde Carga, regreso guiado y aviso de cierre. Se verificaron 48 puertas y cinco recorridos. Ver [[Economia-y-Progresion]].
 
-QA-002 confirmó una sola entrega por objeto en copias de las 48 casas con dos perfiles de servidor y comprobó el reinicio del Cronómetro. El detalle de cada ensayo y sus límites está en [[Plan-de-Pruebas]]. Se consultaron 23 artículos sin comprar. Se simularon inventarios, recibos, bloqueo de sesión y primer ingreso. No se modificaron permisos. La compilación estática de game/tools/build.py --check comprueba 241 dependencias y avisa de la carga dinámica de PlayerModule en Intro.
+QA-002 confirmó una sola entrega por objeto en copias de las 48 casas con dos perfiles de servidor y comprobó el reinicio del Cronómetro. El detalle de cada ensayo y sus límites está en [[Plan-de-Pruebas]]. Se consultaron 23 artículos sin comprar. Se simularon inventarios, recibos, bloqueo de sesión y primer ingreso. No se modificaron permisos. La compilación estática de game/tools/build.py --check comprueba 265 dependencias y avisa de la carga dinámica de PlayerModule en Intro.
+
+### Ensayos del 28 de diciembre
+
+Dos clientes simulados completaron diez rondas, cinco depósitos, replicación de mascota y atributo VIP y salida de un cliente. Cien ciclos de reconexión en memoria y 23 precios de una región. Colección de 18 relojes en el visor de armado, montaje animado, taller y presentación de la historia. Guion alternativo y entrenamiento de prueba apagados. Material promocional en `art/promo`. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]] para resultados y límites.
 
 ## 6. Pendientes
+
+Beta con personas, dispositivos físicos, persistencia en servicio, medición de rutas largas, analíticas tras publicación autorizada por el equipo, validación regional y 16 IDs de audio. La simulación anterior cubre solo una parte de los siguientes escenarios.
+
 
 1. Verificar con dos cuentas la visibilidad de mascotas ajenas, la etiqueta VIP, competencia por la misma pieza, persecución y persistencia al reconectar. Probar primera cuenta real y dispositivos físicos.
 2. Revisar con Zadiel y Jhonn los bocetos de ART-018, el guion, la caja y el NPC, DEC-025 y el balance de pases altos DEC-023. Evaluar los saldos anteriores sin procedencia en perfiles con recibos.

@@ -26,3 +26,6 @@
 - INFRA-001 se integró con [PR #1](https://github.com/ROBLOX-0GAME/ROBLOX-GAME-/pull/1). Lee [[ACTIVE_TASKS]] antes de tomar rutas.
 
 **Inicio:** 2026-11-19. **Actualización:** al cerrar una tarea del área.
+
+### 2026-12-28 · Preparación de beta y colección
+Zadiel encargó trece tareas, confirmó rutas y autorizó analíticas agregadas y experimentos apagados. Jhonn revisa. Reserva 0935748 y código 0cad567 en main. Guardado 114 sin publicación. Véanse [[Backlog]], [[11 - TESTING Y BUGS/Memoria-de-Area]] y [[Economia-y-Progresion]]. La reserva de ART-019 permanece ajena a este bloque. La liberación de rutas cierra la edición de esta entrega. Las pruebas externas y la revisión de diseño siguen abiertas.
