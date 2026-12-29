@@ -1,0 +1,138 @@
+{
+  "unidad": "stud",
+  "ejes": "X derecha, Y arriba, Z hacia la salida. Local +Z es el frente.",
+  "palette": {
+    "ink": "152344",
+    "blue": "2055EE",
+    "cyan": "00D9F4",
+    "teal": "0088AC",
+    "gold": "FFCE13",
+    "ochre": "F28D06",
+    "pink": "FF58A2",
+    "red": "FF314D",
+    "orange": "FF851B",
+    "green": "41D950",
+    "mint": "18E5A5",
+    "grass": "79DF39",
+    "leaf": "21AD47",
+    "lime": "AEF439",
+    "ivory": "FFF2CF",
+    "white": "FFFFFF",
+    "milk": "F7FCFF",
+    "oak": "9D542D",
+    "brown": "783C27",
+    "violet": "A354FF",
+    "lilac": "DBBCFF",
+    "stone": "D9D1EF",
+    "black": "110F23",
+    "glass": "96F6FF",
+    "road": "414A70",
+    "mud": "BD7739",
+    "sand": "F2BB6D"
+  },
+  "talleres": [
+    {
+      "id": "T01",
+      "theta": -75,
+      "x": -81.13776940828174,
+      "z": -21.740799788611742,
+      "yaw": 75,
+      "hex": "FF314D"
+    },
+    {
+      "id": "T02",
+      "theta": -45,
+      "x": -59.39696961966999,
+      "z": -59.396969619669996,
+      "yaw": 45,
+      "hex": "FF851B"
+    },
+    {
+      "id": "T03",
+      "theta": -15,
+      "x": -21.740799788611742,
+      "z": -81.13776940828174,
+      "yaw": 15,
+      "hex": "FFCE13"
+    },
+    {
+      "id": "T04",
+      "theta": 15,
+      "x": 21.740799788611742,
+      "z": -81.13776940828174,
+      "yaw": -15,
+      "hex": "41D950"
+    },
+    {
+      "id": "T05",
+      "theta": 45,
+      "x": 59.39696961966999,
+      "z": -59.396969619669996,
+      "yaw": -45,
+      "hex": "00D9F4"
+    },
+    {
+      "id": "T06",
+      "theta": 75,
+      "x": 81.13776940828174,
+      "z": -21.740799788611742,
+      "yaw": -75,
+      "hex": "A354FF"
+    }
+  ],
+  "puestos": [
+    {
+      "id": "MOCHILA",
+      "x": 88,
+      "z": 58,
+      "yaw": 180
+    },
+    {
+      "id": "CRONO",
+      "x": 58,
+      "z": 58,
+      "yaw": 180
+    },
+    {
+      "id": "CRIADERO",
+      "x": 28,
+      "z": 58,
+      "yaw": 180
+    },
+    {
+      "id": "ROBUX",
+      "x": -32,
+      "z": 58,
+      "yaw": 180
+    },
+    {
+      "id": "TIENDA",
+      "x": -70,
+      "z": 58,
+      "yaw": 180
+    }
+  ],
+  "salida": [
+    0,
+    0,
+    65
+  ],
+  "tiko": [
+    0,
+    0,
+    0
+  ],
+  "plaza": 49,
+  "pista": [
+    18,
+    50
+  ],
+  "zonaEjemplo": {
+    "inicio": 72,
+    "fin": 260,
+    "casasZ": [
+      117,
+      208
+    ]
+  }
+}

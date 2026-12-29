@@ -1,0 +1,973 @@
+{
+  "Edit": {
+    "StarterPlayer": {
+      "classes": {
+        "Folder": 1,
+        "StarterPlayerScripts": 1,
+        "ModuleScript": 20,
+        "LocalScript": 9,
+        "StarterCharacterScripts": 1
+      },
+      "total": 32,
+      "children": {
+        "StarterCharacterScripts": "StarterCharacterScripts",
+        "StarterPlayerScripts": "StarterPlayerScripts"
+      },
+      "attributes": {}
+    },
+    "tags": {},
+    "Lighting": {
+      "classes": {
+        "Atmosphere": 2,
+        "Sky": 1,
+        "ColorCorrectionEffect": 1,
+        "BloomEffect": 1
+      },
+      "total": 5,
+      "children": {
+        "Atmosphere": "Atmosphere",
+        "Sky": "Sky",
+        "ColorCorrection": "ColorCorrectionEffect",
+        "Bloom": "BloomEffect"
+      },
+      "attributes": {}
+    },
+    "SoundService": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "ServerStorage": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "ReplicatedFirst": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "Workspace": {
+      "classes": {
+        "SunRaysEffect": 1,
+        "Camera": 1,
+        "Script": 1,
+        "Terrain": 1,
+        "BloomEffect": 1,
+        "SurfaceGui": 2,
+        "ColorCorrectionEffect": 1,
+        "BlurEffect": 1
+      },
+      "total": 9,
+      "children": {
+        "SunRays": "SunRaysEffect",
+        "Camera": "Camera",
+        "Blur": "BlurEffect",
+        "Terrain": "Terrain",
+        "Bloom": "BloomEffect",
+        "Script": "Script",
+        "ColorCorrection": "ColorCorrectionEffect",
+        "SurfaceGui": "SurfaceGui"
+      },
+      "attributes": {}
+    },
+    "StarterGui": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "LocalizationService": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "remotes": [],
+    "ServerScriptService": {
+      "classes": {
+        "Folder": 3,
+        "Script": 3,
+        "ModuleScript": 35
+      },
+      "total": 41,
+      "children": {
+        "Server": "Folder"
+      },
+      "attributes": {}
+    },
+    "ReplicatedStorage": {
+      "classes": {
+        "Folder": 2,
+        "Attachment": 72,
+        "ModuleScript": 18,
+        "SurfaceAppearance": 484,
+        "MeshPart": 542,
+        "Model": 243,
+        "PackageLink": 72
+      },
+      "total": 1433,
+      "children": {
+        "Assets": "Folder",
+        "Shared": "Folder",
+        "Corte Lunar - Selene y Alba": "Model",
+        "Corte Lunar - Relieve": "Model",
+        "Corte Lunar - Caldera y Cosmos": "Model"
+      },
+      "attributes": {
+        "TipoCalibre": 18,
+        "Clase": 72,
+        "Reloj": 90,
+        "Rareza": 90
+      }
+    }
+  },
+  "Server": {
+    "StarterPlayer": {
+      "classes": {
+        "Folder": 2,
+        "StarterPlayerScripts": 1,
+        "ModuleScript": 74,
+        "LocalScript": 13,
+        "StarterCharacterScripts": 1
+      },
+      "total": 91,
+      "children": {
+        "StarterCharacterScripts": "StarterCharacterScripts",
+        "StarterPlayerScripts": "StarterPlayerScripts"
+      },
+      "attributes": {}
+    },
+    "tags": {
+      "LobbySpinner": 7,
+      "RelojExhibido": 1,
+      "LobbyPad": 23,
+      "LobbyChevron": 14,
+      "Station": 17,
+      "GuideHouse": 1,
+      "SpeedGate": 12,
+      "PiezaRobable": 288,
+      "PlotTreadmill": 6,
+      "PlotBorder": 24
+    },
+    "Lighting": {
+      "classes": {
+        "Atmosphere": 2,
+        "Sky": 1,
+        "ColorCorrectionEffect": 1,
+        "BloomEffect": 1
+      },
+      "total": 5,
+      "children": {
+        "Atmosphere": "Atmosphere",
+        "Sky": "Sky",
+        "ColorCorrection": "ColorCorrectionEffect",
+        "Bloom": "BloomEffect"
+      },
+      "attributes": {}
+    },
+    "SoundService": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "ServerStorage": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "ReplicatedFirst": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "Workspace": {
+      "classes": {
+        "Vector3Value": 77,
+        "NoCollisionConstraint": 19,
+        "SurfaceAppearance": 739,
+        "MeshPart": 2376,
+        "WeldConstraint": 6,
+        "Folder": 18,
+        "BallSocketConstraint": 14,
+        "BloomEffect": 1,
+        "Attachment": 62,
+        "Script": 2,
+        "Terrain": 1,
+        "WrapLayer": 2,
+        "Camera": 2,
+        "TextLabel": 173,
+        "RigidConstraint": 5,
+        "HumanoidDescription": 1,
+        "Frame": 90,
+        "BindableFunction": 1,
+        "Pants": 1,
+        "ProximityPrompt": 311,
+        "AccessoryDescription": 5,
+        "UIPadding": 85,
+        "Shirt": 1,
+        "LocalScript": 1,
+        "Smoke": 1,
+        "Part": 1379,
+        "SurfaceGui": 2,
+        "SunRaysEffect": 1,
+        "Accessory": 5,
+        "Animation": 27,
+        "StringValue": 23,
+        "Status": 1,
+        "UIStroke": 85,
+        "FaceControls": 1,
+        "ImageLabel": 5,
+        "Humanoid": 1,
+        "NumberValue": 18,
+        "Animator": 1,
+        "BodyPartDescription": 6,
+        "UICorner": 90,
+        "AnimationConstraint": 15,
+        "SpawnLocation": 1,
+        "BlurEffect": 1,
+        "BodyColors": 1,
+        "PointLight": 61,
+        "ColorCorrectionEffect": 1,
+        "Model": 2000,
+        "BillboardGui": 88,
+        "WrapTarget": 15,
+        "UIGradient": 85,
+        "PackageLink": 1666
+      },
+      "total": 9573,
+      "children": {
+        "Script": "Script",
+        "Terrain": "Terrain",
+        "SurfaceGui": "SurfaceGui",
+        "SunRays": "SunRaysEffect",
+        "Camera": "Camera",
+        "ColorCorrection": "ColorCorrectionEffect",
+        "Bloom": "BloomEffect",
+        "Mapa": "Folder",
+        "Blur": "BlurEffect"
+      },
+      "attributes": {
+        "StationId": 27,
+        "SpinSpeed": 7,
+        "TiltZ": 7,
+        "MinSpeed": 12,
+        "Clase": 240,
+        "Rareza": 241,
+        "TipoCalibre": 46,
+        "Mueble": 240,
+        "BossGoal": 1,
+        "BaseY": 7,
+        "ClasePieza": 240,
+        "PlotIndex": 24,
+        "ChevronIndex": 14,
+        "Rarity": 289,
+        "LinearVelocity": 2,
+        "RBXRefinementScale": 3,
+        "BossActive": 1,
+        "ZonaPieza": 240,
+        "OwnerUserId": 8,
+        "TiltX": 7,
+        "BossEndsAt": 1,
+        "ZoneIndex": 12,
+        "Tipo": 384,
+        "BaseTransparency": 23,
+        "BossNextAt": 1,
+        "BossPoints": 1,
+        "Reloj": 241
+      }
+    },
+    "StarterGui": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "LocalizationService": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "remotes": {
+      "ReplicatedStorage.Remotes.Action": "RemoteFunction",
+      "ReplicatedStorage.Remotes.Sound": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnUnmuted": "RemoteEvent",
+      "ReplicatedStorage.BetaRace": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnMuted": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnNewMessage": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnNewSystemMessage": "RemoteEvent",
+      "ReplicatedStorage.Remotes.Notify": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnMainChannelSet": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.SetBlockedUserIdsRequest": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnMessageDoneFiltering": "RemoteEvent",
+      "ReplicatedStorage.Remotes.Announce": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.MutePlayerRequest": "RemoteFunction",
+      "ReplicatedStorage.Remotes.OpenPanel": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.GetInitDataRequest": "RemoteFunction",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnChannelLeft": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnChannelJoined": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.ChannelNameColorUpdated": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.UnMutePlayerRequest": "RemoteFunction",
+      "ReplicatedStorage.Remotes.State": "RemoteEvent"
+    },
+    "ServerScriptService": {
+      "classes": {
+        "Folder": 3,
+        "Script": 4,
+        "ModuleScript": 39
+      },
+      "total": 46,
+      "children": {
+        "ChatServiceRunner": "Script",
+        "Server": "Folder"
+      },
+      "attributes": {}
+    },
+    "ReplicatedStorage": {
+      "classes": {
+        "RemoteEvent": 17,
+        "ModuleScript": 18,
+        "SurfaceAppearance": 484,
+        "MeshPart": 542,
+        "Folder": 4,
+        "Model": 243,
+        "Attachment": 72,
+        "RemoteFunction": 4,
+        "PackageLink": 72
+      },
+      "total": 1456,
+      "children": {
+        "DefaultChatSystemChatEvents": "Folder",
+        "Assets": "Folder",
+        "Shared": "Folder",
+        "Corte Lunar - Selene y Alba": "Model",
+        "BetaRace": "RemoteEvent",
+        "Remotes": "Folder",
+        "Corte Lunar - Relieve": "Model",
+        "Corte Lunar - Caldera y Cosmos": "Model"
+      },
+      "attributes": {
+        "TipoCalibre": 18,
+        "Clase": 72,
+        "Reloj": 90,
+        "Rareza": 90
+      }
+    }
+  },
+  "Client": {
+    "StarterPlayer": {
+      "classes": {
+        "Folder": 2,
+        "StarterPlayerScripts": 1,
+        "ModuleScript": 74,
+        "LocalScript": 13,
+        "StarterCharacterScripts": 1
+      },
+      "total": 91,
+      "children": {
+        "StarterPlayerScripts": "StarterPlayerScripts",
+        "StarterCharacterScripts": "StarterCharacterScripts"
+      },
+      "attributes": {}
+    },
+    "tags": {
+      "LobbySpinner": 7,
+      "LobbyPad": 23,
+      "Station": 17,
+      "RelojExhibido": 1,
+      "GuideHouse": 1,
+      "LobbyChevron": 14,
+      "PlotTreadmill": 6,
+      "SpeedGate": 12,
+      "PiezaRobable": 288,
+      "PlotBorder": 24
+    },
+    "Lighting": {
+      "classes": {
+        "Atmosphere": 2,
+        "ColorCorrectionEffect": 1,
+        "Sky": 1,
+        "BloomEffect": 1
+      },
+      "total": 5,
+      "children": {
+        "Atmosphere": "Atmosphere",
+        "ColorCorrection": "ColorCorrectionEffect",
+        "Sky": "Sky",
+        "Bloom": "BloomEffect"
+      },
+      "attributes": {}
+    },
+    "SoundService": {
+      "classes": {
+        "Sound": 6
+      },
+      "total": 6,
+      "children": {
+        "sfx_guardar_botin": "Sound",
+        "sfx_comprar": "Sound",
+        "sfx_boton": "Sound",
+        "sfx_robar": "Sound",
+        "sfx_subir_nivel": "Sound",
+        "sfx_entrenar": "Sound"
+      },
+      "attributes": {}
+    },
+    "ReplicatedFirst": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "ServerStorage": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "PlayerGui": {
+      "classes": {
+        "UIPadding": 79,
+        "LocalScript": 1,
+        "UIAspectRatioConstraint": 6,
+        "StringValue": 1,
+        "UIScale": 13,
+        "TextButton": 101,
+        "UIStroke": 176,
+        "ImageLabel": 133,
+        "UICorner": 205,
+        "UISizeConstraint": 2,
+        "ScreenGui": 6,
+        "ImageButton": 10,
+        "UITextSizeConstraint": 322,
+        "UIGridLayout": 12,
+        "TextLabel": 259,
+        "UIGradient": 13,
+        "TextBox": 1,
+        "Frame": 179,
+        "ScrollingFrame": 6,
+        "UIListLayout": 11
+      },
+      "total": 1536,
+      "children": {
+        "BuildAWatchUI": "ScreenGui",
+        "BubbleChat": "ScreenGui",
+        "Freecam": "ScreenGui",
+        "ProximityPrompts": "ScreenGui",
+        "TiempoDeBusqueda": "ScreenGui",
+        "Chat": "ScreenGui"
+      },
+      "attributes": {
+        "Loaded": 129,
+        "FreecamEnabled": 1
+      }
+    },
+    "Workspace": {
+      "classes": {
+        "Vector3Value": 77,
+        "NoCollisionConstraint": 19,
+        "Highlight": 1,
+        "SurfaceAppearance": 739,
+        "MeshPart": 2899,
+        "SpecialMesh": 29,
+        "WeldConstraint": 6,
+        "Folder": 47,
+        "BallSocketConstraint": 14,
+        "BloomEffect": 1,
+        "Attachment": 77,
+        "WrapLayer": 2,
+        "Script": 2,
+        "RigidConstraint": 5,
+        "Terrain": 1,
+        "Beam": 1,
+        "Pants": 1,
+        "Shirt": 1,
+        "BodyColors": 1,
+        "Camera": 1,
+        "TextLabel": 198,
+        "BindableFunction": 1,
+        "HumanoidDescription": 1,
+        "Frame": 113,
+        "Animation": 27,
+        "StringValue": 23,
+        "ProximityPrompt": 311,
+        "AccessoryDescription": 5,
+        "UIPadding": 91,
+        "ParticleEmitter": 9,
+        "LocalScript": 1,
+        "Smoke": 1,
+        "FaceControls": 1,
+        "SurfaceGui": 21,
+        "SunRaysEffect": 1,
+        "Accessory": 5,
+        "NumberValue": 18,
+        "Animator": 1,
+        "Status": 1,
+        "UIStroke": 114,
+        "Sound": 9,
+        "ImageLabel": 5,
+        "Humanoid": 1,
+        "Trail": 5,
+        "WrapTarget": 15,
+        "BodyPartDescription": 6,
+        "UICorner": 119,
+        "AnimationConstraint": 15,
+        "SpawnLocation": 1,
+        "BlurEffect": 1,
+        "UITextSizeConstraint": 6,
+        "PointLight": 65,
+        "UIGradient": 85,
+        "Model": 2008,
+        "Part": 4513,
+        "BillboardGui": 88,
+        "ColorCorrectionEffect": 1,
+        "PackageLink": 1666
+      },
+      "total": 13476,
+      "children": {
+        "EfectosLocales": "Folder",
+        "Relojeria": "Folder",
+        "Blur": "BlurEffect",
+        "Script": "Script",
+        "Terrain": "Terrain",
+        "Paseos": "Folder",
+        "Distritos": "Folder",
+        "SurfaceGui": "SurfaceGui",
+        "SunRays": "SunRaysEffect",
+        "Camera": "Camera",
+        "ColorCorrection": "ColorCorrectionEffect",
+        "BarrioRelojero": "Folder",
+        "Mapa": "Folder",
+        "CiudadRelojera": "Folder",
+        "DetallesRelojeros": "Model",
+        "Bloom": "BloomEffect"
+      },
+      "attributes": {
+        "StationId": 27,
+        "SpinSpeed": 7,
+        "TiltZ": 7,
+        "MinSpeed": 12,
+        "Clase": 240,
+        "Rareza": 241,
+        "TipoCalibre": 46,
+        "Mueble": 240,
+        "BossGoal": 1,
+        "BaseY": 7,
+        "OwnerUserId": 8,
+        "ClasePieza": 240,
+        "Reloj": 241,
+        "ChevronIndex": 14,
+        "Rarity": 289,
+        "LinearVelocity": 2,
+        "RBXRefinementScale": 3,
+        "BossActive": 1,
+        "ZonaPieza": 240,
+        "PlotIndex": 24,
+        "TiltX": 7,
+        "BossEndsAt": 1,
+        "ZoneIndex": 12,
+        "Tipo": 384,
+        "BaseTransparency": 23,
+        "BossNextAt": 1,
+        "BossPoints": 1,
+        "Prototipos": 2
+      }
+    },
+    "StarterGui": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "LocalizationService": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "remotes": {
+      "ReplicatedStorage.Remotes.Action": "RemoteFunction",
+      "ReplicatedStorage.Remotes.Sound": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnUnmuted": "RemoteEvent",
+      "ReplicatedStorage.BetaRace": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnMuted": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnNewMessage": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnNewSystemMessage": "RemoteEvent",
+      "ReplicatedStorage.Remotes.Notify": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnMainChannelSet": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.GetInitDataRequest": "RemoteFunction",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnMessageDoneFiltering": "RemoteEvent",
+      "ReplicatedStorage.Remotes.OpenPanel": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.MutePlayerRequest": "RemoteFunction",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.SetBlockedUserIdsRequest": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnChannelLeft": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.OnChannelJoined": "RemoteEvent",
+      "ReplicatedStorage.Remotes.State": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.ChannelNameColorUpdated": "RemoteEvent",
+      "ReplicatedStorage.DefaultChatSystemChatEvents.UnMutePlayerRequest": "RemoteFunction",
+      "ReplicatedStorage.Remotes.Announce": "RemoteEvent"
+    },
+    "ServerScriptService": {
+      "classes": [],
+      "total": 0,
+      "children": [],
+      "attributes": {}
+    },
+    "ReplicatedStorage": {
+      "classes": {
+        "RemoteEvent": 17,
+        "ModuleScript": 18,
+        "SurfaceAppearance": 484,
+        "MeshPart": 542,
+        "Folder": 4,
+        "Model": 243,
+        "Attachment": 72,
+        "RemoteFunction": 4,
+        "PackageLink": 72
+      },
+      "total": 1456,
+      "children": {
+        "DefaultChatSystemChatEvents": "Folder",
+        "Assets": "Folder",
+        "Shared": "Folder",
+        "Corte Lunar - Selene y Alba": "Model",
+        "BetaRace": "RemoteEvent",
+        "Remotes": "Folder",
+        "Corte Lunar - Relieve": "Model",
+        "Corte Lunar - Caldera y Cosmos": "Model"
+      },
+      "attributes": {
+        "Clase": 72,
+        "TipoCalibre": 18,
+        "Reloj": 90,
+        "Rareza": 90
+      }
+    }
+  },
+  "anclajes": [
+    [
+      "Workspace.Mapa.Plots.Plot4.Taller",
+      "workshop",
+      26.9,
+      2,
+      -177.7,
+      -0.24,
+      0.97
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot2.PanelDelPlot",
+      "plot",
+      -62.6,
+      2.5,
+      -118.6,
+      0.67,
+      0.74
+    ],
+    [
+      "Workspace.Mapa.Tienda Robux.Mostrador",
+      "robux",
+      -40,
+      2.5,
+      8,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot6.Taller",
+      "workshop",
+      104.3,
+      2,
+      -108,
+      -0.94,
+      0.34
+    ],
+    [
+      "Workspace.Mapa.Criadero.Mostrador",
+      "pets",
+      40,
+      2.5,
+      8,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot4.PanelDelPlot",
+      "plot",
+      5.3,
+      2.5,
+      -149.1,
+      -0.24,
+      0.97
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot6.PanelDelPlot",
+      "plot",
+      68.5,
+      2.5,
+      -109.8,
+      -0.94,
+      0.34
+    ],
+    [
+      "Workspace.Mapa.Mochila y Carga.Mostrador",
+      "carry",
+      115,
+      2.5,
+      8,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot1.Taller",
+      "workshop",
+      -104.3,
+      2,
+      -108,
+      0.94,
+      0.34
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot1.PanelDelPlot",
+      "plot",
+      -78.1,
+      2.5,
+      -83.5,
+      0.94,
+      0.34
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot3.Taller",
+      "workshop",
+      -26.9,
+      2,
+      -177.7,
+      0.24,
+      0.97
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot3.PanelDelPlot",
+      "plot",
+      -32.5,
+      2.5,
+      -142.3,
+      0.24,
+      0.97
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot5.Taller",
+      "workshop",
+      74.3,
+      2,
+      -152.5,
+      -0.67,
+      0.74
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot5.PanelDelPlot",
+      "plot",
+      41.8,
+      2.5,
+      -137.3,
+      -0.67,
+      0.74
+    ],
+    [
+      "Workspace.Mapa.Cronómetro Maestro.Mostrador",
+      "boss",
+      80,
+      2.5,
+      8,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Tienda.Mostrador",
+      "shop",
+      -80,
+      2.5,
+      8,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot2.Taller",
+      "workshop",
+      -74.3,
+      2,
+      -152.5,
+      0.67,
+      0.74
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot1.Caminadora",
+      "PlotTreadmill",
+      -63.9,
+      0.5,
+      -93.3,
+      0.94,
+      0.34
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot5.Caminadora",
+      "PlotTreadmill",
+      45.5,
+      0.5,
+      -120.5,
+      -0.67,
+      0.74
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot2.Caminadora",
+      "PlotTreadmill",
+      -45.5,
+      0.5,
+      -120.5,
+      0.67,
+      0.74
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot3.Caminadora",
+      "PlotTreadmill",
+      -16.5,
+      0.5,
+      -136,
+      0.24,
+      0.97
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot4.Caminadora",
+      "PlotTreadmill",
+      16.5,
+      0.5,
+      -136,
+      -0.24,
+      0.97
+    ],
+    [
+      "Workspace.Mapa.Plots.Plot6.Caminadora",
+      "PlotTreadmill",
+      63.9,
+      0.5,
+      -93.3,
+      -0.94,
+      0.34
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona10_goldenvalley.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      5270,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona5_millionaires.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      925,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona6_yachts.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      1366,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona11_imperial.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      7216,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona1_humble.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      25,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona7_financial.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      1958,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona12_timecitadel.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      9839,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona2_worker.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      165,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona8_island.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      2754,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona3_residential.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      350,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona9_crystalcity.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      3826,
+      0,
+      -1
+    ],
+    [
+      "Workspace.Mapa.Zonas.Zona4_mansions.PuertaDeVelocidad.Barrera",
+      "SpeedGate",
+      0,
+      20,
+      596,
+      0,
+      -1
+    ]
+  ]
+}

@@ -1,0 +1,358 @@
+[
+  {
+    "imagen": "01_Aerea",
+    "origenXYZ": [
+      136,
+      196,
+      215
+    ],
+    "objetivoXYZ": [
+      0,
+      0,
+      -21
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 317,
+    "aspecto": 1.48,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "02_Planta",
+    "origenXYZ": [
+      0,
+      340,
+      -24
+    ],
+    "objetivoXYZ": [
+      0,
+      0,
+      -24
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 265,
+    "aspecto": 1.22,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "03_Frente",
+    "origenXYZ": [
+      0,
+      15,
+      56
+    ],
+    "objetivoXYZ": [
+      0,
+      11,
+      -7
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 29,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 38.492,
+    "aspecto": 1.77778,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "04_Izquierda",
+    "origenXYZ": [
+      -284,
+      81,
+      4
+    ],
+    "objetivoXYZ": [
+      0,
+      7,
+      -22
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 228,
+    "aspecto": 2.29,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "05_Derecha",
+    "origenXYZ": [
+      284,
+      81,
+      4
+    ],
+    "objetivoXYZ": [
+      0,
+      7,
+      -22
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 228,
+    "aspecto": 2.29,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "06_Reverso",
+    "origenXYZ": [
+      0,
+      119,
+      -273
+    ],
+    "objetivoXYZ": [
+      0,
+      4,
+      -19
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 284,
+    "aspecto": 1.92,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "07_Inferior",
+    "origenXYZ": [
+      0,
+      -340,
+      -24
+    ],
+    "objetivoXYZ": [
+      0,
+      0,
+      -24
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 265,
+    "aspecto": 1.22,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "08_Contrapicado",
+    "origenXYZ": [
+      6,
+      2.85,
+      25
+    ],
+    "objetivoXYZ": [
+      0,
+      12.5,
+      0
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 22,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 67.263,
+    "aspecto": 1.23,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "09_Salida",
+    "origenXYZ": [
+      0,
+      10,
+      22
+    ],
+    "objetivoXYZ": [
+      0,
+      9,
+      66
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 21,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 51.425,
+    "aspecto": 1.78,
+    "grupo": "All"
+  },
+  {
+    "imagen": "10_Puestos",
+    "origenXYZ": [
+      58,
+      11,
+      26
+    ],
+    "objetivoXYZ": [
+      58,
+      9,
+      57
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 11,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 75.066,
+    "aspecto": 2.13,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "11_Taller",
+    "origenXYZ": [
+      3,
+      24,
+      -29
+    ],
+    "objetivoXYZ": [
+      21,
+      5,
+      -80
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 34,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 36.617,
+    "aspecto": 1.6,
+    "grupo": "Lobby"
+  },
+  {
+    "imagen": "12_Barrio",
+    "origenXYZ": [
+      0,
+      9,
+      81
+    ],
+    "objetivoXYZ": [
+      23,
+      7,
+      119
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 24,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 45.696,
+    "aspecto": 1.78,
+    "grupo": "Ruta"
+  },
+  {
+    "imagen": "13_Mansiones",
+    "origenXYZ": [
+      -3,
+      11,
+      170
+    ],
+    "objetivoXYZ": [
+      30,
+      7,
+      207
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 29,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 38.448,
+    "aspecto": 1.78,
+    "grupo": "Ruta"
+  },
+  {
+    "imagen": "14_Perfil_Tiko",
+    "origenXYZ": [
+      -43,
+      12,
+      10
+    ],
+    "objetivoXYZ": [
+      0,
+      12,
+      0
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 39,
+    "aspecto": 1.27,
+    "grupo": "Tiko"
+  },
+  {
+    "imagen": "15_Tiko_atras",
+    "origenXYZ": [
+      0,
+      13,
+      -44
+    ],
+    "objetivoXYZ": [
+      0,
+      12,
+      0
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 39,
+    "aspecto": 1.27,
+    "grupo": "Tiko"
+  },
+  {
+    "imagen": "16_Tiko_frente",
+    "origenXYZ": [
+      0,
+      13,
+      44
+    ],
+    "objetivoXYZ": [
+      0,
+      12,
+      0
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 39,
+    "aspecto": 1.27,
+    "grupo": "Tiko"
+  },
+  {
+    "imagen": "17_Mercado",
+    "origenXYZ": [
+      0,
+      62,
+      -25
+    ],
+    "objetivoXYZ": [
+      0,
+      2,
+      51
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 219,
+    "aspecto": 2.65,
+    "grupo": "All"
+  },
+  {
+    "imagen": "18_Taller_planta",
+    "origenXYZ": [
+      21.7408,
+      110,
+      -81.1378
+    ],
+    "objetivoXYZ": [
+      21.7408,
+      0,
+      -81.1378
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 59,
+    "aspecto": 1.13,
+    "grupo": "T04"
+  },
+  {
+    "imagen": "19_Calle",
+    "origenXYZ": [
+      0,
+      170,
+      179
+    ],
+    "objetivoXYZ": [
+      0,
+      0,
+      164
+    ],
+    "proyeccion": "ortografica",
+    "anchoStuds": 235,
+    "aspecto": 1.16,
+    "grupo": "Ruta"
+  },
+  {
+    "imagen": "20_Jugador",
+    "origenXYZ": [
+      0,
+      10.5,
+      57
+    ],
+    "objetivoXYZ": [
+      0,
+      11,
+      -5
+    ],
+    "proyeccion": "perspectiva",
+    "focalMM": 21,
+    "sensorHorizontalMM": 36,
+    "fovVerticalGrados": 51.481,
+    "aspecto": 1.77778,
+    "grupo": "Lobby"
+  }
+]

@@ -1,0 +1,352 @@
+{
+  "version": 2,
+  "unidad": "px lógicos del área segura",
+  "base": [
+    1440,
+    810
+  ],
+  "colores": {
+    "tinta": "#142249",
+    "papel": "#FFFFFF",
+    "superficie": "#E8F6FF",
+    "secundario": "#425777",
+    "progreso": "#13FAD0",
+    "moneda": "#FFDE24",
+    "error": "#FF314D"
+  },
+  "geometriaXYWH": {
+    "stats": [
+      25,
+      86,
+      225,
+      235
+    ],
+    "mision": [
+      458,
+      23,
+      524,
+      69
+    ],
+    "velocidad": [
+      30,
+      712,
+      218,
+      56
+    ],
+    "acciones": [
+      1215,
+      230,
+      191,
+      300
+    ],
+    "taller": [
+      567,
+      716,
+      306,
+      58
+    ],
+    "modal": [
+      274,
+      133,
+      892,
+      549
+    ]
+  },
+  "componentes": {
+    "boton": {
+      "ancho": 88,
+      "alto": 84,
+      "radio": 21,
+      "borde": 4,
+      "sombraY": 4,
+      "espacio": [
+        15,
+        24
+      ]
+    },
+    "icono": 66,
+    "modal": {
+      "margen": 34,
+      "radio": 35,
+      "altoCabecera": 91,
+      "botonCerrar": 74,
+      "oscurecimiento": 0.67
+    },
+    "tactilMinimo": 48
+  },
+  "atajosObservados_etiquetasPorValidar": {
+    "B": "mochila",
+    "V": "energia",
+    "P": "premios",
+    "R": "ruleta",
+    "M": "gema",
+    "O": "ajustes",
+    "G": "carga"
+  },
+  "tamanosTexto": {
+    "titulo": 44,
+    "accion": 24,
+    "objetivo": 20,
+    "atajo": 17,
+    "etiqueta": 16
+  },
+  "zonas": {
+    "orden": [
+      "cerrada",
+      "cierre_proximo",
+      "mision"
+    ],
+    "fuente": "servidor",
+    "avisosSimultaneos": 1
+  },
+  "compacto": {
+    "condicion": "ancho seguro < 1050 o alto seguro < 620 o entrada táctil en teléfono",
+    "objetivo": [
+      844,
+      390
+    ],
+    "vertical": [
+      390,
+      844
+    ],
+    "boton": 54,
+    "margen": 10,
+    "esquinasInferioresReservadas": [
+      140,
+      130
+    ]
+  },
+  "estados": [
+    "normal",
+    "foco",
+    "pulsado",
+    "pendiente",
+    "bloqueado",
+    "error"
+  ],
+  "iconos": [
+    {
+      "id": "moneda",
+      "png": "BuildAWatch/03_Recursos/PNG/moneda.png",
+      "assetId": null
+    },
+    {
+      "id": "nivel",
+      "png": "BuildAWatch/03_Recursos/PNG/nivel.png",
+      "assetId": null
+    },
+    {
+      "id": "carga",
+      "png": "BuildAWatch/03_Recursos/PNG/carga.png",
+      "assetId": null
+    },
+    {
+      "id": "mochila",
+      "png": "BuildAWatch/03_Recursos/PNG/mochila.png",
+      "assetId": null
+    },
+    {
+      "id": "energia",
+      "png": "BuildAWatch/03_Recursos/PNG/energia.png",
+      "assetId": null
+    },
+    {
+      "id": "velocidad",
+      "png": "BuildAWatch/03_Recursos/PNG/velocidad.png",
+      "assetId": null
+    },
+    {
+      "id": "premios",
+      "png": "BuildAWatch/03_Recursos/PNG/premios.png",
+      "assetId": null
+    },
+    {
+      "id": "ruleta",
+      "png": "BuildAWatch/03_Recursos/PNG/ruleta.png",
+      "assetId": null
+    },
+    {
+      "id": "gema",
+      "png": "BuildAWatch/03_Recursos/PNG/gema.png",
+      "assetId": null
+    },
+    {
+      "id": "ajustes",
+      "png": "BuildAWatch/03_Recursos/PNG/ajustes.png",
+      "assetId": null
+    },
+    {
+      "id": "mision",
+      "png": "BuildAWatch/03_Recursos/PNG/mision.png",
+      "assetId": null
+    },
+    {
+      "id": "crono",
+      "png": "BuildAWatch/03_Recursos/PNG/crono.png",
+      "assetId": null
+    },
+    {
+      "id": "criadero",
+      "png": "BuildAWatch/03_Recursos/PNG/criadero.png",
+      "assetId": null
+    },
+    {
+      "id": "tienda",
+      "png": "BuildAWatch/03_Recursos/PNG/tienda.png",
+      "assetId": null
+    },
+    {
+      "id": "pases",
+      "png": "BuildAWatch/03_Recursos/PNG/pases.png",
+      "assetId": null
+    },
+    {
+      "id": "candado",
+      "png": "BuildAWatch/03_Recursos/PNG/candado.png",
+      "assetId": null
+    },
+    {
+      "id": "salir",
+      "png": "BuildAWatch/03_Recursos/PNG/salir.png",
+      "assetId": null
+    },
+    {
+      "id": "mejoras",
+      "png": "BuildAWatch/03_Recursos/PNG/mejoras.png",
+      "assetId": null
+    },
+    {
+      "id": "reloj",
+      "png": "BuildAWatch/03_Recursos/PNG/reloj.png",
+      "assetId": null
+    },
+    {
+      "id": "vender",
+      "png": "BuildAWatch/03_Recursos/PNG/vender.png",
+      "assetId": null
+    },
+    {
+      "id": "tiko",
+      "png": "BuildAWatch/03_Recursos/PNG/tiko.png",
+      "assetId": null
+    },
+    {
+      "id": "casa",
+      "png": "BuildAWatch/03_Recursos/PNG/casa.png",
+      "assetId": null
+    },
+    {
+      "id": "mapa",
+      "png": "BuildAWatch/03_Recursos/PNG/mapa.png",
+      "assetId": null
+    },
+    {
+      "id": "menu",
+      "png": "BuildAWatch/03_Recursos/PNG/menu.png",
+      "assetId": null
+    }
+  ],
+  "pantallas": [
+    "01_HUD_PC.png",
+    "02_Movil_horizontal.png",
+    "03_Movil_vertical.png",
+    "04_Mochila.png",
+    "05_Venta.png",
+    "06_Premios.png",
+    "07_Ruleta.png",
+    "08_Ajustes.png",
+    "09_Criadero.png",
+    "10_Mejoras.png",
+    "11_Tienda.png",
+    "12_Pases.png",
+    "13_Cronometro.png",
+    "14_Energia.png",
+    "15_Gemas.png",
+    "16_Menu.png",
+    "17_Confirmacion.png",
+    "18_Mascotas.png",
+    "19_Vitrina.png",
+    "20_Cierre.png",
+    "21_Cerrada.png",
+    "22_Venta_OK.png",
+    "23_Carga.png",
+    "24_Iconos.png",
+    "25_Mochila_llena.png",
+    "26_Mochila_vacia.png",
+    "27_Mochila_movil.png",
+    "28_Mochila_detalle.png",
+    "29_Mochila_busqueda.png"
+  ],
+  "mochila": {
+    "demo": "BuildAWatch/06_Mochila/Mochila.html",
+    "vistas": [
+      4,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "contenedorBase": [
+      984,
+      652
+    ],
+    "columnas": {
+      "escritorio": 3,
+      "vertical": 2
+    },
+    "panelLateral": 360,
+    "busqueda": "nombre normalizado sin tildes, ignorar mayúsculas",
+    "orden": [
+      "reciente",
+      "valor descendente",
+      "nombre ascendente"
+    ],
+    "estadoLocal": [
+      "categoria",
+      "consulta",
+      "orden",
+      "seleccionId",
+      "desplazamiento",
+      "foco"
+    ],
+    "estados": [
+      "vacia",
+      "sin_resultados",
+      "lista",
+      "detalle",
+      "carga_llena",
+      "espera_servidor",
+      "error"
+    ],
+    "regla": "Mostrar solo categorías, capacidades y acciones que existan. El prototipo usa datos ficticios."
+  },
+  "nombreExperiencia": "Build a Watch!",
+  "catalogo": {
+    "procedencia": "Fuente real del proyecto. No se entrega ningún catálogo inventado.",
+    "nombre": "Usar el nombre visible localizado sin reformatearlo. Normalizar solo la copia de búsqueda.",
+    "seleccion": "ID estable del proyecto, con ID de instancia para duplicados si existe.",
+    "datosRealesVerificados": false,
+    "validacion": [
+      "vitrina",
+      "mochila",
+      "selección",
+      "venta",
+      "confirmación",
+      "recompensa"
+    ],
+    "ejemplosSoloMaqueta": [
+      "Muestra 01",
+      "Nombre del catálogo"
+    ],
+    "archivoAuditoriaOpcional": "Revision_Studio/Catalogo_relojes.json"
+  },
+  "logo": "BuildAWatch/03_Recursos/PNG/Logo_BuildAWatch.png",
+  "pendientesEnStudio": [
+    "Acción de cada atajo",
+    "Significado de 269K",
+    "Ubicación del vendedor",
+    "Capacidad real de la mochila y relación con la carga",
+    "Estado y lógica de las pantallas no visibles en las capturas"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "relojes": [
+    {
+      "id": "pocket",
+      "nombre": "Reloj de bolsillo",
+      "valor": 60,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.pocket"
+    },
+    {
+      "id": "wrist",
+      "nombre": "Reloj de pulsera",
+      "valor": 150,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.wrist"
+    },
+    {
+      "id": "chrono",
+      "nombre": "Cronógrafo",
+      "valor": 400,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.chrono"
+    },
+    {
+      "id": "legacy",
+      "nombre": "Reloj del Legado",
+      "valor": 1000,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.legacy"
+    },
+    {
+      "id": "royal",
+      "nombre": "Reloj real de rubí",
+      "valor": 1200,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.royal"
+    },
+    {
+      "id": "millionaire",
+      "nombre": "Reloj del millonario",
+      "valor": 3000,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.millionaire"
+    },
+    {
+      "id": "lunamaster",
+      "nombre": "Omigo Lunamaster",
+      "valor": 200,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.lunamaster"
+    },
+    {
+      "id": "santo",
+      "nombre": "Cartero Santo",
+      "valor": 300,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.santo"
+    },
+    {
+      "id": "reverso",
+      "nombre": "Jaguar-LeColtre Reversible",
+      "valor": 500,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.reverso"
+    },
+    {
+      "id": "daytona",
+      "nombre": "Rolando Daytuna",
+      "valor": 800,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.daytona"
+    },
+    {
+      "id": "overseas",
+      "nombre": "Vacherón Ultramar",
+      "valor": 1200,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.overseas"
+    },
+    {
+      "id": "nautil",
+      "nombre": "Philippon Nautil",
+      "valor": 1600,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.nautil"
+    },
+    {
+      "id": "roblereal",
+      "nombre": "Audemar Roble Real",
+      "valor": 2000,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.roblereal"
+    },
+    {
+      "id": "bigbang",
+      "nombre": "Hublón Gran Explosión",
+      "valor": 2500,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.bigbang"
+    },
+    {
+      "id": "rm11",
+      "nombre": "Ricardo Mil RM-11",
+      "valor": 3000,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.rm11"
+    },
+    {
+      "id": "tourbillon",
+      "nombre": "Bregué Clásico Tourbillon",
+      "valor": 3500,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.tourbillon"
+    },
+    {
+      "id": "granmaestro",
+      "nombre": "Philippon Gran Maestro Campana",
+      "valor": 4200,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.granmaestro"
+    },
+    {
+      "id": "astronomia",
+      "nombre": "Jacobo y Cía. Astronomía",
+      "valor": 5000,
+      "ruta": "ReplicatedStorage.Shared.GameData.Watches.astronomia"
+    }
+  ]
+}
