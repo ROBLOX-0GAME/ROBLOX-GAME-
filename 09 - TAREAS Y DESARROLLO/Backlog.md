@@ -1779,3 +1779,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - Cuenta A · Responsable Zadiel · Revisor Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-035
 - **Criterio** Entregar icono, miniaturas y avance de la colección.
 - **Resultado** Icono de 512, tres miniaturas de 1920 × 1080 y montaje promocional de 9 segundos con música del proyecto en art/promo. Sin publicación. Ver [[11 - TESTING Y BUGS/Memoria-de-Area]].
+
+### ART-036 — Remodelación Build a Watch!
+- **Estado** En desarrollo
+- Cuenta A · Zadiel · Revisión de Jhonn · Rutas [[ACTIVE_TASKS]] · 2026-12-28
+- **Criterio** Aplicar la guía contrastada con v118, conservar anclajes, catálogo, acciones, economía y datos. Verificar mundo, mochila, avisos y controles en Play y auditar mallas. Sin publicar.
