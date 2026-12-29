@@ -1789,3 +1789,16 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Estado** Completada en implementación técnica · Studio 129 sin publicar · revisión visual abierta · [[Plan-de-Pruebas]]
 - Cuenta A · Zadiel · Revisión de Jhonn · [[ACTIVE_TASKS]] · 2026-12-29
 - **Criterio** Mejorar nitidez, sustituir la ruleta e integrar huevos visibles con compra presencial y probabilidades vigentes. Sin publicar.
+
+### ART-038 — Láminas conceptuales de mascotas y cápsulas
+
+- **ID:** ART-038.
+- **Responsable:** Zadiel (Cuenta A).
+- **Revisión:** Jhonn.
+- **Área:** Mundo, contenido y arte.
+- **Prioridad:** Media.
+- **Estado:** En progreso.
+- **Alcance:** Crear y guardar en `art/referencias/` una lámina de doce mascotas, una por cada rareza vigente, y otra con las cuatro cápsulas existentes. Entregar a Zadiel un prompt para que Codex use las imágenes como guía visual y proponga efectos/partículas.
+- **Criterios de aceptación:** Dos PNG en las rutas reservadas; propuesta visual coherente con `MascotasRelojeras.png` y `GameData.Rarities`; ningún cambio de integración en `game/src` ni en Studio; prompt entregado por chat.
+- **Dependencias:** Confirmación de rutas libres recibida de Zadiel.
+- **Rutas:** `art/referencias/Pets_Todas_Rarezas.png`, `art/referencias/Huevos_Mascotas.png`, `05 - MUNDO Y CONTENIDO/Memoria-de-Area.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
