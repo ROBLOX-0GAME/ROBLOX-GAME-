@@ -1807,3 +1807,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Estado** Completada
 - Cuenta A · Zadiel · Revisión de Jhonn · [[ACTIVE_TASKS]] · 2026-12-29
 - **Criterio** Mármol marfil, aros dorados y radios turquesa según la opción B elegida. Mantener pista roja, acceso a seis parcelas, cinco puestos y colisiones. Comprobar en Studio sin publicar.
+
+### ART-040 — Criadero y catálogo visual v2
+- **Estado** En desarrollo
+- Zadiel · Cuenta A · revisión de Jhonn · Alta · Arte, cliente y QA · [[ACTIVE_TASKS]] · 2026-12-29
+- **Criterio** Integrar los vínculos confirmados y galería de 8 × 6 con Blender, efectos, aperturas y pruebas en Studio. Conservar premios, datos y economía. Fuente PROMPT_PETS_CODEX.txt y Coleccion.json v2.
