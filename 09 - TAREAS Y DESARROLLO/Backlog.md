@@ -1797,8 +1797,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisión:** Jhonn.
 - **Área:** Mundo, contenido y arte.
 - **Prioridad:** Media.
-- **Estado:** En progreso.
-- **Alcance:** Crear y guardar en `art/referencias/` una lámina de doce mascotas, una por cada rareza vigente, y otra con las cuatro cápsulas existentes. Entregar a Zadiel un prompt para que Codex use las imágenes como guía visual y proponga efectos/partículas.
+- **Estado:** Completada.
+- **Resultado:** Se generaron y guardaron las dos láminas PNG. Se entregó a Zadiel por chat un prompt de guía para Codex. No se integró nada al juego.
 - **Criterios de aceptación:** Dos PNG en las rutas reservadas; propuesta visual coherente con `MascotasRelojeras.png` y `GameData.Rarities`; ningún cambio de integración en `game/src` ni en Studio; prompt entregado por chat.
 - **Dependencias:** Confirmación de rutas libres recibida de Zadiel.
 - **Rutas:** `art/referencias/Pets_Todas_Rarezas.png`, `art/referencias/Huevos_Mascotas.png`, `05 - MUNDO Y CONTENIDO/Memoria-de-Area.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
