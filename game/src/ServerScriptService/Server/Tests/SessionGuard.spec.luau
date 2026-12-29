@@ -1,5 +1,6 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Guard=require(script.Parent.Parent.Services.SessionGuard)
-local Logic=require(game.ReplicatedStorage.Shared.PlayerLogic)
+local Logic=require(ReplicatedStorage.Shared.PlayerLogic)
 return function(t)
 	t.test("Dos sesiones de la misma cuenta no comparten bloqueo",function()
 		local first=Guard.claim(nil,"A",10,30,Logic.reconcile)

@@ -1,11 +1,12 @@
 -- DEV-039. Eventos agregables desde el servidor, sin campos de texto del jugador.
 local Analytics=game:GetService("AnalyticsService")
 local studio=game:GetService("RunService"):IsStudio()
+local names={"Entrenar","Recoger","Armar","Vender y exhibir","Mejorar"}
 local Metrics={}
 local sessions={}
 local function send(player,kind,name,value)
 	if studio then return end
-	task.defer(function()
+	task.spawn(function()
 		local ok=pcall(function()
 			if kind=="step" then
 				Analytics:LogOnboardingFunnelStepEvent(player,value,name)
@@ -22,15 +23,15 @@ function Metrics.start(player,data)
 	send(player,"custom",data.lastSeen>0 and "ReturningSession" or "FirstSession",1)
 end
 function Metrics.steps(session,nextStep,emit)
-	while session.nextStep<math.min(nextStep,6) do
+	while session.nextStep<math.min(nextStep,7) do
 		local i=session.nextStep
 		session.nextStep+=1
-		emit(i)
+		if i~=4 then emit(i>4 and i-1 or i) end
 	end
 end
 function Metrics.update(player,data)
 	local s=sessions[player]
-	if s then Metrics.steps(s,data.tutorial,function(i) send(player,"step","Objetivo "..i,i) end) end
+	if s then Metrics.steps(s,data.tutorial,function(i) send(player,"step",names[i],i) end) end
 end
 function Metrics.deposit(player,result)
 	if not result or result.count<=0 then return end

@@ -4,7 +4,24 @@ if not run:IsStudio() then return end
 task.spawn(function()
 	local remote=game.ReplicatedStorage:WaitForChild("BetaRace",20)
 	if not remote then return end
-	remote.OnClientEvent:Connect(function(id) remote:FireServer(id) end)
+	remote.OnClientEvent:Connect(function(id)
+		if id=="inspect" then
+			for _=1,80 do
+				for _,other in game.Players:GetPlayers() do
+					if other==game.Players.LocalPlayer then continue end
+					local folder=other.Character and other.Character:FindFirstChild("Mascotas")
+					if other:GetAttribute("VIP") and folder and folder:FindFirstChildWhichIsA("BasePart") then
+						remote:FireServer("visible")
+						return
+					end
+				end
+				task.wait(.1)
+			end
+		elseif id=="leave" then
+			local test=game:GetService("StudioTestService")
+			if test:CanLeaveTest() then test:LeaveTest() end
+		else remote:FireServer(id) end
+	end)
 	remote:FireServer(0)
 end)
 local stats=game:GetService("Stats")

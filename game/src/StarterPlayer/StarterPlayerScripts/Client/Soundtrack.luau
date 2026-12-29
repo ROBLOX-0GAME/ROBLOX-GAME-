@@ -1,5 +1,6 @@
 -- Canales locales. Los IDs ausentes no generan solicitudes ni esperas.
-local Shared=game.ReplicatedStorage.Shared
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config=require(Shared.Config)
 local Logic=require(Shared.PlayerLogic)
 local player=game.Players.LocalPlayer

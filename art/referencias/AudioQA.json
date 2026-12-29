@@ -1,0 +1,184 @@
+[
+  {
+    "file": "mus_base.ogg",
+    "asset": 0,
+    "duration": "00:00:32.00",
+    "peakDb": -11.2,
+    "meanDb": -28.6
+  },
+  {
+    "file": "mus_persecucion.ogg",
+    "asset": 0,
+    "duration": "00:00:32.00",
+    "peakDb": -3.9,
+    "meanDb": -22.5
+  },
+  {
+    "file": "sfx_abrir_capsula.ogg",
+    "asset": 119271899636402,
+    "duration": "00:00:00.43",
+    "peakDb": -3.5,
+    "meanDb": -17.2
+  },
+  {
+    "file": "sfx_alarma_dueno.ogg",
+    "asset": 101439249349776,
+    "duration": "00:00:01.09",
+    "peakDb": -10.7,
+    "meanDb": -13.0
+  },
+  {
+    "file": "sfx_armar_ancestral.ogg",
+    "asset": 0,
+    "duration": "00:00:03.55",
+    "peakDb": -4.0,
+    "meanDb": -15.6
+  },
+  {
+    "file": "sfx_armar_atemporal.ogg",
+    "asset": 0,
+    "duration": "00:00:03.79",
+    "peakDb": -4.0,
+    "meanDb": -16.4
+  },
+  {
+    "file": "sfx_armar_celestial.ogg",
+    "asset": 0,
+    "duration": "00:00:02.82",
+    "peakDb": -4.0,
+    "meanDb": -15.3
+  },
+  {
+    "file": "sfx_armar_comun.ogg",
+    "asset": 0,
+    "duration": "00:00:00.89",
+    "peakDb": -3.9,
+    "meanDb": -16.0
+  },
+  {
+    "file": "sfx_armar_cosmico.ogg",
+    "asset": 0,
+    "duration": "00:00:03.06",
+    "peakDb": -4.1,
+    "meanDb": -15.7
+  },
+  {
+    "file": "sfx_armar_divino.ogg",
+    "asset": 0,
+    "duration": "00:00:02.58",
+    "peakDb": -3.9,
+    "meanDb": -15.3
+  },
+  {
+    "file": "sfx_armar_epico.ogg",
+    "asset": 0,
+    "duration": "00:00:01.69",
+    "peakDb": -3.9,
+    "meanDb": -16.3
+  },
+  {
+    "file": "sfx_armar_eterno.ogg",
+    "asset": 0,
+    "duration": "00:00:03.31",
+    "peakDb": -4.1,
+    "meanDb": -15.7
+  },
+  {
+    "file": "sfx_armar_legendario.ogg",
+    "asset": 0,
+    "duration": "00:00:02.00",
+    "peakDb": -3.6,
+    "meanDb": -15.7
+  },
+  {
+    "file": "sfx_armar_mitico.ogg",
+    "asset": 0,
+    "duration": "00:00:02.34",
+    "peakDb": -4.0,
+    "meanDb": -15.4
+  },
+  {
+    "file": "sfx_armar_poco_comun.ogg",
+    "asset": 0,
+    "duration": "00:00:01.13",
+    "peakDb": -3.8,
+    "meanDb": -16.2
+  },
+  {
+    "file": "sfx_armar_raro.ogg",
+    "asset": 0,
+    "duration": "00:00:01.40",
+    "peakDb": -3.7,
+    "meanDb": -16.2
+  },
+  {
+    "file": "sfx_atrapado.ogg",
+    "asset": 121771660127526,
+    "duration": "00:00:00.56",
+    "peakDb": -3.6,
+    "meanDb": -13.1
+  },
+  {
+    "file": "sfx_boton.ogg",
+    "asset": 83644407334698,
+    "duration": "00:00:00.04",
+    "peakDb": -6.3,
+    "meanDb": -15.5
+  },
+  {
+    "file": "sfx_comprar.ogg",
+    "asset": 127864647773254,
+    "duration": "00:00:00.38",
+    "peakDb": -3.8,
+    "meanDb": -13.9
+  },
+  {
+    "file": "sfx_encajar.ogg",
+    "asset": 0,
+    "duration": "00:00:00.08",
+    "peakDb": -3.7,
+    "meanDb": -15.4
+  },
+  {
+    "file": "sfx_entrenar.ogg",
+    "asset": 99286256408690,
+    "duration": "00:00:01.01",
+    "peakDb": -3.8,
+    "meanDb": -15.3
+  },
+  {
+    "file": "sfx_guardar_botin.ogg",
+    "asset": 102296286128091,
+    "duration": "00:00:00.35",
+    "peakDb": -4.4,
+    "meanDb": -13.1
+  },
+  {
+    "file": "sfx_reloj_perfecto.ogg",
+    "asset": 0,
+    "duration": "00:00:00.91",
+    "peakDb": -4.0,
+    "meanDb": -17.3
+  },
+  {
+    "file": "sfx_robar.ogg",
+    "asset": 136358381895007,
+    "duration": "00:00:00.18",
+    "peakDb": -6.4,
+    "meanDb": -13.2
+  },
+  {
+    "file": "sfx_ruleta.ogg",
+    "asset": 137255558095184,
+    "duration": "00:00:01.50",
+    "peakDb": -3.5,
+    "meanDb": -17.9
+  },
+  {
+    "file": "sfx_subir_nivel.ogg",
+    "asset": 85030530372481,
+    "duration": "00:00:00.79",
+    "peakDb": -4.0,
+    "meanDb": -15.1
+  }
+]

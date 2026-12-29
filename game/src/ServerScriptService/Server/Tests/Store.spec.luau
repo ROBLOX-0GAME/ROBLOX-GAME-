@@ -1,4 +1,5 @@
-local Shared=game.ReplicatedStorage.Shared
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Data=require(Shared.GameData)
 local Config=require(Shared.Config)
 local Logic=require(Shared.PlayerLogic)

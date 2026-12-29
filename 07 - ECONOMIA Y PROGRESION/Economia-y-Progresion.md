@@ -217,3 +217,11 @@ Carga → Mis viajes muestra las últimas cinco entregas locales de la sesión. 
 
 **Estado:** Borrador inicial  
 **Aprobación:** Pendiente del equipo
+
+### DEV-037 · Medición y variante de entrenamiento · 28 de diciembre
+
+Con tres piezas por viaje, solo el desplazamiento de DEV-034 supone 27, 34,7 y 44 segundos por pieza en las zonas 10, 11 y 12. Para 30 piezas se estiman 13,5, 17,3 y 22 minutos respectivamente. La estimación de 20 s por pieza queda por debajo del traslado mínimo de esas rutas. No incluye búsqueda, capturas, reinicios ni ventas.
+
+La variante de Studio se activa antes de Play con el atributo booleano BetaEntrenamiento de Workspace. Por defecto está apagada. Compara 0,5 con 0,6 por segundo a ×1, de 200 a 167 segundos en ticks completos para ganar 100. También afecta a recompensas expresadas en segundos de entrenamiento. No cambia el desplazamiento al comparar dos jugadores con la misma velocidad. Requiere revisión de Zadiel y Jhonn.
+
+Para contrastar con partidas, registrar solo zona, cantidad, segundos y si hubo cierre o mezcla. Ejecutar `python game/tools/balance.py --csv viajes.csv` con columnas `zone,count,seconds,closed,mixed`, indicadores 0 o 1. Los recorridos cerrados o mixtos se excluyen de la media por zona. En los eventos de DEV-039 dividir la suma de TripSecondsZ por la suma de TripPiecesZ de la misma zona y periodo. Comparar también los intervalos entre mejoras 27 a 30. Quedan pendientes las sesiones humanas y la revisión de DEC-023.

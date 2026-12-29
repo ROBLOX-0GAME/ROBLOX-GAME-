@@ -55,3 +55,6 @@ El viaje recto de zona 12 tomó 131,83 s. Con tres piezas, el viaje estimado has
 ### DEV-035 · Brújula y resumen de viajes · 2026-12-26
 
 Media por pieza disponible en Mis viajes, pendiente medir con jugadores reales. Alcance en [[Economia-y-Progresion]].
+
+### DEV-037 y DEV-038 · 2026-12-28
+Zadiel, revisión de Jhonn. Véase [[Economia-y-Progresion]]. Medición ponderada de viajes y variante local a 0,6 desactivada. En la consulta regional se obtuvieron 23 precios coincidentes con el catálogo. Siete productos toleraron el reintento de guardado y la restauración de un perfil temporal. Sin compras, alteración de precios ni cambios de beneficios. Pendientes los tiempos reales, otras regiones y la revisión de los pases.

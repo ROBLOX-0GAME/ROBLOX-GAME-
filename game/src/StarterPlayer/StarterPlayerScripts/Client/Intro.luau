@@ -192,7 +192,7 @@ local function playStory(previewOnly)
 	text.Name="Relato"
 	text.TextWrapped=true
 	local marks={}
-	local variant=require(game.ReplicatedStorage.Shared.Experiments)
+	local variant=require(ReplicatedStorage.Shared.Experiments)
 	local story=variant.story and variant.lines or GameData.IntroStory
 	local count=#story
 	for i=1,count do
