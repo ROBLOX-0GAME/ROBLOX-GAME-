@@ -18,6 +18,10 @@ def material(hex,metal):
         mat.diffuse_color=tuple((v/255)**2.2 for v in bytes.fromhex(hex))+(1,)
         mat.metallic=.62 if metal else .08
         mat.roughness=.29 if metal else .43
+        mat.use_nodes=True
+        shader=mat.node_tree.nodes.get('Principled BSDF')
+        for field,value in [('Base Color',mat.diffuse_color),('Metallic',mat.metallic),('Roughness',mat.roughness)]:
+            shader.inputs[field].default_value=value
         mats[hex,metal]=mat
     return mats[hex,metal]
 assets={}
