@@ -338,7 +338,16 @@ function Vfx.onState(state)
 		return
 	end
 	if type(state.settings) == "table" then
-		effectsOn = state.settings.effects ~= 0
+		local enabled = state.settings.effects ~= 0
+		if enabled ~= effectsOn then
+			effectsOn = enabled
+			-- La vitrina persiste entre cambios de preferencias. Recrear solo los
+			-- aros locales en la siguiente actualización de propiedad.
+			for _, marker in CollectionService:GetTagged("RelojExhibido") do
+				local ring = marker:FindFirstChild("AroRareza")
+				if ring then ring:Destroy() end
+			end
+		end
 		script.Parent:SetAttribute("SinEfectos",not effectsOn)
 	end
 	local root = getRoot()
@@ -466,6 +475,7 @@ local function addRarityRing(marker, rarity)
 		emitter.Parent = baseRing
 	end
 	baseRing.Parent = marker -- se borra con la vitrina cuando el servidor la redibuja
+	if not effectsOn then return end
 	-- Pulso suave en bucle (un solo tween por aro, sin RenderStepped)
 	TweenService:Create(
 		baseRing,

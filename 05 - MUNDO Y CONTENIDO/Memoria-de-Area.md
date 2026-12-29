@@ -65,3 +65,6 @@ Atelier conserva el mundo y deja el HUD a WatchHud. Interiors desplaza el tempor
 ### DEV-034 · Rutas de botín · 2026-12-26
 
 WorldService y HouseService consultan RoutePlan para el trazado existente. Las 48 puertas coinciden con las dos filas por zona. Ver [[Plan-de-Pruebas]].
+
+### ART-019 · Cierre técnico del 28 de diciembre de 2026
+Zadiel y Jhonn, Cuenta A. Se verificaron las seis fuentes de DEC-032 en Studio y se ejecutó [[Plan-de-Pruebas]] §35 en PC, móvil simulado y dos clientes. En Vfx se corrige la actualización del aro y sus partículas al cambiar las preferencias. Studio versión 118, sin publicar. La valoración artística final corresponde a Zadiel y Jhonn.

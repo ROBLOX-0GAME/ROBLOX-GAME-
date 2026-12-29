@@ -1367,7 +1367,7 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Revisor:** Jhonn y Zadiel (DEC-020).
 - **Área:** Presentación visual / lobby / interfaz / efectos.
 - **Prioridad:** Alta.
-- **Estado:** En desarrollo (reabierto el 2026-12-27 con nueva reserva; DEC-032 autorizada el 2026-12-27 y sus 6 scripts se integraron en [[ART-030]]; la carga en la place y la prueba §35 en Play siguen pendientes).
+- **Estado:** Completada técnicamente el 2026-12-28. Reserva liberada.
 - **Flujo:** directo en `main` (DEC-009).
 - **Fecha de creación:** 2026-12-12.
 - **Fecha de reanudación:** 2026-12-27.
@@ -1384,11 +1384,11 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - [x] Animaciones ambientales en la base, popups de ganancia y pulido visual de HUD/botones en `Vfx.luau` y `Ui.luau`, respetando el ajuste «Efectos visuales» y controles de teclado/mando/táctil.
 - [x] `python game/tools/build.py` sin errores (27 scripts, 113 `require` verificados; `.rbxlx` generado).
 - [x] DEC-032 autorizada por el equipo ([[Registro-de-Decisiones]]).
-- [ ] Prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).
+- [x] Prueba en Play en Roblox Studio ejecutada ([[Plan-de-Pruebas]] §35).
 
-**Nota de cierre de reserva (2026-12-23, DOC-006):** Jhonn liberó la reserva de ART-019 («Cancelada» en [[ACTIVE_TASKS]]) para desbloquear las rutas de código y documentación. Los 6 scripts siguen en `main` **sin cargar en la place**; **DEC-032 sí está autorizada** ([[Registro-de-Decisiones]]) y se integraron en [[ART-030]]; la prueba §35 en Play sigue pendiente.
+**Historial.** DOC-006 liberó la primera reserva el 23 de diciembre. El 27 de diciembre se reabrió para verificar DEC-032. La integración de ART-030 se confirmó en la versión 114.
 
-**Nota de reserva (2026-12-27):** ART-019 reabierto con nueva reserva (Jhonn y Zadiel, DEC-020). DEC-032 ya autorizada ([[Registro-de-Decisiones]]) y sus 6 scripts se integraron en [[ART-030]]; quedan pendientes cargar los 6 scripts en la place y ejecutar §35 en Play.
+**Resultado.** Pruebas de escritorio, iPhone simulado y propiedad con dos clientes en [[Plan-de-Pruebas]] §35. Corrección de preferencias de efectos en vitrinas ya ocupadas. Versión 118 guardada sin publicar. Revisión artística a cargo de Jhonn y Zadiel.
 
 ### INFRA-009 — Integrar ForgeGUI en los archivos del juego
 

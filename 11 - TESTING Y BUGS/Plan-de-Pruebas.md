@@ -529,14 +529,17 @@ Play en la place oficial el 2026-11-21 con los 4 scripts de `main` cargados (`Ga
 
 ## 35. Pruebas de ART-019 (renovación visual de la lobby, estaciones, plots y cliente)
 
-Cambios en `main` (`WorldService`, `PlotService`, `BossService`, `PetService`, `Vfx`, `Ui`) autorizados por `DEC-032` (integrados en `ART-030`). Sin conexión MCP a Studio en esta sesión: las pruebas en Play quedan pendientes de cargar el código en la place.
+El 28 de diciembre de 2026 se confirmó que los seis scripts de ART-030 ya estaban integrados en la versión 114. Se corrigió Vfx y se guardó la versión 118 sin publicar. Las 85 fuentes coinciden con game/src.
 
-| Prueba | Tipo | Estado |
+| Prueba | Entorno | Resultado |
 |---|---|---|
-| `python game/tools/build.py` | Automática (local) | **Ejecutada: sin errores** (27 scripts, 113 `require` verificados; generó `game/build/ROBLOX-GAME.rbxlx`) |
-| Plaza, pasarela de chevrones, portal de salida, pads y emblemas sobre estaciones | Visual / Studio | **Pendiente:** requiere cargar `game/src` y abrir Play en Roblox Studio |
-| Marcos de plot por dueño, pads interiores, vitrinas y popups/rebote de `Vfx` + `Ui` | Cliente / Studio | **Pendiente:** requiere prueba en Play en Studio (PC y móvil) |
-| Pruebas automáticas en Play (`RunTests`) | Automática (Studio) | **Pendiente:** requiere Play en Studio |
+| build.py --check y RunTests | Local y Play | 265 dependencias verificadas, aviso conocido de PlayerModule dinámico en Intro. 118/118 en PC y 118/118 en móvil simulado. |
+| Plaza y salida | PC e iPhone 17 Pro simulado | Inspección de plaza, señalización, portal y estaciones. Movimiento en 7 elementos giratorios, 14 segmentos de flecha y 23 plataformas. Cinco aros de estación y seis plataformas de cada tipo en las bases. |
+| Propiedad | StudioTestService con dos clientes y perfiles sin guardado | Cada cliente identificó 4 bordes propios cian, 4 ajenos dorados y 16 libres apagados. Se exhibió un reloj por perfil mediante PlayerLogic.display y PlotService.refresh. En ambos clientes el cartel y el aro solo aparecieron en la vitrina propia. |
+| Preferencias de vitrina | Copia de Vfx en Play, con actualización de propiedad invocada en cada cambio | Los aros ya creados conservaban el estado anterior. Ahora se reconstruyen al alternar efectos. Común sin luz, Raro con una luz, Mítico y Atemporal con una luz y un emisor. Al desactivar se conservan las luces y desaparecen los emisores. Al reactivar vuelve uno por aro de esas dos rarezas. |
+| Ganancias y botones | PC y teléfono simulado | Venta y entrenamiento con PlayerLogic sobre datos temporales y aumento de XP. Avisos de +2,1K, +10 Vel y nivel 6. Máximo de cuatro avisos, cero tras 1,35 s y cero al desactivar. En Ajustes, Cambiar con gradiente pasó de 1 a 1,04 y volvió a 1 al quitar el foco. |
+
+El ensayo de avisos aisló la carpeta de la copia de Vfx para excluir el ingreso pasivo de la sesión. Se usó teclado y selección programática, sin compras ni mando físico. iPhone 17 Pro horizontal de 874 × 402, calidad 21, sin simulación de memoria. Se restauraron dispositivo predeterminado y calidad automática. Se retiraron las sondas temporales. La revisión estética del equipo sigue disponible antes de publicar.
 
 ## 36. Estado de pruebas tras liberar reservas (DOC-006, 2026-12-23)
 
@@ -544,7 +547,7 @@ Jhonn liberó las reservas de ART-018 y ART-019 («Cancelada» en [[ACTIVE_TASKS
 
 | Prueba | Tipo | Estado |
 |---|---|---|
-| ART-019 / DEC-032 (§35), en PC y móvil | Studio / Play | **Pendiente:** ejecutar §35 en Play (PC y móvil) tras cargar los 6 scripts de `main` en la place (DEC-032 ya autorizada; integración en `ART-030`) |
+| ART-019 / DEC-032 (§35), en PC y móvil | Studio / Play | Pendiente en DOC-006. Verificación completada el 28 de diciembre de 2026. Ver §35. |
 | DataStores con *Enable Studio Access to API Services* | Studio / servidor | **Pendiente** |
 | Compra real de pase/producto con otra cuenta | Servidor real | **Pendiente** |
 | Servidor real con segunda cuenta (texturas, guardado, mascotas ajenas, `[VIP]`) | Servidor real | **Pendiente** |
