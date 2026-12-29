@@ -192,7 +192,9 @@ local function playStory(previewOnly)
 	text.Name="Relato"
 	text.TextWrapped=true
 	local marks={}
-	local count=#GameData.IntroStory
+	local variant=require(game.ReplicatedStorage.Shared.Experiments)
+	local story=variant.story and variant.lines or GameData.IntroStory
+	local count=#story
 	for i=1,count do
 		marks[i]=Kit.frame(card,"Paso"..i,370-count*18+(i-1)*36,218,28,5,Kit.edge,3)
 	end
@@ -212,6 +214,7 @@ local function playStory(previewOnly)
 	local promptsEnabled=Prompts.Enabled
 	local camera=Workspace.CurrentCamera
 	local cameraType=camera.CameraType
+	local originalFrame=camera.CFrame
 	local flight=nil
 	local controls=nil
 	local function present()
@@ -232,14 +235,18 @@ local function playStory(previewOnly)
 			Enum.KeyCode.Space,Enum.KeyCode.ButtonA,Enum.KeyCode.Return)
 		controls=getControls()
 		if controls then controls:Disable() end
-		for i,line in (previewOnly and {} or GameData.IntroStory) do
+		for i,line in (previewOnly and {} or story) do
 			if skipped then break end
 			advance=false
 			marks[i].BackgroundColor3=Kit.gold
+			more.Text=i==count and "Ver escena" or "Continuar"
+			for j,mark in marks do
+				tween(mark,.18,{BackgroundColor3=j<=i and Kit.gold or Kit.edge})
+			end
 			text.Text=line
 			text.TextTransparency=1
 			tween(text,.25,{TextTransparency=0})
-			local untilTime=os.clock()+3.7
+			local untilTime=os.clock()+math.clamp((utf8.len(line) or #line)/16,3.7,6.5)
 			repeat task.wait() until skipped or advance or os.clock()>=untilTime
 		end
 		more.Visible=false
@@ -268,7 +275,10 @@ local function playStory(previewOnly)
 	end
 	local ok,err=pcall(present)
 	if flight then flight:Cancel() end
-	if camera.Parent then camera.CameraType=cameraType end
+	if camera.Parent then
+		if flight then camera.CFrame=originalFrame end
+		camera.CameraType=cameraType
+	end
 	Context:UnbindAction("HistoriaLegado")
 	Prompts.Enabled=promptsEnabled
 	if controls then pcall(function() controls:Enable() end) end

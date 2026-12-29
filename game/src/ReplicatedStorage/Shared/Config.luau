@@ -118,7 +118,7 @@ local Config = {
 	MAX_EXTRA_PART_CHANCE = 0.6, -- tope total de probabilidad de robar 2 piezas
 
 	-- Entrenamiento de velocidad en caminadoras (DEV-006)
-	TRAIN_RATE = 0.5, -- velocidad ganada por segundo con multiplicador ×1 (DEC-024)
+	TRAIN_RATE = require(script.Parent.Experiments).training and 0.6 or 0.5, -- velocidad ganada por segundo con multiplicador ×1 (DEC-024)
 	MAX_TRAINED = 1e15, -- tope de seguridad (el mundo nuevo empezará en 100T)
 	TRAIN_TICK_SECONDS = 1,
 	TREADMILL_DISTANCE = 8, -- si te alejas más, dejas de entrenar
@@ -182,7 +182,13 @@ local Config = {
 	-- Arte (DEV-014): IDs de Roblox de los sonidos (art/audio/export/sfx_*.ogg) y de los
 	-- iconos (art/texturas/export/ico_*.png) tras subirlos con el Asset Manager.
 	-- 0 = todavía no subido: no suena o no se muestra (el juego funciona igual).
+	-- Los ceros mantienen el canal silenciado hasta verificar los permisos de cada recurso.
+	MUSIC_IDS = {base=0, persecucion=0},
 	SOUND_IDS = {
+		encajar=0, reloj_perfecto=0,
+		armar_comun=0, armar_poco_comun=0, armar_raro=0, armar_epico=0,
+		armar_legendario=0, armar_mitico=0, armar_divino=0, armar_celestial=0,
+		armar_cosmico=0, armar_eterno=0, armar_ancestral=0, armar_atemporal=0,
 		robar = 136358381895007,
 		alarma_dueno = 101439249349776,
 		atrapado = 121771660127526,

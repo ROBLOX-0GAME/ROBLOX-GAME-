@@ -62,7 +62,12 @@ local function rig(view,key,color)
 	return group
 end
 
+local Assembly=require(script.Parent.AssemblyFx)
 local function watchModel(id,view,color)
+	if not script.Parent:GetAttribute("ReducirDetalle") then
+		local model,animate=Assembly.build(id)
+		if model then return model,animate end
+	end
 	local item=assets.find(assets.WATCH_ASSETS[id])
 	if not item or not item:IsA("Model") then return rig(view,"base",color) end
 	local m=item:Clone()
@@ -128,7 +133,8 @@ local function present(action,extra)
 		else
 			first,second,lock=rig(view,"gear",tint),rig(view,"gear",tint),rig(view,"rotor",tint)
 		end
-		local reward=pet and factory:Invoke(extra.petId) or watchModel(info.id,view,tint)
+		local reward,assemble
+		if pet then reward=factory:Invoke(extra.petId) else reward,assemble=watchModel(info.id,view,tint) end
 		reward.Parent=screen
 		local stars={}
 		for j=1,12+math.min(level,10) do
@@ -171,7 +177,11 @@ local function present(action,extra)
 				end
 				local age=t-.93
 				local pop=math.min(1,age/.39)
-				reward:PivotTo(C(0,.1+math.sin(age*3)*.07,3*(1-pop)^3)*R(0,.38*math.sin(age*2.7)+3*(1-pop)^3,0))
+				local pivot=C(0,.1+math.sin(age*3)*.07,3*(1-pop)^3)*R(0,.38*math.sin(age*2.7)+3*(1-pop)^3,0)
+				if assemble then
+					assemble(age,pivot)
+					if age>=.66 then assemble=nil reward.WorldPivot=pivot end
+				else reward:PivotTo(pivot) end
 				for i,star in stars do
 					local u=math.min(1,age/(.55+(i%5)*.12))
 					local a=2*math.pi*i/#stars

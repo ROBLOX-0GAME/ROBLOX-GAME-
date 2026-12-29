@@ -70,6 +70,8 @@ function Workshop.new(ctx)
 	local icons = {}
 	for name,key in calibers do icons[name]=K.image(box,key,447,61,64) end
 	local caliber = K.text(box,"",521,69,206,48,18,K.teal,true)
+	local progress = K.frame(box,"Progreso",18,126,784,4,K.edge)
+	local fill = K.frame(progress,"Montaje",0,0,0,4,K.teal)
 	local rack = K.frame(box,"Marcos",18,134,786,116)
 	K.grid(rack,189,116,10)
 	local frames = {}
@@ -153,6 +155,7 @@ function Workshop.new(ctx)
 			f.grade.Text=piece and (mixed and "Ajena · " or "")..piece.rarityName or ""
 			f.grade.TextColor3=piece and D.Rarities[piece.rarity].color:Lerp(K.white,.32) or K.muted
 		end
+		fill.Size=UDim2.fromScale(#slots/#art,1)
 		local complete=nextSlot>#art
 		result.Visible=complete
 		tray.Visible=not complete
@@ -165,7 +168,7 @@ function Workshop.new(ctx)
 			local preview=L.assemblePreview(id,slots)
 			local legacy=watch.needsLegacy
 			local allowed=not legacy or (s.parts.legacy or 0)>0
-			title.Text=preview.perfect and "Juego perfecto" or "Piezas de otro reloj · "..foreign.."/4"
+			title.Text=preview.perfect and "4/4 · Juego perfecto" or "Piezas de otro reloj · "..foreign.."/4"
 			outcome.Text=preview.name
 			sale.Text="Venta  "..ctx.fmt(G.saleQuote(preview.sell,1,s.coinMultiplier))
 			income.Text="Vitrina  +"..L.formatBig(L.watchIncomePerMinute(preview.key)*s.coinMultiplier).."/min"
@@ -201,11 +204,15 @@ function Workshop.new(ctx)
 				local mine=piece.watchId==id
 				local button=K.button(tray,"",0,0,252,48,mine and K.blue or K.card,function()
 					if not pending and nextSlot==#slots+1 and (state.pieces[piece.key] or 0)>0 then
+						ctx.sound("encajar")
 						table.insert(slots,piece.key)
 						redraw()
 					end
 				end)
 				button.Name="Pieza"..n
+				button.SelectionOrder=n
+				button.NextSelectionUp=n>3 and tray:FindFirstChild("Pieza"..(n-3)) or sort
+				if n>3 then button.NextSelectionUp.NextSelectionDown=button end
 				button.LayoutOrder=n
 				K.text(button,piece.watch.name,3,1,186,23,15,K.white,true)
 				K.text(button,piece.rarityName..(mine and "" or " · Ajena"),3,24,186,21,14,mine and K.teal or K.gold,true)
