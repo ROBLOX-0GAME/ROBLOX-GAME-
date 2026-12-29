@@ -83,3 +83,8 @@ Atelier añade campanario, torres con tres alturas, toldos coordinados y número
 ### ART-039 · Plaza marfil · 2026-12-29
 
 Zadiel eligió la opción B de la comparativa. Plaza.client aplica mármol marfil a la base con juntas, aros dorados y caminos turquesa a los seis talleres y cinco puestos. Se mantienen pista roja y señalización de servicios. Revisión de Jhonn abierta. Ver [[Plan-de-Pruebas]].
+
+
+### ART-040 · Criadero v2 · 2026-12-29
+
+Zadiel · Cuenta A · revisión de Jhonn. Según PROMPT_PETS_CODEX.txt, Catalogo_Pets.pdf y Coleccion.json v2, se prepararon 48 mascotas y ocho huevos con dos niveles de detalle en [art/pets-v2](../art/pets-v2/Informe.html). El juego conserva los nueve ID y sus bonos. Solo cat, phoenix y titan coinciden con P01, P11 y P13. La rareza vigente del gato es Poco común y la del titán es Mítico. Las demás 45 propuestas se prueban en la galería de Studio. Las apariencias H01, H07, H05 y H08 sobre Latón, Plata, Oro y Cósmica son una propuesta visual para revisión, sin cambios de probabilidades. Ver [vínculos](../art/pets-v2/Vinculos.csv) y [[Plan-de-Pruebas]].

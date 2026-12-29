@@ -93,3 +93,8 @@ Responsable Zadiel, revisor Jhonn, Cuenta A. Código 0cad567, Studio 84500108687
 3. Competir por una pieza real al cierre, provocar persecución y captura, cooperar en el jefe, volver al plot, armar y exhibir. Desconectar y volver a entrar. Comparar saldo, vitrina, piezas, compañero y velocidad. Detener ante pérdida o duplicación.
 4. Repetir en móvil físico y mando. Medir p95 en zona 12, comprobar lectura, salto, recorrido de foco y cierre. Recoger viajes en las zonas 10 a 12 con el formato de [[Economia-y-Progresion]].
 5. Ejecutar beta.py --evidencias archivo.json con referencias de cada ensayo indicadas por el verificador. Revisar la evidencia con Zadiel y Jhonn. Una referencia no prueba por sí sola el resultado. No se convocó a terceros, publicó ni compró nada.
+
+
+### ART-040 · Criadero v2 · 2026-12-29
+
+Ver [[Plan-de-Pruebas#ART-040 · Criadero v2 · 2026-12-29]]. Guardado 138 sin publicar. 124 pruebas por plataforma y 10/10 rondas de QA003. Se corrigieron memoria de mallas editables, solapamiento al mover la cámara y selección del pedestal. El perfil ligero conserva gesto y brillo. La prueba de móvil se ejecutó en simulador. Zadiel y Jhonn tienen [fuentes, comparativa y límites](../art/pets-v2/Informe.html). Fuente PROMPT_PETS_CODEX.txt.

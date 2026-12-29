@@ -237,6 +237,7 @@ local ACTIONS = {
 }
 
 -- Límite de solicitudes por jugador (ventana de 1 segundo)
+local lastHatch = {}
 local requestLog = {} -- [Player] = { windowStart, count }
 
 local function allowRequest(player)
@@ -305,7 +306,7 @@ local function handle(player, actionName, id, amount)
 			CharacterService.apply(player)
 		end
 		if action.affectsCharacter then
-			PetService.refresh(player)
+			PetService.refresh(player,actionName=="equipPet" and id or nil)
 		end
 		if action.refreshPlot then
 			PlotService.refresh(player)
@@ -316,6 +317,11 @@ end
 
 function ActionService.init()
 	Net.Action.OnServerInvoke = function(player, actionName, id, amount)
+		if actionName=="hatchEgg" or actionName=="openCapsule" then
+			local now=os.clock()
+			if now-(lastHatch[player] or -1)<.33 then return reply(false,"Espera un momento.") end
+			lastHatch[player]=now
+		end
 		local success, result = pcall(handle, player, actionName, id, amount)
 		if success then
 			return result
@@ -324,6 +330,7 @@ function ActionService.init()
 		return reply(false, "Ocurrió un error. Inténtalo de nuevo.")
 	end
 	Players.PlayerRemoving:Connect(function(player)
+		lastHatch[player] = nil
 		requestLog[player] = nil
 	end)
 end

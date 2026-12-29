@@ -39,7 +39,9 @@ local function buildMesh(mesh, spec)
 			mesh:SetFaceNormals(face, {normal,normal,normal})
 		end
 	end
-	return assets:CreateMeshPartAsync(Content.fromObject(mesh),{
+	local fixed=assert(assets:CreateEditableMeshAsync(Content.fromObject(mesh),{FixedSize=true}))
+	mesh:Destroy()
+	return assets:CreateMeshPartAsync(Content.fromObject(fixed),{
 		CollisionFidelity = Enum.CollisionFidelity.Box,
 	})
 end
@@ -194,7 +196,7 @@ local function model(id, scale, display, preview)
 			rounded(m,id,cf,size*scale,color,style)
 		else
 			local piece = part(m,id,cf,size*scale,color,shape,style)
-			if not preview and not display and id ~= "_stand" then
+			if not display and id ~= "_stand" then
 				local side = x < 0 and -1 or 1
 				local wing = shape == "quill" and math.abs(x) > .85
 				local key = shape == "ring" and y > 1.2
@@ -218,7 +220,7 @@ local function model(id, scale, display, preview)
 	end
 	if preview then
 		m.WorldPivot = CFrame.identity
-		return m
+		return m, nil, hinges
 	end
 	local trails
 	if id ~= "_stand" then trails = effects(m,id,scale,display) end
@@ -227,6 +229,8 @@ local function model(id, scale, display, preview)
 	return m, trails, hinges
 end
 
+local Motion=require(script.Parent.PetMotion)
+local Mesh=require(script.Parent.PetMesh)
 local factory = Instance.new("BindableFunction")
 factory.Name = "MiniaturaMascota"
 factory.OnInvoke = function(id)
@@ -238,53 +242,71 @@ factory.Parent = script.Parent
 local followers = {}
 local function hide(p, state)
 	if p:IsA("BasePart") and state.previous[p] == nil then
-		state.previous[p] = p.LocalTransparencyModifier
-		p.LocalTransparencyModifier = 1
+		state.previous[p] = p.Transparency
+		p.Transparency = 1
 	end
 end
 
+local ordered={}
+local seen=setmetatable({},{__mode="k"})
 local function refresh()
-	local visible={}
-	local mine=player.Character and player.Character:FindFirstChild("Mascotas")
-	if mine then visible[mine]=true end
-	local camera=workspace.CurrentCamera
-	if camera and not script.Parent:GetAttribute("ReducirDetalle") then
-		local nearby={}
-		for _,other in game:GetService("Players"):GetPlayers() do
-			if other==player or not other.Character then continue end
-			local pets=other.Character:FindFirstChild("Mascotas")
-			local root=other.Character:FindFirstChild("HumanoidRootPart")
-			if not root or not pets then continue end
-			local distance=(root.Position-camera.CFrame.Position).Magnitude
-			if distance<55 then table.insert(nearby,{pets,distance}) end
-		end
-		table.sort(nearby,function(a,b) return a[2]<b[2] end)
-		for i=1,math.min(#nearby,2) do visible[nearby[i][1]]=true end
-	end
-	for ball, state in followers do
-		if not visible[ball.Parent] then
-			state.connection:Disconnect()
-			for p, old in state.previous do
-				if p.Parent then p.LocalTransparencyModifier = old end
+	local cam=workspace.CurrentCamera
+	if not cam then return end
+	local low=script.Parent:GetAttribute("ReducirDetalle")
+	local list,visible={},{}
+	for _,other in game.Players:GetPlayers() do
+		local folder=other.Character and other.Character:FindFirstChild("Mascotas")
+		if not folder then continue end
+		for _,ball in folder:GetChildren() do
+			if not ball:IsA("BasePart") or not ids[ball.Name] then continue end
+			local distance=(ball.Position-cam.CFrame.Position).Magnitude
+			local mine=other==player
+			if mine or distance<=55 then
+				local old=followers[ball]
+				local light=low or distance>(old and old.light and 23 or 24)
+				table.insert(list,{ball=ball,mine=mine,distance=distance,light=light})
+				visible[ball]=light
 			end
+		end
+	end
+	table.sort(list,function(a,b)
+		if a.mine~=b.mine then return a.mine end
+		return a.distance<b.distance
+	end)
+	for ball,state in followers do
+		if visible[ball]~=state.light then
+			state.connection:Disconnect()
+			for p,old in state.previous do if p.Parent then p.Transparency=old end end
 			state.visual:Destroy()
-			followers[ball] = nil
+			followers[ball]=nil
 		end
 	end
-	for folder in visible do
-		for _, ball in folder:GetChildren() do
-			local id = ids[ball.Name]
-			if id and ball:IsA("BasePart") and not followers[ball] then
-				local visual, trails, hinges = model(id,folder==mine and .95 or .82,false)
-				local state = {visual = visual, trails = trails, hinges = hinges, previous = {}, last = ball.Position, phase = ball.Position.X*.5}
-				state.visual:PivotTo(ball.CFrame)
-				hide(ball,state)
-				for _, p in ball:GetDescendants() do hide(p,state) end
-				state.connection = ball.DescendantAdded:Connect(function(p) hide(p,state) end)
-				followers[ball] = state
+	local nextOrder={}
+	for index,item in list do
+		local ball=item.ball
+		local state=followers[ball]
+		if not state then
+			local id=ids[ball.Name]
+			local visual=Motion.real[id] and Mesh.new(Motion.real[id],item.light)
+			local joints=visual and Motion.bind(visual)
+			local hinges,unused
+			if not visual then visual,unused,hinges=model(id,item.mine and .95 or .82,false,true) end
+			if not ball:IsDescendantOf(workspace) then visual:Destroy() continue end
+			state={hinges=hinges,visual=visual,info=Motion.info(id),joints=joints,previous={},last=ball.Position,phase=index*1.73,
+				ball=ball,mine=item.mine,light=item.light,start=time(),enter=not seen[ball] and ball:GetAttribute("GestoEquipar")==true}
+			seen[ball]=true
+			Motion.fx(state)
+			state.visual:PivotTo(joints and ball.CFrame*CFrame.Angles(0,math.pi,0) or ball.CFrame)
+			hide(ball,state)
+			for _,p in ball:GetDescendants() do hide(p,state) end
+			state.connection=ball.DescendantAdded:Connect(function(p) hide(p,state) end)
+			state.visual.Parent=scene
+			followers[ball]=state
 		end
-		end
+		state.distance=item.distance
+		table.insert(nextOrder,state)
 	end
+	ordered=nextOrder
 end
 
 local display = {}
@@ -321,43 +343,11 @@ run.PreRender:Connect(function(dt)
 	if needle then
 		needle.CFrame = dial * CFrame.Angles(0,0,t*math.pi/30) * CFrame.new(0,.42,0)
 	end
-	for ball, state in followers do
-		if ball.Parent then
-			local delta = ball.Position - state.last
-			state.last = ball.Position
-			local jump = delta.Magnitude > 12
-			local quiet = script.Parent:GetAttribute("SinEfectos") or script.Parent:GetAttribute("ReducirDetalle")
-			local moving = not quiet and not jump and Vector3.new(delta.X,0,delta.Z).Magnitude > 3*dt
-			for _, trail in state.trails do
-				if jump then trail:Clear() end
-				if moving ~= trail.Enabled then trail.Enabled = moving end
-			end
-			local phase = t*2.8 + state.phase
-			local lift = math.sin(phase)*.085
-			local bank = math.sin(phase*.5)*.045
-			state.spin = ((state.spin or 0)+dt*(moving and 1.8 or .8)) % (2*math.pi)
-			local pose = ball.CFrame * CFrame.new(0,lift,0) * CFrame.Angles(0,0,bank)
-			state.visual:PivotTo(pose)
-			if state.quiet ~= quiet then
-				state.quiet=quiet
-				for _,emitter in state.visual:GetDescendants() do
-					if emitter:IsA("ParticleEmitter") then emitter.Enabled=not quiet end
-				end
-			end
-			if quiet then continue end
-			for _,h in state.hinges do
-				local motion
-				if h.wing then
-					motion = CFrame.Angles(0,h.side*.12*math.cos(phase*2),h.side*.21*math.sin(phase*2))
-				elseif h.key then
-					motion = CFrame.Angles(0,t*1.6,0)
-				elseif h.halo then
-					motion = CFrame.new(0,.07*math.sin(phase),0)
-				else
-					motion = CFrame.Angles(0,0,state.spin)
-				end
-				h.part.CFrame = pose*h.pivot*motion*h.rel
-			end
+	local budget=Motion.budget(Motion.mobile())
+	local quiet,low=Motion.quiet(),script.Parent:GetAttribute("ReducirDetalle")
+	for _,state in ordered do
+		if state.ball:IsDescendantOf(workspace) and state.visual.Parent then
+			Motion.update(state,budget,dt,t,quiet,low)
 		end
 	end
 end)

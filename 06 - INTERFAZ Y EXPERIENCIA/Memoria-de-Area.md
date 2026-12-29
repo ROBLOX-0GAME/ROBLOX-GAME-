@@ -75,3 +75,8 @@ La mochila prioriza Relojes, separa las cantidades de piezas y carga, busca por 
 ### ART-037 · Relojería y Criadero · 2026-12-29
 
 Cinco PNG de ForgeGUI en art/ART-037 y el pase del kit se empaquetan en RGBA4444 a 128 px. El archivo Wheel.png contiene el reloj usado para Clock. PrizeDial dibuja la ruleta de 384 px según SpinPrizes. El saldo de ForgeGUI terminó antes de generar el sexto recurso. Las consultas de catálogo no dieron coincidencias. Ver [[UI-UX]] y [[Plan-de-Pruebas]].
+
+
+### ART-040 · Criadero v2 · 2026-12-29
+
+Desde el criadero de Studio, F abre el expositor más próximo y Galería v2 permite inspeccionar 8 × 6 fichas, rotación, cuatro estados y lotes de tres sin premios. En juego se usan exclusivamente los resultados de ActionService y los datos de GameData. La mochila admite búsqueda, filtro de equipadas y retratos 3D. Aperturas de 0,75 y 0,35 s con salto y modo reducido de 120 ms. Se reutilizaron Clock y Gift de ForgeGUI mediante Kit. Fuente PROMPT_PETS_CODEX.txt y Coleccion.json v2. Zadiel y Jhonn revisan escala y acabado en [la comparativa](../art/pets-v2/Informe.html). Ver [[Plan-de-Pruebas]].

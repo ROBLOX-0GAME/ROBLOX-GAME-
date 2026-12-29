@@ -709,3 +709,16 @@ Studio guardó la versión 129 sin publicar. Se cotejaron las 94 fuentes antes d
 ### ART-039 · Plaza marfil · 2026-12-29
 
 Studio confirmó guardado 130 sin publicar. En escritorio se verificaron frontal y vista aérea, 121 pruebas correctas, 94 fuentes iguales y 282 dependencias con el aviso previo de Intro. Ninguna pieza de PlazaViva activa colisión, consulta ni contacto. Muestra a 1452 × 810 de 60 FPS y p95 de 20,4 ms. No se repitió en móvil.
+
+
+### ART-040 · Criadero v2 · 2026-12-29
+
+Place 84500108687089, versión inicial 130 y guardado 138 sin publicación. Reserva bb05458 y respaldo de Obsidian 26425bc en main. Véanse [comparativa y mediciones](../art/pets-v2/Informe.html) y [salidas](../art/pets-v2/Pruebas.json).
+
+- Desde la raíz, game/tools/build.py --check registró 108 scripts y 311 dependencias. Sin errores. Persiste el aviso previo del require dinámico de Intro. Las 20 fuentes afectadas se cotejaron con Studio sin diferencias tras normalizar finales de línea.
+- Ejecutar art/pets-v2/audit.py con el kit v2. Las 764 mallas evaluadas en Blender y 112 GLB cumplen los topes individuales y conjuntos. Máximo individual 1.280. Totales cercanos y ligeros de 88.048 y 31.722 para mascotas y 10.498 y 7.150 para huevos. Los contadores incluyen toda la colección, no son la carga simultánea de la escena.
+- En Edit, Verificar.luau construyó 112 variantes locales, 137.418 triángulos, 384 poses y comprobó las máscaras sin errores. Los modelos se reconstruyen desde los módulos de datos de Blender y usan copias de tamaño fijo. Las 24 máscaras usan EditableImage local. Sin subida de assets ni ID inventados.
+- En Play, 124 pruebas correctas y cero fallos tanto en escritorio como en iPhone 13 simulado horizontal. Incluyen inventario lleno, rechazar claves de diseño y entrega única por cápsula. En QA003 con dos clientes, 10/10 rondas, cinco depósitos, dos réplicas VIP y mascota, y salida de cliente.
+- Expositores.client.luau verificó las cuatro fichas tras corregir el solapamiento de F. Galerias.client.luau verificó ocho lotes de tres y 48 retratos en el simulador. En escritorio se revisaron escala junto al avatar, acceso desde la ficha, mochila y búsqueda. Se corrigió la superposición de la geometría anterior y la orientación de los modelos heredados.
+- Play.client.luau simula presentaciones, marcha, salto de posición, omisión y modo reducido, sin comprar. Se muestreó la curva en seis frecuencias entre 15 y 144 FPS. Dos tandas de 30 en PC devolvieron 78.746 instancias, con p95 30,94 y 28,77 ms. En móvil simulado la última tanda registró 79.628 a 79.624 instancias y p95 19,70 ms. Ninguna tarjeta o instancia de prueba residual en los cortes. La memoria de Studio fluctuó, de 3.574,7 a 3.631,4 MB y de 3.601,8 a 3.593,6 MB en PC. Simulador de 3.594,7 a 3.596,1 MB y luego desactivado.
+- Los picos de tasa y estelas en el seguidor instrumentado fueron 7/s y 3 en escritorio, 3,5/s y una en móvil. Se estimaron partículas continuas y cobertura a partir de tasa, duración y distancia. Quedan la medición de GPU y hardware físico, validar permisos en producción y la revisión visual humana. No hubo transacciones reales ni prueba de reconexión durante el pago.

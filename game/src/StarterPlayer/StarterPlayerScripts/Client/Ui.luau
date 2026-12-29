@@ -70,6 +70,9 @@ local lastBossKey = ""
 local actionRemote = nil
 local actionHandler = nil -- función (action, result) tras una acción correcta (ART-015)
 local busy = false
+local Stage=require(script.Parent.PetStage)
+local nextHatch=0
+local presentation=0
 local openPanelId = nil
 
 local gui, panel, panelTitle, panelList
@@ -287,6 +290,13 @@ local function request(action, id, amount)
 	if busy or not actionRemote then
 		return
 	end
+	local hatch=action=="hatchEgg" or action=="openCapsule"
+	if hatch then
+		if time()<nextHatch then return end
+		nextHatch=time()+.35
+	end
+	local generation=presentation
+	local character=player.Character
 	busy = true
 	local success, result = pcall(function()
 		return actionRemote:InvokeServer(action, id, amount)
@@ -299,7 +309,10 @@ local function request(action, id, amount)
 	local kind = "error"
 	if result.ok then
 		kind = "ok"
-		if actionHandler then -- efectos visuales (Client/Vfx, ART-015); no cambian el resultado
+		if hatch and type(result.extra)=="table" and result.extra.eggId==id then
+			if generation==presentation and character==player.Character then Stage.reward(result.extra) end
+			return result
+		elseif actionHandler then -- efectos visuales (Client/Vfx, ART-015); no cambian el resultado
 			task.spawn(actionHandler, action, result)
 		end
 	end
@@ -345,6 +358,11 @@ local function addRow(text, buttons)
 		})
 		for index, info in buttons do
 			local item = button(info.text, info.enabled ~= false, info.onActivated)
+			if info.enabled==false then item.Active=false item.Selectable=false end
+			if info.product then
+				item.Size=UDim2.fromOffset(186,40)
+				require(script.Parent.MarketPrices).bind(item,info.product,false,"Tienda",COLORS.button)(state,false)
+			end
 			item.LayoutOrder = index
 			item.Parent = bar
 		end
@@ -751,6 +769,15 @@ end
 
 local focusedEgg
 local function renderPets()
+	local controls={{text=Stage.fast and "Rápida · 0,35 s" or "Normal · 0,75 s",onActivated=function()
+		Stage.fast=not Stage.fast
+		Ui.openPanel("pets",focusedEgg)
+	end}}
+	if game:GetService("RunService"):IsStudio() then
+		table.insert(controls,{text="Galería v2",onActivated=function() Stage.gallery() end})
+	end
+	addRow("Velocidad de apertura",controls)
+	if state.petCount>=Config.MAX_PETS then addHeader("Mascotas al máximo · libera espacio para abrir una cápsula") end
 	local eligible = state.randomAllowed and state.coins or state.earnedCoins
 	addHeader(string.format("Monedas para cápsulas: %s", formatNumber(eligible)))
 	for _, eggId in GameData.EggOrder do
@@ -768,8 +795,8 @@ local function renderPets()
 				table.insert(
 					odds,
 					string.format(
-						"%s %d%% (+%d%%)",
-						pet.name,
+						"%s · %s %d%% (+%d%%)",
+						pet.name,pet.rarity,
 						math.floor(chance / total * 100 + 0.5),
 						math.floor(pet.bonus * 100 + 0.5)
 					)
@@ -782,7 +809,7 @@ local function renderPets()
 			price = formatNumber(egg.cost) .. " monedas"
 			table.insert(buttons, {
 				text = "Comprar y abrir",
-				enabled = eligible >= egg.cost,
+				enabled = eligible >= egg.cost and state.petCount < Config.MAX_PETS,
 				onActivated = function()
 					request("hatchEgg", eggId)
 				end,
@@ -795,6 +822,7 @@ local function renderPets()
 			end
 			table.insert(buttons, {
 				text = robuxText,
+				product = egg.robuxProduct,
 				enabled = available,
 				onActivated = function()
 					Ui.openPanel("robux","pets")
@@ -805,13 +833,14 @@ local function renderPets()
 		if stored > 0 then
 			table.insert(buttons, {
 				text = string.format("Abrir guardada (%d)", stored),
+				enabled = state.petCount < Config.MAX_PETS,
 				onActivated = function()
 					request("openCapsule", eggId)
 				end,
 			})
 		end
 		addRow(
-			string.format("<b>%s</b> — %s\n%s", egg.name, price, table.concat(odds, " · ")),
+			string.format("<b>%s</b> — %s\n%s", egg.name, price, table.concat(odds, "\n")),
 			buttons
 		)
 	end
@@ -1110,6 +1139,8 @@ function render(keepSelection)
 end
 
 function Ui.closePanel()
+	presentation+=1
+	Stage.cancel()
 	comparison=nil
 	local active=views[openPanelId]
 	if active and active.reset then active:reset() end

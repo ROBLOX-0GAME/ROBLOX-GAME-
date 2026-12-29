@@ -11,6 +11,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local PlayerLogic = require(Shared.PlayerLogic)
 local GameData = require(Shared.GameData)
 local AssetLibrary = require(Shared.AssetLibrary)
 local DataService = require(script.Parent.DataService)
@@ -22,10 +23,10 @@ local PetService = {}
 local OFFSETS = {
 	Vector3.new(-3, 1.5, 2.5),
 	Vector3.new(3, 1.5, 2.5),
-	Vector3.new(0, 2.5, 3.5),
+	Vector3.new(0, 3.45, 3.5),
 }
 
-local function makeFollower(root, petId, offset)
+local function makeFollower(root, petId, offset, bonus)
 	local pet = GameData.Pets[petId]
 	local ball = Instance.new("Part")
 	ball.Name = pet.name
@@ -43,6 +44,7 @@ local function makeFollower(root, petId, offset)
 	billboard.Size = UDim2.fromOffset(120, 24)
 	billboard.StudsOffset = Vector3.new(0, 1.4, 0)
 	billboard.MaxDistance = 30 -- ART-015: antes 60 (menos rótulos a la vez)
+	billboard.Enabled = false
 	billboard.Parent = ball
 	local text = Instance.new("TextLabel")
 	text.Size = UDim2.fromScale(1, 1)
@@ -51,7 +53,7 @@ local function makeFollower(root, petId, offset)
 	text.TextScaled = true
 	text.TextColor3 = Color3.new(1, 1, 1)
 	text.TextStrokeTransparency = 0.4
-	text.Text = string.format("%s +%d%%", pet.name, math.floor(pet.bonus * 100 + 0.5))
+	text.Text = string.format("%s +%d%%", pet.name, math.floor(bonus * 100 + 0.5))
 	text.Parent = billboard
 
 	local weld = Instance.new("WeldConstraint")
@@ -64,7 +66,7 @@ local function makeFollower(root, petId, offset)
 end
 
 -- Vuelve a dibujar las mascotas equipadas del jugador.
-function PetService.refresh(player)
+function PetService.refresh(player, equippedId)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local data = DataService.get(player)
@@ -79,10 +81,12 @@ function PetService.refresh(player)
 	folder.Name = "Mascotas"
 	local index = 0
 	for _, petId in GameData.PetOrder do
-		for _ = 1, data.equipped[petId] or 0 do
+		for copy = 1, data.equipped[petId] or 0 do
 			index += 1
 			if OFFSETS[index] then
-				makeFollower(root, petId, OFFSETS[index]).Parent = folder
+				local follower=makeFollower(root, petId, OFFSETS[index],PlayerLogic.petBonus(data,petId))
+				follower:SetAttribute("GestoEquipar",equippedId==petId and copy==data.equipped[petId])
+				follower.Parent=folder
 			end
 		end
 	end

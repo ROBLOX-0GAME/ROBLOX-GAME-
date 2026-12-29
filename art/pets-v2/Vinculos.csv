@@ -1,0 +1,63 @@
+﻿Arte,Diseño,Grupo,Rareza propuesta,ID persistente,Nombre real,Rareza real,Bono base,Uso,PNG,Anclaje
+P01,Gato Engranaje,H01,Común,cat,Gato Engranaje,Poco común,0.10,Conectada,Particulas/engranaje.png,Oreja
+P02,Cachorro de Cuerda,H01,Común,,,,,Galería,Particulas/llave.png,Llave
+P03,Rana Resorte,H02,Poco común,,,,,Galería,Particulas/resorte.png,Muelle
+P04,Caracol Espiral,H02,Poco común,,,,,Galería,Particulas/espiral.png,Concha
+P05,Tiburón Minutero,H03,Rara,,,,,Galería,Particulas/gota.png,Aleta
+P06,Ajolote Burbuja,H03,Rara,,,,,Galería,Particulas/burbuja.png,Branquias
+P07,Conejo Lunar,H04,Épica,,,,,Galería,Particulas/luna.png,Orejas
+P08,Murciélago Péndulo,H04,Épica,,,,,Galería,Particulas/estrella.png,Pendulo
+P09,León Meridiano,H05,Legendaria,,,,,Galería,Particulas/sol.png,Melena
+P10,Búho Solar,H05,Legendaria,,,,,Galería,Particulas/pluma.png,Alas
+P11,Fénix Cronal,H06,Mítica,phoenix,Fénix Cronal,Mítico,0.80,Conectada,Particulas/brasa.png,Plumas
+P12,Dragón de Magma,H06,Mítica,,,,,Galería,Particulas/grieta.png,Cola
+P13,Titán de Cuarzo,H07,Celestial,titan,Titán de Cuarzo,Mítico,1.00,Conectada,Particulas/cuarzo.png,Guantes
+P14,Ballena Aurora,H07,Celestial,,,,,Galería,Particulas/aurora.png,Surtidor
+P15,Gato Eclipse,H08,Secreta,,,,,Galería,Particulas/eclipse.png,Cola
+P16,Leviatán Cero,H08,Secreta,,,,,Galería,Particulas/pixel.png,Cola
+P17,Ratón Tuerca,H01,Poco común,,,,,Galería,Particulas/resorte.png,Tuerca
+P18,Pato de Latón,H01,Rara,,,,,Galería,Particulas/engranaje.png,Llave
+P19,Zorro Tictac,H01,Épica,,,,,Galería,Particulas/engranaje.png,Colas
+P20,Ciervo Maestro,H01,Legendaria,,,,,Galería,Particulas/esfera.png,Astas
+P21,Pollito Semilla,H02,Común,,,,,Galería,Particulas/brillo.png,Brote
+P22,Abeja Néctar,H02,Rara,,,,,Galería,Particulas/gota.png,Alas
+P23,Erizo Musgo,H02,Épica,,,,,Galería,Particulas/hoja.png,Hojas
+P24,Dragón de Primavera,H02,Mítica,,,,,Galería,Particulas/flor.png,Petalos
+P25,Pez Botón,H03,Común,,,,,Galería,Particulas/burbuja.png,Aletas
+P26,Tortuga Brújula,H03,Poco común,,,,,Galería,Particulas/gota.png,Caparazon
+P27,Pulpo Buzo,H03,Épica,,,,,Galería,Particulas/burbuja.png,Casco
+P28,Mantarraya Real,H03,Legendaria,,,,,Galería,Particulas/aurora.png,Aletas
+P29,Polilla de Luna,H04,Poco común,,,,,Galería,Particulas/luna.png,Alas
+P30,Oveja Nube,H04,Rara,,,,,Galería,Particulas/nube.png,Cuernos
+P31,Lobo de Medianoche,H04,Legendaria,,,,,Galería,Particulas/estrella.png,Melena
+P32,Unicornio Astral,H04,Celestial,,,,,Galería,Particulas/estrella.png,Cuerno
+P33,Geco Rayito,H05,Poco común,,,,,Galería,Particulas/sol.png,Lomo
+P34,Suricata Alba,H05,Rara,,,,,Galería,Particulas/brillo.png,Reloj
+P35,Halcón Cenital,H05,Épica,,,,,Galería,Particulas/pluma.png,Alas
+P36,Kirin del Mediodía,H05,Mítica,,,,,Galería,Particulas/sol.png,Crin
+P37,Cangrejo Carbón,H06,Rara,,,,,Galería,Particulas/grieta.png,Pinzas
+P38,Salamandra Lava,H06,Épica,,,,,Galería,Particulas/brasa.png,Cola
+P39,Toro Caldera,H06,Legendaria,,,,,Galería,Particulas/brasa.png,Cuernos
+P40,Cerbero Volcánico,H06,Secreta,,,,,Galería,Particulas/eclipse.png,Cabezas
+P41,Pingüino Glaciar,H07,Rara,,,,,Galería,Particulas/nieve.png,Orejeras
+P42,Foca Prisma,H07,Épica,,,,,Galería,Particulas/cuarzo.png,Prisma
+P43,Oso Boreal,H07,Legendaria,,,,,Galería,Particulas/cuarzo.png,Hombros
+P44,Pavo Real de Hielo,H07,Mítica,,,,,Galería,Particulas/pluma.png,Abanico
+P45,Mapache Lunar,H08,Épica,,,,,Galería,Particulas/pixel.png,Cola
+P46,Cuervo Umbral,H08,Legendaria,,,,,Galería,Particulas/pluma.png,Alas
+P47,Escorpión Cósmico,H08,Mítica,,,,,Galería,Particulas/estrella.png,Aguijon
+P48,Medusa Púlsar,H08,Celestial,,,,,Galería,Particulas/aurora.png,Tentaculos
+,,,,mouse,Ratón de Cuerda,Común,0.05,Modelo anterior,,
+,,,,fox,Zorro Relojero,Raro,0.20,Modelo anterior,,
+,,,,hawk,Halcón de Cuarzo,Épico,0.35,Modelo anterior,,
+,,,,dragon,Dragón del Tiempo,Legendario,0.60,Modelo anterior,,
+,,,,chronolord,Señor del Tiempo,Divino,1.50,Modelo anterior,,
+,,,,supreme,Mascota Suprema,Legendario,PlayerLogic.petBonus,Modelo anterior,,
+H01,Huevo de Cuerda,,,,Cápsula de Latón,,,Aspecto de brass,,
+H02,Huevo de Brote,,,,,,,Galería,,
+H03,Huevo de Marea,,,,,,,Galería,,
+H04,Huevo de Luna,,,,,,,Galería,,
+H05,Huevo de Sol,,,,Cápsula de Oro,,,Aspecto de gold,,
+H06,Huevo de Magma,,,,,,,Galería,,
+H07,Huevo de Cuarzo,,,,Cápsula de Plata,,,Aspecto de silver,,
+H08,Huevo Eclipse,,,,Cápsula Cósmica,,,Aspecto de cosmic,,

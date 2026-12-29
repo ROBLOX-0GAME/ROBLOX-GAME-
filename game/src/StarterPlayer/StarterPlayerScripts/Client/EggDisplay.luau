@@ -50,9 +50,11 @@ local function egg(base,id,index,selectEgg)
 		jewel("Brillo",s*.87,4.24,-1.1,.21,.31,.16,cream)
 	end
 	dial(-1.87,.19,"FF3856")
+	local Motion=require(script.Parent.PetMotion)
 	local item=D.Eggs[id]
 	local prompt=Instance.new("ProximityPrompt")
 	prompt.Name="VerHuevo"
+	prompt.Enabled=false
 	prompt.KeyboardKeyCode=Enum.KeyCode.F
 	prompt.GamepadKeyCode=Enum.KeyCode.ButtonX
 	prompt.MaxActivationDistance=6.5
@@ -70,9 +72,52 @@ local function egg(base,id,index,selectEgg)
 	label.Text=item.name.."\n"..(item.cost and item.cost.." monedas" or "Robux")
 	label.Parent=face
 	model.Parent=base
+	task.spawn(function()
+		local PetMesh=require(script.Parent.PetMesh)
+		local mesh=PetMesh.new(Motion.shell[id],true)
+		if not mesh then return end
+		if not model.Parent then mesh:Destroy() return end
+		for _,p in model:GetChildren() do
+			if p:IsA("BasePart") and p.Name~="Placa" and (p.Name~="Base" or (at:ToObjectSpace(p.CFrame)).Y>2) then p.Transparency=1 end
+		end
+		mesh:PivotTo(at*C(0,3.32,0)*R(0,math.pi,0))
+		mesh.Parent=model
+	end)
 end
+local watching=setmetatable({},{__mode="k"})
 return function(base,open)
+	if watching[base] then return end
+	watching[base]=true
+	local choices={}
 	for i,id in D.EggOrder do
 		if not base:FindFirstChild("Huevo_"..id) then egg(base,id,i,open) end
+		local shell=base["Huevo_"..id].Esmalte
+		choices[i]=shell.VerHuevo
 	end
+	-- Dos radios se solapan. F debe elegir el pedestal más cercano aunque cambie la cámara.
+	task.spawn(function()
+		local player=game.Players.LocalPlayer
+		local current
+		while base:IsDescendantOf(workspace) do
+			local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+			local closest,best=nil,math.huge
+			if root then
+				for _,prompt in choices do
+					if not prompt.Parent then continue end
+					local distance=(root.Position-prompt.Parent.Position).Magnitude
+					if distance<=prompt.MaxActivationDistance and distance<best then
+						best,closest=distance,prompt
+					end
+				end
+			end
+			if current~=closest then
+				if current then current.Enabled=false end
+				if closest then closest.Enabled=true end
+				current=closest
+			end
+			task.wait(best<math.huge and .08 or .2)
+		end
+		if current then current.Enabled=false end
+		watching[base]=nil
+	end)
 end

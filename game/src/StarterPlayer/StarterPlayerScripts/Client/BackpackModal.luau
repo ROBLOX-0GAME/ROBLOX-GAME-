@@ -5,6 +5,8 @@ local D=require(Shared.GameData)
 local L=require(Shared.PlayerLogic)
 local I=require(Shared.InterfaceLogic)
 local K=require(script.Parent.Kit)
+local Config=require(Shared.Config)
+local Stage=require(script.Parent.PetStage)
 local Bag={}
 local pets={phoenix="ChronoPhoenix",titan="QuartzTitan",chronolord="TimeLord",supreme="SupremePet",mouse="Mouse",cat="Cat",hawk="Hawk",fox="Fox",dragon="Dragon"}
 local pieceIcons={"Case","Movement","Dial","Hands"}
@@ -16,6 +18,11 @@ function Bag.new(ctx)
 	local layout=K.make("UIListLayout",body,{Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder})
 	local watches=require(script.Parent.BagWatches).new(ctx,box)
 	local self={tab=2,fold={}}
+	local search=K.make("TextBox",box,{Position=K.at(18,120),Size=K.at(421,42),PlaceholderText="Buscar mascota o rareza",
+		BackgroundColor3=K.ink,TextColor3=K.white,PlaceholderColor3=K.muted,Font=Enum.Font.GothamBold,TextSize=16,
+		Text="",ClearTextOnFocus=false,Visible=false})
+	K.trim(search,9,K.edge)
+	local filter
 	local function choosePet(id)
 		script.Parent:SetAttribute("CompaneroElegido",D.Pets[id] and D.Pets[id].name or nil)
 	end
@@ -23,6 +30,10 @@ function Bag.new(ctx)
 		local s=self.state
 		if not s then return end
 		body.Visible=self.tab~=2
+		search.Visible=self.tab==4
+		if filter then filter.Visible=search.Visible end
+		body.Position=K.at(17,search.Visible and 170 or 118)
+		body.Size=K.at(816,search.Visible and 250 or 302)
 		watches(s,self.tab==2)
 		local old=body.CanvasPosition
 		K.clear(body)
@@ -104,29 +115,39 @@ function Bag.new(ctx)
 				local n=s.capsules[id] or 0
 				if n<=0 then continue end
 				local r=row(60)
-				K.egg(r,id,6,3,54)
+				Stage.portrait(r,id)
 				K.text(r,D.Eggs[id].name.."  ×"..n,78,0,451,58,18,K.gold,true)
-				local allowed=s.randomAllowed or Commerce.freeCapsules(s,id)>0
+				local allowed=s.petCount<Config.MAX_PETS and (s.randomAllowed or Commerce.freeCapsules(s,id)>0)
 				local open=K.button(r,allowed and "Abrir" or "No disponible",583,6,205,45,K.green,function() ctx.request("openCapsule",id) end)
 				K.enable(open,allowed)
 			end
 			if order==0 then note("Consigue cápsulas en el Criadero o en Premios.") end
 		else
-			note(string.format("Equipados %d/%d   ·   Multiplicador ×%.2f",s.equippedCount,s.petSlots,s.petMultiplier))
+			note(string.format("Mascotas %d/%d   ·   Equipados %d/%d   ·   Multiplicador ×%.2f",s.petCount,Config.MAX_PETS,s.equippedCount,s.petSlots,s.petMultiplier))
 			for _,id in D.PetOrder do
 				local n=s.pets[id] or 0
-				if n<1 then continue end
+				if n<1 or (self.only and (s.equipped[id] or 0)<1) then continue end
+				local haystack=D.Pets[id].name.." "..D.Pets[id].rarity
+				if not haystack:lower():find(search.Text:lower(),1,true) then continue end
 				local r=row(60)
 				local used=s.equipped[id] or 0
-				K.image(r,pets[id],6,3,54)
+				Stage.portrait(r,id,pets[id])
 				K.text(r,string.format("%s ×%d   ·   +%.0f%%",D.Pets[id].name,n,s.petBonuses[id]*100),73,0,350,58,17,K.gold,true)
 				K.enable(K.button(r,"Equipar",447,7,160,43,K.green,function() choosePet(id) ctx.request("equipPet",id) end),used<n and s.equippedCount<s.petSlots)
 				K.enable(K.button(r,"Quitar ("..used..")",620,7,168,43,K.blue,function() choosePet(nil) ctx.request("unequipPet",id) end),used>0,K.blue)
 			end
-			if order==1 then note("Abre una cápsula para conocer a tu primer compañero.") end
+			if order==1 then note(s.petCount==0 and "Abre una cápsula para conocer a tu primer compañero." or "Sin coincidencias.") end
 		end
 		body.CanvasPosition=old
 	end
+	search:GetPropertyChangedSignal("Text"):Connect(function() if self.tab==4 then body.CanvasPosition=Vector2.zero render() end end)
+	filter=K.button(box,"Todas",453,120,370,42,K.blue,function()
+		body.CanvasPosition=Vector2.zero
+		self.only=not self.only
+		filter.Text=self.only and "Solo equipadas" or "Todas"
+		render()
+	end)
+	filter.Visible=false
 	local tabs={"Relojes","Piezas","Cápsulas","Compañeros"}
 	self.choose=K.tabs(box,tabs,18,68,812,function(tab)
 		self.tab=({2,1,3,4})[tab]
