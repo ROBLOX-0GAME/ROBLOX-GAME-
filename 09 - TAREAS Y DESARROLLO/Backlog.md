@@ -1784,3 +1784,8 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Estado** Completada en implementación técnica · main 826335f · Studio 125 sin publicar · revisión visual de Jhonn abierta · [[Plan-de-Pruebas#ART-036 · Remodelación de Build a Watch! · 2026-12-29|Resultados y límites]]
 - Cuenta A · Zadiel · Revisión de Jhonn · Rutas [[ACTIVE_TASKS]] · 2026-12-28
 - **Criterio** Aplicar la guía contrastada con v118, conservar anclajes, catálogo, acciones, economía y datos. Verificar mundo, mochila, avisos y controles en Play y auditar mallas. Sin publicar.
+
+### ART-037 — Acabado visual, ruleta y huevos físicos
+- **Estado** En desarrollo
+- Cuenta A · Zadiel · Revisión de Jhonn · [[ACTIVE_TASKS]] · 2026-12-29
+- **Criterio** Mejorar nitidez, sustituir la ruleta e integrar huevos visibles con compra presencial y probabilidades vigentes. Sin publicar.
