@@ -34,6 +34,7 @@ local OwnerNpc = require(script.Parent.OwnerNpc)
 local Pursuit = require(script.Parent.Pursuit)
 local WorldService = require(script.Parent.WorldService)
 
+local Metrics = require(script.Parent.Metrics)
 local HouseService = {}
 
 local random = Random.new()
@@ -535,6 +536,7 @@ local function tick()
 		if PlayerLogic.carriedCount(data) == 0 then return end
 		local saved, coins = PlayerLogic.depositLoot(data)
 		local result = TripLog.finish(trip,now,saved,coins,workspace:GetAttribute("RaceOpen") == false)
+		Metrics.deposit(player,result)
 		if result then Net.Announce:FireClient(player,result) end
 		local amount = coins > 0 and "  +" .. PlayerLogic.formatBig(coins) .. " monedas" or ""
 		local elapsed = result and string.format("  ·  %.1f s",result.seconds) or ""

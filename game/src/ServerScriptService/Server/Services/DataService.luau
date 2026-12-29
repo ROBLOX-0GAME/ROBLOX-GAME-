@@ -21,6 +21,8 @@ local Config = require(Shared.Config)
 local PlayerLogic = require(Shared.PlayerLogic)
 local Net = require(script.Parent.Net)
 
+local Guard = require(script.Parent.SessionGuard)
+local Metrics = require(script.Parent.Metrics)
 local DataService = {}
 
 local store = nil
@@ -31,15 +33,7 @@ local function keyFor(player)
 	return "player_" .. player.UserId
 end
 
-local function isLockedByOther(stored, now)
-	return type(stored) == "table"
-		and type(stored.lock) == "table"
-		and stored.lock.job ~= game.JobId
-		and now - (tonumber(stored.lock.time) or 0) < Config.SESSION_LOCK_SECONDS
-end
-
--- Devuelve "ok", datos | "locked" | "error", mensaje
-local function tryLoad(player)
+local function tryLoad(player, token)
 	local now = os.time()
 	local loaded = nil
 	local locked = false
@@ -47,16 +41,10 @@ local function tryLoad(player)
 		store:UpdateAsync(keyFor(player), function(stored)
 			locked = false
 			loaded = nil
-			if isLockedByOther(stored, now) then
-				locked = true
-				return nil -- no escribir
-			end
-			local raw = nil
-			if type(stored) == "table" then
-				raw = stored.data
-			end
-			loaded = PlayerLogic.reconcile(raw)
-			return { data = loaded, lock = { job = game.JobId, time = now } }
+			local nextValue = Guard.claim(stored, token, now, Config.SESSION_LOCK_SECONDS, PlayerLogic.reconcile)
+			if not nextValue then locked = true return nil end
+			loaded = nextValue.data
+			return nextValue
 		end)
 	end)
 	if not success then
@@ -77,15 +65,9 @@ local function persist(player, profile, release)
 		local success, err = pcall(function()
 			store:UpdateAsync(keyFor(player), function(stored)
 				lostLock = false
-				if isLockedByOther(stored, os.time()) then
-					lostLock = true
-					return nil -- otro servidor tomó la sesión: no sobrescribir
-				end
-				local lock = nil
-				if not release then
-					lock = { job = game.JobId, time = os.time() }
-				end
-				return { data = profile.data, lock = lock }
+				local value = Guard.write(stored, profile.token, os.time(), profile.data, release)
+				lostLock = value == nil
+				return value
 			end)
 		end)
 		if success then
@@ -133,11 +115,12 @@ end
 local function onPlayerAdded(player)
 	local data = nil
 	local canSave = false
+	local token = game:GetService("HttpService"):GenerateGUID(false)
 
 	if store then
 		local status, result
 		for attempt = 1, Config.LOAD_ATTEMPTS do
-			status, result = tryLoad(player)
+			status, result = tryLoad(player, token)
 			if status == "ok" then
 				break
 			end
@@ -170,7 +153,7 @@ local function onPlayerAdded(player)
 		data = PlayerLogic.newData()
 	end
 
-	local profile = { data = data, canSave = canSave }
+	local profile = { data = data, canSave = canSave, token = token }
 
 	-- Si el jugador salió mientras cargaba, liberar el bloqueo y terminar.
 	if not player.Parent then
@@ -180,6 +163,7 @@ local function onPlayerAdded(player)
 
 	profiles[player] = profile
 	setupLeaderstats(player)
+	Metrics.start(player, data)
 	DataService.replicate(player)
 
 	if not canSave then
@@ -192,6 +176,7 @@ local function onPlayerAdded(player)
 end
 
 local function onPlayerRemoving(player)
+	Metrics.finish(player)
 	local profile = profiles[player]
 	if not profile then
 		return
@@ -295,6 +280,7 @@ function DataService.replicate(player)
 	for _, message in PlayerLogic.advanceTutorial(data) do
 		Net.notify(player, message, "ok")
 	end
+	Metrics.update(player, data)
 	local view = PlayerLogic.buildView(data)
 	view.randomAllowed = player:GetAttribute("PaidRandomAllowed") == true
 	view.canPurchase = DataService.canSave(player)

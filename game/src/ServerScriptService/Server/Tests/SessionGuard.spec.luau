@@ -1,0 +1,23 @@
+local Guard=require(script.Parent.Parent.Services.SessionGuard)
+local Logic=require(game.ReplicatedStorage.Shared.PlayerLogic)
+return function(t)
+	t.test("Dos sesiones de la misma cuenta no comparten bloqueo",function()
+		local first=Guard.claim(nil,"A",10,30,Logic.reconcile)
+		t.eq(Guard.claim(first,"B",39,30,Logic.reconcile),nil,"ocupada")
+		local second=Guard.claim(first,"B",40,30,Logic.reconcile)
+		t.ok(second,"expirada")
+		t.eq(Guard.write(second,"A",90,{},false),nil,"escritura tardía")
+	end)
+	t.test("Reconexión conserva datos y rechaza cierres fuera de orden",function()
+		local first=Guard.claim(nil,"A",10,30,Logic.reconcile)
+		first.data.coins=765
+		first.data.receipts={"recibo"}
+		local saved=Guard.write(first,"A",15,first.data,false)
+		t.eq(saved.lock.time,15,"renovación")
+		local final=Guard.write(saved,"A",16,saved.data,true)
+		t.eq(Guard.write(final,"A",17,{},false),nil,"liberada")
+		local second=Guard.claim(final,"B",17,30,Logic.reconcile)
+		t.eq(second.data.coins,765,"saldo")
+		t.eq(second.data.receipts[1],"recibo","recibo")
+	end)
+end
