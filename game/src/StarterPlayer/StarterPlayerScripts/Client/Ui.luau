@@ -1167,6 +1167,7 @@ end
 
 local RoutePlan = require(Shared.RoutePlan)
 local selectedRoute
+local manualTarget
 local routeId,routeText,neededSlots
 local function updateHud()
 	hud:update(state,routeText,rewardsPending())
@@ -1303,7 +1304,12 @@ local function updateGuide()
 	end
 	local outside = root and root.Position.Z >= Config.HUB_MAX_Z
 	local escaping = enabled and outside and underPursuit()
-	if escaping then id = "home" end
+	if escaping or (manualTarget and outside) then id = "home" end
+	if manualTarget and not outside then
+		local station=findStation(manualTarget)
+		if not station or not root or (station.Position-root.Position).Magnitude<8 then manualTarget=nil
+		else id=manualTarget end
+	end
 	local target, point = waypoint(root,id,neededSlots)
 	local text,urgent
 	if root and (selectedRoute or (id == "home" and outside)) then
@@ -1326,6 +1332,7 @@ local function updateGuide()
 			text = destination.." · "..estimate
 		end
 	end
+	if manualTarget and not outside then text="Tienda · Acércate para vender" end
 	hud:navigate(text,urgent)
 	if not root or not target then
 		clearGuide()
@@ -1382,12 +1389,20 @@ local function buildHud()
 	gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize)
 	local ctx={gui=gui,modals=modals,open=Ui.openPanel,toggle=togglePanel,request=request,
 		sound=Ui.playSound,toast=Ui.toast,fmt=formatNumber}
+	ctx.seller=function()
+		manualTarget="shop"
+		selectedRoute=nil
+		Ui.closePanel()
+		updateGuide()
+		Ui.toast(ctx.outside() and "Vuelve a la base para ir a la Tienda." or "Busca la Tienda para vender el reloj.","info")
+	end
 	ctx.route=function() return selectedRoute end
 	ctx.outside=function()
 		local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 		return root~=nil and root.Position.Z>=Config.HUB_MAX_Z
 	end
 	ctx.chooseRoute=function(choice)
+		manualTarget=nil
 		selectedRoute=choice
 		Ui.closePanel()
 		updateGuide()
@@ -1552,50 +1567,29 @@ local function onAnnounce(info)
 		if n > 1 then where = info.mixed and "varias zonas" or ("zona " .. info.zoneIndex) end
 		showBanner(title, detail .. " · " .. where, rarity.color, rarity.stroke, rarity.rainbow, Config.RARE_BANNER_SECONDS)
 		Ui.playSound("subir_nivel")
-	elseif info.kind == "race" then
-		if info.phase == "warning" then
-			showBanner("⏱ La zona de carreras se cierra", string.format("en %d s · vuelve a la base con tu botín", info.seconds or 30), COLORS.accent)
-		elseif info.phase == "closed" then
-			showBanner("🔒 Zona cerrada", "Renovando las piezas de todas las casas…", COLORS.error, nil, false, info.seconds)
-		elseif info.phase == "open" then
-			showBanner("🏁 ¡Zona abierta!", "Piezas nuevas en todas las casas", COLORS.ok, nil, false, 4)
-		end
+	elseif info.kind == "race" and info.phase=="open" then
+		Ui.toast("Zona abierta · Piezas renovadas","ok")
 	end
 end
 
--- Cuenta atrás de los últimos segundos antes del cierre (atributos de Workspace)
 local function watchRace()
-	local label = new("TextLabel", {
-		Name = "CuentaAtras",
-		AnchorPoint = Vector2.new(0.5, 0),
-		Position = UDim2.new(0.5, 0, 0, 150),
-		Size = UDim2.fromOffset(300, 28),
-		BackgroundColor3 = COLORS.panel,
-		BackgroundTransparency = 0.2,
-		Font = Enum.Font.GothamBold,
-		TextSize = 18,
-		TextColor3 = COLORS.text,
-		Visible = false,
-		ZIndex = 19,
-	}, { corner(8) })
-	label.Parent = gui
 	Workspace:GetAttributeChangedSignal("RaceOpen"):Connect(updateGates)
-	task.spawn(function()
-		while true do
-			task.wait(0.5)
-			local closeAt = Workspace:GetAttribute("RaceCloseAt")
-			local remaining = closeAt and (closeAt - Workspace:GetServerTimeNow()) or math.huge
-			if Workspace:GetAttribute("RaceOpen") == false then
-				label.Visible = true
-				label.Text = "🔒 Zona cerrada: piezas nuevas en un momento"
-			elseif remaining <= Config.RACE_WARNING_SECONDS and remaining > 0 then
-				label.Visible = true
-				label.Text = string.format("⏱ La zona se cierra en %d s", math.ceil(remaining))
-			else
-				label.Visible = false
-			end
+	local function refresh()
+		local closeAt=Workspace:GetAttribute("RaceCloseAt")
+		local remain=closeAt and closeAt-Workspace:GetServerTimeNow()
+		local status
+		if Workspace:GetAttribute("RaceOpen")==false then
+			status="Zona cerrada · Renovando las piezas"
+		elseif remain and remain>0 and remain<=Config.RACE_WARNING_SECONDS then
+			status="Cierre en "..math.ceil(remain).." s · Vuelve a la base"
 		end
-	end)
+		if hud.race~=status then
+			hud.race=status
+			hud:navigate(hud.navigation,hud.urgent)
+		end
+	end
+	Workspace:GetAttributeChangedSignal("RaceOpen"):Connect(refresh)
+	task.spawn(function() while gui.Parent do refresh() task.wait(.35) end end)
 end
 
 function Ui.init(remote)

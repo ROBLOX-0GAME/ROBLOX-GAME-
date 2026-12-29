@@ -525,7 +525,9 @@ local function updateOwnership()
 				local gui = ball:FindFirstChildWhichIsA("BillboardGui")
 				if gui then
 					local name = ball.Name
-					gui.Enabled = other == player and not seen[name] and not player:GetAttribute("HouseWakeAt")
+					gui.MaxDistance=15
+					gui.Enabled = other == player and script.Parent:GetAttribute("CompaneroElegido")==name
+						and not seen[name] and not player:GetAttribute("HouseWakeAt")
 					if gui.Enabled then
 						seen[name] = true
 						gui.Size = UDim2.fromOffset(108,20)

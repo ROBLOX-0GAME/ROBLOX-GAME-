@@ -65,9 +65,9 @@ local function square(map,scene,c)
 	-- Esfera de suelo. Las agujas de las diez y diez quedan libres de los bancos.
 	disc(0,-70,.24,19,c.trim)
 	disc(0,-70,.28,18.5,c.gold)
-	disc(0,-70,.32,17.9,c.ink)
+	disc(0,-70,.32,17.9,c.snow)
 	disc(0,-70,.36,14.1,c.roof)
-	disc(0,-70,.40,13.7,c.trim)
+	disc(0,-70,.40,13.7,c.snow)
 	for i=1,60 do
 		local m = i%5==0
 		local a = math.pi*i/30
@@ -75,32 +75,16 @@ local function square(map,scene,c)
 	end
 	for _,dir in {-1,1} do
 		piece("Manecilla",cf(0,.46,-70)*rot(0,dir*1.06,0)*cf(0,0,6),1,.08,12,c.gold)
-		for _,h in (dir == 1 and {1.5,12.5,19.8} or {}) do
-			piece("Cornisa",cf(0,h,-70),8.7,.48,8.7,c.trim)
-			piece("Filete",cf(0,h+.34,-70),8.45,.22,8.45,c.gold)
-		end
-		for _,angle in {0,math.pi/2} do
-			local face = cf(0,0,-70)*rot(0,angle,0)
-			for x=-1,1 do
-				piece("Nicho",face*cf(x*1.95,7,dir*4.06),1.68,9,.23,c.ink)
-				piece("Ventana",face*cf(x*1.95,7,dir*4.23),1.28,8.5,.21,c.glass)
-				piece("Marco",face*cf(x*1.95,8.9,dir*4.4),1.42,.21,.13,c.trim)
-			end
-		end
-		for _,x in {-1,1} do
-			piece("Columna",cf(dir*3.64,7,-70+x*3.64),.8,11,.8,c.trim)
-		end
+
 	end
 	-- Camino continuo hacia la primera zona.
-	piece("Sendero",cf(0,.24,-19),15,.055,67,c.trim)
+	piece("Sendero",cf(0,.306,-19),15,.055,67,rgb(255,49,77))
 	for side=-1,1,2 do
 		piece("Línea",cf(7.25*side,.3,-19),.25,.06,67,c.gold)
 		for i=1,16 do
 			piece("Adoquín",cf(8.37*side,.24,-53+4*i),1.85,.055,3.82,i%2==0 and c.plaster or c.snow)
 		end
-		for i=1,9 do
-			piece("Flecha",cf(side*1.18,.3,-56+i*7.2)*rot(0,side*.48,0),2.95,.07,.57,c.tile)
-		end
+
 	end
 	local function tree(x,z,s)
 		local at = cf(x,0,z)
@@ -138,7 +122,7 @@ local function square(map,scene,c)
 		end
 	end
 	piece("Perfil",cf(0,17.85,12.8),29.5,.33,2.3,c.gold)
-	local accents = {[-80]=c.roof,[-40]=c.red,[40]=rgb(105,182,64),[80]=rgb(135,89,212),[115]=rgb(42,145,213)}
+	local accents = {[-80]=rgb(255,151,24),[-40]=rgb(246,53,131),[40]=rgb(14,196,121),[80]=rgb(157,79,240),[115]=rgb(15,179,255)}
 	local names = {[-80]="TIENDA",[-40]="ROBUX",[40]="CRIADERO",[80]="CRONÓMETRO",[115]="MOCHILA"}
 	for x,tint in accents do
 		lettering(piece("Rótulo",cf(x,10,.42),14.8,2.2,.34,c.ink),names[x],c.snow)
@@ -159,6 +143,11 @@ local function square(map,scene,c)
 	local function formatSign(bill)
 		if not bill:IsA("BillboardGui") or not bill.Parent or not bill.Parent:IsA("BasePart") then return end
 		local base = bill.Parent
+		if base.Name=="CartelSalida" then
+			bill.StudsOffset=vec(0,9,0)
+			bill.MaxDistance=88
+			return
+		end
 		local x = math.round(base.Position.X)
 		if base.Name~="CartelBase" and not (base.Name=="Mostrador" and math.abs(base.Position.Z-8)<1) and not (x==0 and math.abs(base.Position.Z-14)<2) then return end
 		local labels={}
@@ -205,7 +194,8 @@ local function village()
 		if not floor or scene:FindFirstChild(plot.Name) then return end
 		local group = make("Folder",scene,{Name=plot.Name})
 		local origin = floor.CFrame * cf(0,-.3,0)
-		local tones = {colors.roof, rgb(54,114,194),rgb(193,71,58),rgb(45,144,113),rgb(123,91,176),rgb(204,103,38)}
+		local tones = {rgb(255,49,77),rgb(255,138,25),rgb(255,211,36),rgb(15,218,136),rgb(19,200,255),rgb(168,86,255)}
+		local number=string.format("%02d",tonumber(plot.Name:match("%d+")) or 0)
 		local roof = tones[tonumber(plot.Name:match("%d+"))] or colors.roof
 		for _,p in data.parts do
 			local name,key,x,y,z,w,h,d,angle,kind,pitch = table.unpack(p)
@@ -248,6 +238,10 @@ local function village()
 			end
 		end
 		-- El letrero original cambia cuando el servidor asigna o libera la parcela.
+		for _,z in {-19,11} do
+			local sign=solid(group,"Numero",vec(4.2,2.2,.27),origin*cf(-11.5,4.7,z),colors.ink)
+			lettering(sign,number,colors.gold)
+		end
 		local plate = solid(group,"Panel",vec(3.46,1.38,.12),origin*cf(14,2.82,-17.88),colors.ink)
 		lettering(plate,"MEJORAS",colors.gold)
 		local sign = plot:WaitForChild("Cartel")
@@ -264,7 +258,7 @@ local function village()
 			local label = make("TextLabel",bill,{
 				Name="Propietario",Size=UDim2.fromScale(1,1),TextScaled=true,
 				Font=Enum.Font.GothamBold,BackgroundColor3=colors.ink,TextColor3=colors.snow,
-				Text=user and "Taller de "..user.DisplayName or (owner and "Taller" or "Taller libre"),
+				Text=number.."  ·  "..(user and "Taller de "..user.DisplayName or (owner and "Taller" or "Taller libre")),
 			})
 			trim(label,12,owner and colors.gold or colors.tile)
 			make("UIPadding",label,{PaddingLeft=UDim.new(0,10),PaddingRight=UDim.new(0,10)})

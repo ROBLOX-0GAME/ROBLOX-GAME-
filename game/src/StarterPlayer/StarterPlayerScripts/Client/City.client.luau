@@ -121,9 +121,19 @@ end
 
 local function hub()
 	near("Plaza",V(0,0,-70),215,function(f)
-		for j=0,3 do
-			draw(f,"tower",C(0,0,-70)*R(0,j*math.pi/2,0),palette.accent)
-		end
+		local tower=Instance.new("Folder")
+		tower.Name="RelojOriginal"
+		tower.Parent=f
+		for j=0,3 do draw(tower,"tower",C(0,0,-70)*R(0,j*math.pi/2,0),palette.accent) end
+		task.spawn(function()
+			local plaza=workspace:WaitForChild("PlazaViva",15)
+			if not plaza then return end
+			for _=1,80 do
+				if plaza:GetAttribute("RelojListo") then tower:Destroy() return end
+				if not tower.Parent then return end
+				task.wait(.25)
+			end
+		end)
 		for _,side in {-1,1} do
 			for _,x in {23,60,99} do
 				draw(f,"banner",C(side*x,0,11.45),side==1 and palette.accent or palette.berry)

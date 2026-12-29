@@ -247,3 +247,9 @@ La brújula del objetivo gira con la cámara. En persecución señala la puerta 
 ### DEV-036 · Taller visual · 2026-12-26
 
 WorkshopModal mantiene cuatro marcos a la vista, permite ordenar la bandeja por modelo o rareza y distingue piezas de otros relojes. Completar prepara y Armar envía la receta. La vista previa muestra venta, vitrina, suerte y legado requerido. Con cuatro piezas ajenas muestra el factor genérico de Config. Se conservan las reglas de DEC-028.
+
+### ART-036 · Remodelación de Build a Watch! · 2026-12-29
+
+B abre Mochila, V ajusta marcha en la base, P abre Premios, R abre Ruleta, M abre Tienda Robux, O abre Ajustes y G abre Rutas de botín. El rayo muestra progreso de velocidad. La marcha física se expresa en u/s. El cierre tiene prioridad sobre el texto de guía. Los colores y botones son una propuesta visual bajo revisión.
+
+La carga en mano también ocupa capacidad de piezas. La herencia protegida queda fuera de esa cuenta. Los relojes se identifican por modelo, rareza y mezcla. El dato de antigüedad no existe. El filtro solo normaliza el texto de consulta y las copias para comparación. La lista de escritorio incluye ficha lateral. En táctil o menos de 900 píxeles hay dos columnas y retorno desde la ficha. Ir a la tienda activa la guía al vendedor, con regreso previo desde fuera. Desmontar bloquea pulsaciones repetidas y mantiene las comprobaciones de servidor.

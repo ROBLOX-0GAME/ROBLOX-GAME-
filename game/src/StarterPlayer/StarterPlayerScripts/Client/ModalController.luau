@@ -35,8 +35,11 @@ function Controller:window(id,title,icon,w,h,popover)
 	box.Position=popover and UDim2.new(0,16,1,-76) or UDim2.fromScale(.5,.5)
 	K.gradient(box,Color3.new(1,1,1),Color3.fromHex("9FB3CC"))
 	local scale=K.make("UIScale",box)
+	local colors={backpack="0AA9FF",workshop="FA9427",Menu="2084FB",spin="BB50F7",routes="00B4BB",speed="258CFA",robux="F23F95"}
+	local header=K.frame(box,"Cabecera",0,0,w,55,Color3.fromHex(colors[id] or "2084FB"),14)
+	K.gradient(header,Color3.new(1,1,1),Color3.fromHex("A5BCF8"))
 	local art=K.image(box,icon,16,11,36)
-	local heading=K.text(box,title,62,9,w-120,38,22,K.gold,true)
+	local heading=K.text(box,title,62,9,w-120,38,24,K.white,true)
 	heading.Name="Titulo"
 	local x=K.button(box,"X",w-49,10,38,36,K.red,self.close)
 	x.Name="Cerrar"
@@ -63,7 +66,7 @@ function Controller:hide(immediate)
 		if self.current~=old then old.box.Visible=false end
 		if not self.current then self.shade.Visible=false end
 	end
-	if immediate then finish() return end
+	if immediate or script.Parent:GetAttribute("SinEfectos") then finish() return end
 	self.motion=Tween:Create(old.scale,TweenInfo.new(.12),{Scale=old.fit*.94})
 	self.fade=Tween:Create(self.shade,TweenInfo.new(.12),{BackgroundTransparency=1})
 	self.motion.Completed:Once(finish)
@@ -83,8 +86,13 @@ function Controller:show(id)
 	w.scale.Scale=w.fit*.9
 	self.motion=Tween:Create(w.scale,TweenInfo.new(.18,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{Scale=w.fit})
 	self.fade=Tween:Create(self.shade,TweenInfo.new(.16),{BackgroundTransparency=w.popover and .75 or .43})
-	self.motion:Play()
-	self.fade:Play()
+	if script.Parent:GetAttribute("SinEfectos") then
+		w.scale.Scale=w.fit
+		self.shade.BackgroundTransparency=w.popover and .75 or .43
+	else
+		self.motion:Play()
+		self.fade:Play()
+	end
 	if Input.GamepadEnabled then
 		local button=w.box:FindFirstChild("Girar",true)
 		GuiService.SelectedObject=button and button.Selectable and button or w.close

@@ -1,23 +1,24 @@
 -- UI-010. Medidas en el lienzo de diseño. ModalController escala el conjunto.
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local Assets=require(ReplicatedStorage.Shared.UIAssets)
+Assets.register(require(script.Parent.InterfazArt))
 local K={}
 K.icon=Assets.icon
 K.at=UDim2.fromOffset
 K.fill=UDim2.fromScale(1,1)
 local hex=Color3.fromHex
-K.ink=hex("0C192A")
-K.panel=hex("132941")
-K.card=hex("213952")
-K.edge=hex("43617C")
-K.blue=hex("206597")
-K.gold=hex("FFCF70")
-K.brass=hex("AB8143")
-K.teal=hex("56E5E7")
+K.ink=hex("142249")
+K.panel=hex("173567")
+K.card=hex("264B81")
+K.edge=hex("578BBC")
+K.blue=hex("135CDF")
+K.gold=hex("FFDE24")
+K.brass=hex("FFB71B")
+K.teal=hex("13FAD0")
 K.white=hex("F4F7FF")
 K.muted=hex("B5C9DE")
-K.green=hex("16795D")
-K.red=hex("B73944")
+K.green=hex("048858")
+K.red=hex("E52449")
 function K.make(kind,parent,props)
 	local v=Instance.new(kind)
 	for k,x in props or {} do v[k]=x end
@@ -50,7 +51,8 @@ end
 function K.button(p,t,x,y,w,h,color,cb)
 	local v=K.make("TextButton",p,{Name=t,Text=t,Position=K.at(x,y),Size=K.at(w,h),TextScaled=true,
 		TextColor3=K.white,Font=Enum.Font.GothamBold,BackgroundColor3=color or K.blue,AutoButtonColor=true})
-	K.trim(v,9,K.edge)
+	K.trim(v,10,K.ink)
+	K.gradient(v,Color3.new(1,1,1),hex("CEDEF8"))
 	K.make("UITextSizeConstraint",v,{MaxTextSize=17,MinTextSize=6})
 	K.make("UIPadding",v,{PaddingLeft=UDim.new(0,6),PaddingRight=UDim.new(0,6)})
 	if cb then v.Activated:Connect(function() if v.Active then cb() end end) end
@@ -80,7 +82,7 @@ function K.tabs(p,names,x,y,w,cb)
 	local function choose(index)
 		for i,b in buttons do
 			b.TextColor3=i==index and K.gold or K.muted
-			b.BackgroundColor3=i==index and Color3.fromHex("52402D") or K.card
+			b.BackgroundColor3=i==index and Color3.fromHex("194BC1") or K.card
 			b.UIStroke.Color=i==index and K.brass or K.edge
 		end
 		cb(index)

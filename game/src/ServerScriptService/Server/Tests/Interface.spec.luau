@@ -18,6 +18,18 @@ local function make()
 end
 
 return function(t)
+	t.test("Búsqueda literal con tildes, variantes y texto largo",function()
+		local a,b=L.watchKey("chrono",1,0),L.watchKey("chrono",3,0)
+		local pool={[a]=2,[b]=1,granmaestro=1,desconocido=3}
+		local rows=I.searchWatches(pool," CRONOGRAFO ",true,L.watchInfo)
+		t.eq(#rows,2,"mismo nombre con dos claves")
+		t.eq(rows[1].key,b,"mayor valor")
+		t.eq(#I.searchWatches(pool,"campana",false,L.watchInfo),1,"nombre largo")
+		t.eq(#I.searchWatches(pool,"[",false,L.watchInfo),0,"sin patrones")
+		t.eq(#I.searchWatches({},"",false,L.watchInfo),0,"vacía")
+		t.eq(pool.desconocido,3,"desconocido intacto")
+		t.eq(I.fold("MÍTICO"),"mitico","mayúsculas")
+	end)
 	t.test("Ruleta, los siete índices paran bajo el puntero",function()
 		local angle=43
 		for i in D.SpinPrizes do

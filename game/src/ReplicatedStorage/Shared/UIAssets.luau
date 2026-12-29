@@ -17,6 +17,9 @@ local fallback={Mouse="premios",Cat="premios",Fox="premios",Hawk="premios",Drago
 	PartsCrate="carga",Star="premios",Blueprint="ruleta",SpeedDial="velocidad",Coin="monedas",
 	SupremePet="premios",GoldCapsule="premios",CosmicCapsule="premios",TimeLord="ruleta",QuartzTitan="carga",ChronoPhoenix="velocidad"}
 local cache={}
+function Assets.register(rows)
+	for key,row in rows do sources[key]=row cache[key]=nil end
+end
 local function load(row)
 	local size=Vector2.new(row[1],row[2])
 	local bytes=game:GetService("EncodingService"):Base64Decode(buffer.fromstring(row[3]))

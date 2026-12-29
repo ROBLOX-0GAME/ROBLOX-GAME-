@@ -11,13 +11,19 @@ local pieceIcons={"Case","Movement","Dial","Hands"}
 
 function Bag.new(ctx)
 	local box=ctx.modals:window("backpack","Mochila","Backpack",850,490)
-	local capacity=K.text(box,"",505,12,270,34,16,K.teal)
+	local capacity=K.text(box,"",262,9,522,38,17,K.white)
 	local body=K.scroll(box,17,118,816,302)
 	local layout=K.make("UIListLayout",body,{Padding=UDim.new(0,8),SortOrder=Enum.SortOrder.LayoutOrder})
-	local self={tab=1,fold={}}
+	local watches=require(script.Parent.BagWatches).new(ctx,box)
+	local self={tab=2,fold={}}
+	local function choosePet(id)
+		script.Parent:SetAttribute("CompaneroElegido",D.Pets[id] and D.Pets[id].name or nil)
+	end
 	local function render()
 		local s=self.state
 		if not s then return end
+		body.Visible=self.tab~=2
+		watches(s,self.tab==2)
 		local old=body.CanvasPosition
 		K.clear(body)
 		local order=0
@@ -58,6 +64,7 @@ function Bag.new(ctx)
 				local pet=D.Pets[id]
 				local head=row(48)
 				local b=K.button(head,"",1,1,798,46,K.card,function()
+					choosePet(id)
 					self.fold[id]=not self.fold[id]
 					render()
 				end)
@@ -92,39 +99,6 @@ function Bag.new(ctx)
 					end)
 				end
 			end
-		elseif self.tab==2 then
-			for key,n in s.watches do
-				if n<1 then continue end
-				local info=L.watchInfo(key)
-				local recipe=s.recipes[key]
-				local selected=recipe and self.selected==key and self.recipe==recipe
-				local r=row(selected and 166 or 60)
-				K.image(r,"Blueprint",7,4,50)
-				K.text(r,info.name.."  ×"..n,67,3,498,50,17,K.gold,true)
-				local b=K.button(r,selected and "Cancelar" or recipe and "Desmontar" or "Sin receta",578,6,210,42,K.blue,function()
-					self.selected=not selected and key or nil
-					self.recipe=recipe
-					render()
-				end)
-				K.enable(b,recipe~=nil,K.blue)
-				if selected then
-					local pieces={}
-					for _,k in string.split(recipe,",") do
-						local p=L.pieceInfo(k)
-						table.insert(pieces,p.name.." ("..p.rarityName..")")
-					end
-					if info.watch.needsLegacy then table.insert(pieces,"Herencia") end
-					local desc=K.text(r,"Se consume 1 reloj. Recuperas "..table.concat(pieces,", ")..".",12,57,551,98,15,K.white,true)
-					desc.TextWrapped=true
-					local confirm=K.button(r,s.freeSpace>=4 and "Confirmar" or "Faltan espacios",578,86,210,46,K.red,function()
-						self.selected=nil
-						render()
-						ctx.request("dismantle",D.WatchIndex[info.id]..":"..recipe)
-					end)
-					K.enable(confirm,s.freeSpace>=4,K.red)
-				end
-			end
-			if order==0 then note("Arma un reloj o retíralo de la vitrina para verlo aquí.") end
 		elseif self.tab==3 then
 			for _,id in D.EggOrder do
 				local n=s.capsules[id] or 0
@@ -146,29 +120,40 @@ function Bag.new(ctx)
 				local used=s.equipped[id] or 0
 				K.image(r,pets[id],6,3,54)
 				K.text(r,string.format("%s ×%d   ·   +%.0f%%",D.Pets[id].name,n,s.petBonuses[id]*100),73,0,350,58,17,K.gold,true)
-				K.enable(K.button(r,"Equipar",447,7,160,43,K.green,function() ctx.request("equipPet",id) end),used<n and s.equippedCount<s.petSlots)
-				K.enable(K.button(r,"Quitar ("..used..")",620,7,168,43,K.blue,function() ctx.request("unequipPet",id) end),used>0,K.blue)
+				K.enable(K.button(r,"Equipar",447,7,160,43,K.green,function() choosePet(id) ctx.request("equipPet",id) end),used<n and s.equippedCount<s.petSlots)
+				K.enable(K.button(r,"Quitar ("..used..")",620,7,168,43,K.blue,function() choosePet(nil) ctx.request("unequipPet",id) end),used>0,K.blue)
 			end
 			if order==1 then note("Abre una cápsula para conocer a tu primer compañero.") end
 		end
 		body.CanvasPosition=old
 	end
-	self.choose=K.tabs(box,{"Piezas","Relojes","Cápsulas","Compañeros"},18,68,812,function(tab)
-		self.tab=tab
+	local tabs={"Relojes","Piezas","Cápsulas","Compañeros"}
+	self.choose=K.tabs(box,tabs,18,68,812,function(tab)
+		self.tab=({2,1,3,4})[tab]
 		self.selected=nil
 		body.CanvasPosition=Vector2.zero
 		render()
 	end)
 	self.choose(1)
 	local auto=K.button(box,"Auto-Equipar",18,433,258,43,K.green,function() ctx.request("equipBest","") end)
-	K.button(box,"Desmontar",292,433,258,43,K.blue,function() self.choose(2) end)
+	K.button(box,"Ver rutas",292,433,258,43,K.blue,function() ctx.open("routes") end)
 	K.button(box,"Mejorar Mochila",566,433,264,43,K.blue,function() ctx.open("robux","bigBackpack") end)
-	function self:reset() self.selected=nil self.signature=nil end
+	function self:reset() watches(self.state,false) self.signature=nil end
 	function self:update(s)
 		self.state=s
-		capacity.Text=string.format("%d / %d   ·   %d libres",s.partCount+s.carriedCount,s.capacity,s.freeSpace)
+		capacity.Text=string.format("En la mochila %d/%d   ·   En mano %d/%d",s.partCount+s.carriedCount,s.capacity,s.carriedCount,s.carryCapacity)
+		if s.carriedCount>0 and (s.freeSpace==0 or s.carriedCount>=s.carryCapacity) then
+			capacity.Text..=" · Regresa a la base"
+		end
+		local function sum(t)
+			local count=0
+			for _,n in t do count+=n end
+			return count
+		end
+		local counts={sum(s.watches),sum(s.pieces)+sum(s.parts)+s.carriedCount,sum(s.capsules),sum(s.pets)}
+		for i,label in tabs do box[label].Text=label.." · "..counts[i] end
 		K.enable(auto,s.petCount>0)
-		local signature=game:GetService("HttpService"):JSONEncode({s.pieces,s.parts,s.carried,s.carriedPieces,s.pets,s.equipped,s.capsules,s.watches,s.recipes,s.freeSpace,s.petSlots,s.petBonuses,s.randomAllowed,s.paidCapsules})
+		local signature=game:GetService("HttpService"):JSONEncode({s.pieces,s.parts,s.carried,s.carriedPieces,s.pets,s.equipped,s.capsules,s.watches,s.recipes,s.freeSpace,s.petSlots,s.petBonuses,s.randomAllowed,s.paidCapsules,s.coinMultiplier,s.museum})
 		if signature==self.signature then return end
 		self.signature=signature
 		render()

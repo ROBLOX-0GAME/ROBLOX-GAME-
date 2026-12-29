@@ -24,16 +24,18 @@ function Hud.new(ctx)
 		local btn=K.icon(dock,key,K.at(0,0),K.at(62,62),true)
 		btn.Name=id
 		btn.LayoutOrder=i
-		btn.BackgroundColor3=K.panel
+		btn.BackgroundColor3=Color3.fromHex(({"24B4FF","23D597","FF4776","A45DFF","0FBCCA","FFAD24"})[i])
 		btn.BackgroundTransparency=0
-		K.trim(btn,12,K.brass)
+		K.trim(btn,15,K.ink)
+		btn.UIStroke.Thickness=3
 		K.make("UIAspectRatioConstraint",btn,{AspectRatio=1})
-		local function glow(on) btn.UIStroke.Color=on and K.gold or K.brass end
+		local function glow(on) btn.UIStroke.Color=on and K.gold or K.ink end
 		btn.MouseEnter:Connect(function() glow(true) end)
 		btn.MouseLeave:Connect(function() glow(false) end)
 		btn.Activated:Connect(function() ctx.toggle(id) end)
 		local badge=K.frame(btn,"Tecla",41,41,22,22,K.ink,6,K.brass)
 		K.text(badge,letter,0,0,22,22,14,K.gold)
+		badge.Visible=not touch
 		local alert=K.frame(btn,"Aviso",43,-4,22,22,K.red,12,K.gold)
 		K.text(alert,"!",0,0,22,22,16)
 		self.badges[id]=alert
@@ -60,7 +62,7 @@ function Hud.new(ctx)
 	local routes=K.make("TextButton",carryBox,{Name="Rutas",Text="",BackgroundTransparency=1,Size=K.fill})
 	routes.Activated:Connect(function() ctx.toggle("routes") end)
 	local speed=stat("Bolt",4,K.teal)
-	local objective=K.frame(gui,"Objetivo",0,0,488,40,K.panel,11,K.brass)
+	local objective=K.frame(gui,"Objetivo",0,0,488,40,Color3.fromHex("F5FBFF"),11,K.brass)
 	objective.Position=UDim2.new(.5,0,0,9)
 	objective.AnchorPoint=Vector2.new(.5,0)
 	local goalScale=K.make("UIScale",objective)
@@ -152,9 +154,9 @@ function Hud.new(ctx)
 		else
 			dock.AnchorPoint=Vector2.new(1,.5)
 			dock.Position=UDim2.new(1,-11,.5,touch and -55 or 0)
-			dock.Size=K.at(64,426)
-			rail.FillDirectionMaxCells=1
-			railScale.Scale=math.max(.1,math.min(1.1*zoom,(v.Y-(touch and 160 or 28))/426,v.X/520))
+			dock.Size=K.at(136,208)
+			rail.FillDirectionMaxCells=2
+			railScale.Scale=math.max(.1,math.min(1.1*zoom,(v.Y-(touch and 160 or 28))/208,v.X/520))
 		end
 		scale.Scale=math.max(.1,math.min(zoom,v.X/925,v.Y/480))
 		goalScale.Scale=math.max(.1,math.min(zoom,(v.X-2*math.max(184*scale.Scale+23,compact and 136*railScale.Scale+16 or 0))/488))
@@ -163,10 +165,12 @@ function Hud.new(ctx)
 	resize()
 	function self:navigate(text,urgent)
 		self.navigation,self.urgent=text,urgent
+		if self.race then text,urgent=self.race,true end
 		objective.Visible=text~=nil or self.defaultGoal~=nil
 		goal.Size=K.at(text and 428 or 345,38)
 		goal.Text=text or self.defaultGoal or ""
-		goal.TextColor3=urgent and K.gold or text and K.teal or K.white
+		goal.TextColor3=urgent and K.red or K.ink
+		reward.TextColor3=K.blue
 		reward.Visible,objectiveCoin.Visible=not text,not text
 	end
 	function self:update(s,route,pending)
@@ -192,13 +196,7 @@ function Hud.new(ctx)
 		self:navigate(self.navigation,self.urgent)
 		self.badges.rewards.Visible=pending
 		self.badges.spin.Visible=s.spin.canFree or s.spin.extra>0
-		if self.spinDay~=math.floor(os.time()/86400) then
-			self.spinDay=math.floor(os.time()/86400)
-			task.delay(s.spin.untilTomorrow,function()
-				if self.badges.spin.Parent then self.badges.spin.Visible=true end
-			end)
-		end
-		self.badges.backpack.Visible=s.freeSpace==0 or next(s.capsules)~=nil
+		self.badges.backpack.Visible=next(s.capsules)~=nil
 	end
 	return self
 end

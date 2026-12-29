@@ -68,3 +68,9 @@ WorldService y HouseService consultan RoutePlan para el trazado existente. Las 4
 
 ### ART-019 · Cierre técnico del 28 de diciembre de 2026
 Zadiel y Jhonn, Cuenta A. Se verificaron las seis fuentes de DEC-032 en Studio y se ejecutó [[Plan-de-Pruebas]] §35 en PC, móvil simulado y dos clientes. En Vfx se corrige la actualización del aro y sus partículas al cambiar las preferencias. Studio versión 118, sin publicar. La valoración artística final corresponde a Zadiel y Jhonn.
+
+### ART-036 · Remodelación de Build a Watch! · 2026-12-29
+
+El cliente genera PlazaViva a partir de las medidas y colores de Plaza.blend. La moneda se centra en Z −70, con seis rutas de color, talleres numerados, toldos de cinco puestos, pista de salida y meta. Districts aplica acentos y jardineras a las doce zonas, con remates en Mansiones. Se conservan las colisiones y pivotes del servidor. El despertador es decoración, sin entrada en GameData.
+
+El modelo editable competía por memoria con las mascotas y los iconos. Se usa la versión en piezas nativas por defecto. La alternativa reducida de Blender queda desactivada. En art/remodelacion, el CSV mide las 24 mallas de referencia y el GLB contiene solo el reloj. El máximo de la escena de autor es 4.316 triángulos por objeto. Fuente local de diseño en el kit del equipo. Revisión artística de Zadiel y Jhonn abierta.

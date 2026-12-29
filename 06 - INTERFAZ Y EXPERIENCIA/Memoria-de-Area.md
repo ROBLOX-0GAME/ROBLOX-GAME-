@@ -67,3 +67,7 @@ UIAssets y UICaliberArt incluyen los calibres mecánico, automático y de cuarzo
 
 ### ART-019 · Cierre técnico del 28 de diciembre de 2026
 Zadiel y Jhonn, Cuenta A. Se verificaron las seis fuentes de DEC-032 en Studio y se ejecutó [[Plan-de-Pruebas]] §35 en PC, móvil simulado y dos clientes. En Vfx se corrige la actualización del aro y sus partículas al cambiar las preferencias. Studio versión 118, sin publicar. La valoración artística final corresponde a Zadiel y Jhonn.
+
+### ART-036 · Remodelación de Build a Watch! · 2026-12-29
+
+La mochila prioriza Relojes, separa las cantidades de piezas y carga, busca por nombre y ordena por nombre o valor. Mantiene selección por clave. El vendedor exige proximidad y el desmontaje exige receta y confirmación. El cliente integra 24 iconos locales. El objetivo muestra el cierre con prioridad. Se ocultan los nombres de compañeros salvo el seleccionado a corta distancia. Las capturas e informe se conservan solo en el kit de Zadiel. Ver [[UI-UX]] y [[Plan-de-Pruebas]]. Revisión visual de Jhonn pendiente.

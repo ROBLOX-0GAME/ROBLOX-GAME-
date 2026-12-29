@@ -2,6 +2,33 @@
 local Data = require(script.Parent.GameData)
 local InterfaceLogic = {}
 
+-- Se normaliza solo una copia para búsqueda. Las claves persistentes no cambian.
+function InterfaceLogic.fold(text)
+	local s=string.lower(text)
+	for plain,pairsOfLetters in {a={"á","Á"},e={"é","É"},i={"í","Í"},o={"ó","Ó"},u={"ú","Ú","ü","Ü"},n={"ñ","Ñ"}} do
+		for _,letter in pairsOfLetters do s=string.gsub(s,letter,plain) end
+	end
+	return (s:gsub("^%s+",""):gsub("%s+$",""))
+end
+
+function InterfaceLogic.searchWatches(watches,query,byValue,resolve)
+	local needle=InterfaceLogic.fold(query)
+	local rows={}
+	for key,count in watches do
+		local info=count>0 and resolve(key)
+		if not info then continue end
+		local name=InterfaceLogic.fold(info.watch.name)
+		if not string.find(name.." "..InterfaceLogic.fold(info.name),needle,1,true) then continue end
+		table.insert(rows,{key=key,count=count,info=info,name=name})
+	end
+	table.sort(rows,function(a,b)
+		if byValue and a.info.sell~=b.info.sell then return a.info.sell>b.info.sell end
+		if a.name~=b.name then return a.name<b.name end
+		return a.key<b.key
+	end)
+	return rows
+end
+
 function InterfaceLogic.stopAngle(current,index)
 	local sector = 360/#Data.SpinPrizes
 	return current + 5*360 + (-(index-1)*sector-current)%360

@@ -13,6 +13,7 @@ local V, C, R = Vector3.new, CFrame.new, CFrame.Angles
 local rad = math.rad
 local blocks = {b=Enum.PartType.Block, s=Enum.PartType.Ball}
 local templates = {}
+local accents = {"FF8626","FF4C63","13C8FF","E7AF30","22D38D","00ADFF","FFB92C","00D6B9","E477FF","FF503C","FF81BA","FFD23C"}
 local green = Color3.fromRGB(48,151,104)
 
 local function part(parent, at, size, color, shape)
@@ -51,8 +52,11 @@ end
 
 -- Compilar las transformaciones una sola vez, en coordenadas locales.
 for n,style in catalog do
+	local accent=Color3.fromHex(accents[n])
 	local palette, entries = {}, {}
 	for i,hex in style[1] do palette[i-1] = Color3.fromHex(hex) end
+	palette[4]=palette[4]:Lerp(accent,.65)
+	palette[0]=palette[0]:Lerp(Color3.fromHex("FFF7DF"),n==4 and .5 or .17)
 	for _,row in style[2] do
 		local key,x,y,z,w,h,d,angle,kind,axis = table.unpack(row)
 		local a = rad(angle)
@@ -72,6 +76,17 @@ local function landscaping(model,origin,n,p,index)
 		return part(model,origin*C(x,y,z)*R(0,0,rad(angle or 0)),V(w,h,d),col,form)
 	end
 	local orb = Enum.PartType.Ball
+	-- Remates de los jardines, fuera del paso a la puerta.
+	for _,side in {-1,1} do
+		local x=side*11.55
+		add(x,1.6,-16.6,.65,3.2,.65,p[2])
+		add(x,3.18,-16.6,1.08,.27,1.08,p[4])
+		add(x,3.72,-16.6,1,1,1,Color3.fromHex("FFF4AD"),orb)
+		if n==4 then
+			add(x,4.5,-16.6,.37,.94,.37,p[4])
+			add(x,5,-16.6,.63,.63,.63,p[4],orb)
+		end
+	end
 	local blossom = n==11 and Color3.fromRGB(255,159,187) or p[10]
 	for _,s in {-1,1} do
 		-- Dos hileras de jardineras delimitan la entrada, nunca el eje central.
@@ -181,7 +196,7 @@ local function avenue(segment,n,z)
 	local orb=Enum.PartType.Ball
 	for _,s in {-1,1} do
 		-- Las franjas terminan en el borde del asfalto, fuera de los pedestales.
-		place(s*10.68,.376,0,.43,.046,60,p[4])
+		place(s*10.68,.376,0,.68,.046,60,p[4])
 		for i=-1,1 do
 			place(s*8.95,.379,20*i,.34,.048,6,p[6])
 		end
