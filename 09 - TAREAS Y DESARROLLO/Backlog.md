@@ -1701,3 +1701,68 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas** [[ACTIVE_TASKS]] DEV-036
 - **Objetivo** Mostrar los tres calibres y los cuatro marcos en un modal propio. Conservar mezcla, selección, orden, penalizaciones, legado y armado confirmado. Verificar en Studio.
 - **Entrega** Código hasta 744b4e8. Studio guardado sin publicar. Ver [[Plan-de-Pruebas]] y [[UI-UX]].
+
+### QA-003 — Multijugador
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-003
+- **Criterio** Verificar exclusión de botín, cierre y dos clientes.
+
+### QA-004 — Persistencia
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-004
+- **Criterio** Verificar bloqueo de sesión, recuperación y reconexión.
+
+### QA-005 — Rendimiento
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-005
+- **Criterio** Medir tiempos de fotograma y memoria por dispositivo.
+
+### DEV-037 — Progresión
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-037
+- **Criterio** Comparar depósitos y tiempos con una variante desactivada.
+
+### ART-031 — Relojes y piezas
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-031
+- **Criterio** Entregar 18 diseños y cuatro piezas verificables.
+
+### ART-032 — Efectos y animación
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-032
+- **Criterio** Animar ensamblaje y rareza con limpieza.
+
+### ART-033 — Audio
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-033
+- **Criterio** Verificar archivos y conectar música y efectos con IDs válidos.
+
+### ART-034 — Cinemática
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-034
+- **Criterio** Pulir secuencia y ofrecer guion alternativo optativo.
+
+### UI-011 — Interfaz
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] UI-011
+- **Criterio** Mejorar legibilidad y navegación del taller.
+
+### DEV-038 — Monetización
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-038
+- **Criterio** Validar catálogo, recibos y restricciones sin cobrar.
+
+### DEV-039 — Analíticas y retención
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] DEV-039
+- **Criterio** Medir primera sesión y regreso desde servidor.
+
+### QA-006 — Beta cerrada
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] QA-006
+- **Criterio** Preparar y verificar criterios de salida con evidencias.
+
+### ART-035 — Promoción
+- **Estado** En desarrollo
+- Cuenta A · Zadiel revisado por Jhonn · 2026-12-28 · rutas [[ACTIVE_TASKS]] ART-035
+- **Criterio** Entregar icono, miniaturas y avance de la colección.
