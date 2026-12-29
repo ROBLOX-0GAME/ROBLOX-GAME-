@@ -705,3 +705,7 @@ Studio guardó la versión 129 sin publicar. Se cotejaron las 94 fuentes antes d
 - Cuatro activaciones físicas con F abrieron las cuatro fichas correctas. En memoria, se verificó el descuento de 500, 5.000 y 40.000 monedas, el rechazo sin fondos y el bloqueo de compra con monedas del huevo cósmico.
 - Giro animado en ventana aislada con respuesta simulada para Plata. Una llamada, 154,286 grados, contrarrotación del rótulo y tarjeta dorada. Doce insignias en seis parcelas. Capturas locales en Kit_Build_a_Watch/Revision_Studio/ART-037.
 - Muestra PC a 1452 × 810 de 60 FPS, p95 17,6 ms y 3.519 MB de Studio. Simulador de teléfono a 60 FPS y 17,7 ms. Simulación desactivada. Sin pagos reales, mando físico ni teléfono físico. La aprobación estética corresponde a Zadiel y Jhonn.
+
+### ART-039 · Plaza marfil · 2026-12-29
+
+Studio confirmó guardado 130 sin publicar. En escritorio se verificaron frontal y vista aérea, 121 pruebas correctas, 94 fuentes iguales y 282 dependencias con el aviso previo de Intro. Ninguna pieza de PlazaViva activa colisión, consulta ni contacto. Muestra a 1452 × 810 de 60 FPS y p95 de 20,4 ms. No se repitió en móvil.

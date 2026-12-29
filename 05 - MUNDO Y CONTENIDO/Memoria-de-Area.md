@@ -79,3 +79,7 @@ El modelo editable competía por memoria con las mascotas y los iconos. Se usa l
 
 Atelier añade campanario, torres con tres alturas, toldos coordinados y número a los seis talleres. EggDisplay instala cuatro modelos tridimensionales en el mostrador del Criadero. No intervienen en la física. F, el control táctil o ButtonX abren la ficha correspondiente. Los controles del servidor y la tienda original conservan la decisión de compra. Fuente en GameData.Eggs y WorldService. Revisión visual de Jhonn abierta.
 - 2026-12-29 · ART-038 · Zadiel / revisión Jhonn · Cuenta A. A petición de Zadiel, se generaron dos referencias conceptuales coherentes con `MascotasRelojeras.png`: [Pets_Todas_Rarezas.png](../art/referencias/Pets_Todas_Rarezas.png), catálogo de 12 mascotas correspondientes a `GameData.Rarities`, y [Huevos_Mascotas.png](../art/referencias/Huevos_Mascotas.png), cuatro cápsulas inspiradas en `GameData.Eggs`. Propuestas visuales, no aprobadas como canon. Se entregó prompt de efectos y partículas por chat. Sin cambios en game/src ni en Studio. Fuente: solicitud de Zadiel y GameData.luau.
+
+### ART-039 · Plaza marfil · 2026-12-29
+
+Zadiel eligió la opción B de la comparativa. Plaza.client aplica mármol marfil a la base con juntas, aros dorados y caminos turquesa a los seis talleres y cinco puestos. Se mantienen pista roja y señalización de servicios. Revisión de Jhonn abierta. Ver [[Plan-de-Pruebas]].

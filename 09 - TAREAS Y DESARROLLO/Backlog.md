@@ -1804,6 +1804,6 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Rutas:** `art/referencias/Pets_Todas_Rarezas.png`, `art/referencias/Huevos_Mascotas.png`, `05 - MUNDO Y CONTENIDO/Memoria-de-Area.md`, `09 - TAREAS Y DESARROLLO/Backlog.md`, `ACTIVE_TASKS.md`.
 
 ### ART-039 — Suelo B de la plaza
-- **Estado** En desarrollo
+- **Estado** Completada
 - Cuenta A · Zadiel · Revisión de Jhonn · [[ACTIVE_TASKS]] · 2026-12-29
 - **Criterio** Mármol marfil, aros dorados y radios turquesa según la opción B elegida. Mantener pista roja, acceso a seis parcelas, cinco puestos y colisiones. Comprobar en Studio sin publicar.

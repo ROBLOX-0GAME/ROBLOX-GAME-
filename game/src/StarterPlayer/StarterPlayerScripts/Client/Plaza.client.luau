@@ -26,15 +26,58 @@ local function tile(name,pos,size,col)
 	p.Color=hex(col)
 	return visual(p)
 end
-local gold,red,ink,cream="FFCE13","FF314D","152344","FFF7DF"
-local tones={"FF314D","FF8A19","FFD324","0FDA88","13C8FF","A856FF"}
+local gold,ink,cream="E4AD41","152344","FFF4DA"
+local turquoise="0CBCC4"
+-- ART-039. El suelo original marca los límites. Las juntas y los aros son locales.
+local function pave(base)
+	local size=base.Size
+	base.Color=hex("F3E4CB")
+	base.Material=Enum.Material.Marble
+	local top=base.CFrame*C(0,size.Y/2,0)
+	local nx,nz=math.round(size.X/9),math.round(size.Z/9)
+	for i=1,nx-1 do
+		tile("JuntaMarfil",top*C((i/nx-.5)*size.X,0,0),V(.068,.026,size.Z),"CCB797")
+	end
+	for i=1,nz-1 do
+		tile("JuntaMarfil",top*C(0,0,(i/nz-.5)*size.Z),V(size.X,.026,.068),"CCB797")
+	end
+end
+local function surround(p)
+	local center=p.Position
+	local function disc(radius,y,col)
+		local d=tile("Anillo",C(center.X,y,center.Z)*CFrame.Angles(0,0,math.pi/2),V(.04,2*radius,2*radius),col)
+		d.Shape=Enum.PartType.Cylinder
+		return d
+	end
+	disc(33.5,.203,"BE8738")
+	disc(33.24,.211,"FFE09A")
+	disc(32.64,.219,"BF883A")
+	disc(32.42,.227,"FAEDD5").Material=Enum.Material.Marble
+	for i=0,47 do
+		local major=i%4==0
+		local at=C(center.X,.25,center.Z)*CFrame.Angles(0,i*math.pi/24,0)
+		tile("Division",at*C(0,0,28.2),V(major and .21 or .075,.022,8.3),major and "DBB76C" or "DBC8A8")
+	end
+end
 local function recolor(p)
 	if not p:IsA("BasePart") then return end
 	local n=p.Name
-	if n=="Base" and p.Parent==map then p.Color=hex("83DF50")
-	elseif n=="PlazaTarima" then p.Color=hex(cream)
-	elseif n:match("^CaminoPlot") then p.Color=hex(cream)
-	elseif n:match("^LineaPlot") then p.Color=hex(tones[tonumber(n:match("%d+"))]) p.Material=Enum.Material.SmoothPlastic p.Transparency=0
+	if n=="Base" and p.Parent==map then pave(p)
+	elseif n=="PlazaTarima" then p.Color=hex(cream) surround(p)
+	elseif n=="PlazaAroDorado" then
+		p.Material=Enum.Material.SmoothPlastic
+		p.Color=hex(gold)
+		p.Transparency=0
+	elseif n:match("^CaminoPlot") then
+		p.Color=hex("FFE8AC")
+		for _,side in {-1,1} do
+			tile("Orla",p.CFrame*C(side*2.52,.05,0),V(.46,.04,p.Size.Z),gold)
+		end
+	elseif n:match("^LineaPlot") then
+		p.Color=hex(turquoise)
+		p.Size=V(3.6,p.Size.Y,44.4)
+		p.Material=Enum.Material.SmoothPlastic
+		p.Transparency=0
 	elseif n:match("^Chevron%d") then p.Color=hex("FFFFFF") end
 end
 for _,p in map:GetDescendants() do recolor(p) end
@@ -69,8 +112,9 @@ for _,side in {-1,1} do
 end
 for x,tone in shops do
 	tile("Acceso",C(x,.228,-14),V(8.5,.05,19),cream)
+	tile("Guía",C(x,.249,-14),V(4.5,.04,19),turquoise)
 	for _,side in {-1,1} do
-		tile("Franja",C(x+side*3.88,.256,-14),V(.65,.05,19),tone)
+		tile("Franja",C(x+side*3.88,.256,-14),V(.65,.05,19),gold)
 	end
 	local ring=tile("Destino",C(x,.272,-24)*CFrame.Angles(0,0,math.pi/2),V(.05,10,10),tone)
 	ring.Shape=Enum.PartType.Cylinder
