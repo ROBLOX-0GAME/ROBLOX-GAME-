@@ -104,7 +104,7 @@ function Bag.new(ctx)
 				local n=s.capsules[id] or 0
 				if n<=0 then continue end
 				local r=row(60)
-				K.image(r,id=="cosmic" and "CosmicCapsule" or "GoldCapsule",6,3,54)
+				K.egg(r,id,6,3,54)
 				K.text(r,D.Eggs[id].name.."  ×"..n,78,0,451,58,18,K.gold,true)
 				local allowed=s.randomAllowed or Commerce.freeCapsules(s,id)>0
 				local open=K.button(r,allowed and "Abrir" or "No disponible",583,6,205,45,K.green,function() ctx.request("openCapsule",id) end)

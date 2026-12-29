@@ -1786,6 +1786,6 @@ La parte (1) necesita `game/src/**`, reservado por DEV-020 (Jhonn): se aplica cu
 - **Criterio** Aplicar la guía contrastada con v118, conservar anclajes, catálogo, acciones, economía y datos. Verificar mundo, mochila, avisos y controles en Play y auditar mallas. Sin publicar.
 
 ### ART-037 — Acabado visual, ruleta y huevos físicos
-- **Estado** En desarrollo
+- **Estado** Completada en implementación técnica · Studio 129 sin publicar · revisión visual abierta · [[Plan-de-Pruebas]]
 - Cuenta A · Zadiel · Revisión de Jhonn · [[ACTIVE_TASKS]] · 2026-12-29
 - **Criterio** Mejorar nitidez, sustituir la ruleta e integrar huevos visibles con compra presencial y probabilidades vigentes. Sin publicar.

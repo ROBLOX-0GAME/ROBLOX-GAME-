@@ -9,32 +9,36 @@ local Wheel={}
 
 function Wheel.new(ctx)
 	local box=ctx.modals:window("spin","Ruleta diaria","Wheel",790,430)
+	require(script.Parent.PrizeDial).apply(box.Wheel)
 	local base=K.frame(box,"Reloj",12,65,350,350,K.ink,180,K.brass)
-	local disc=K.frame(base,"WheelDisc",46,46,258,258)
-	K.image(disc,"WheelDisc",0,0,258)
+	local disc=K.frame(base,"WheelDisc",6,6,338,338)
+	local face=K.make("ImageLabel",disc,{Size=K.fill,BackgroundTransparency=1})
+	if not require(script.Parent.PrizeDial).apply(face) then K.image(disc,"WheelDisc",0,0,338) end
+	K.image(disc,"Clock",140,140,58)
 	local grid=K.frame(box,"Premios",377,78,400,246)
 	K.grid(grid,191,54,8)
 	local cards,total={},0
 	for _,p in Data.SpinPrizes do total+=p.weight end
 	for i,p in Data.SpinPrizes do
 		local r=p.reward
-		local key=r.coins and "Coin" or r.trainSeconds and "Bolt" or r.capsule=="silver" and "CosmicCapsule" or "GoldCapsule"
+		local key=r.coins and "Coin" or r.trainSeconds and "Bolt" or nil
 		local t=(i-1)*math.pi*2/#Data.SpinPrizes
-		local slot=K.frame(disc,"Premio"..i,107+86*math.sin(t),103-86*math.cos(t),44,52)
-		slot.Rotation=math.deg(t)
-		K.image(slot,key,6,0,32)
+		local slot=K.frame(disc,"Premio"..i,137+103*math.sin(t),136-103*math.cos(t),64,66)
+		disc:GetPropertyChangedSignal("Rotation"):Connect(function()
+			slot.Rotation=-disc.Rotation
+		end)
+		if r.capsule then K.egg(slot,r.capsule,10,0,44) else K.image(slot,key,10,0,44) end
 		local short=r.coins and tostring(r.coins) or r.trainSeconds and "1 min" or p.label:gsub("Cápsula de ","")
-		K.text(slot,short,0,32,44,18,13,K.gold).TextStrokeTransparency=.15
+		K.text(slot,short,0,44,64,21,16,K.white).TextStrokeTransparency=.15
 		local card=K.frame(grid,"Premio"..i,0,0,191,54,K.card,9,K.edge)
 		card.LayoutOrder=i
-		K.image(card,key,7,8,38)
+		if r.capsule then K.egg(card,r.capsule,7,8,38) else K.image(card,key,7,8,38) end
 		K.text(card,r.trainSeconds and "Entreno 1 min" or p.label,51,5,94,44,15,nil,true)
 		K.text(card,string.format("%g%%",p.weight*100/total),146,6,40,42,16,K.teal)
 		cards[i]=card
 	end
-	K.image(base,"Bezel",0,0,350)
-	local needle=K.icon(base,"Pointer",K.at(144,-1),K.at(62,88))
-	if not needle:GetAttribute("Loaded") then K.text(base,"▼",145,0,60,48,38,K.gold) end
+	K.text(base,"▼",140,-13,70,55,54,K.gold).TextStrokeTransparency=0
+
 	local count=K.frame(grid,"Extras",0,0,191,54,K.ink,9,K.brass)
 	count.LayoutOrder=99
 	local extras=K.text(count,"",6,4,179,46,17,K.gold)
@@ -73,14 +77,15 @@ function Wheel.new(ctx)
 		local result=ctx.request("spinWheel","")
 		local index=result and result.ok and result.extra
 		if cards[index] then
-			for _,c in cards do c.UIStroke.Color=K.edge end
+			for _,c in cards do c.UIStroke.Color=K.edge c.BackgroundColor3=K.card end
 			ctx.sound("ruleta")
 			local target=Logic.stopAngle(disc.Rotation,index)
-			local motion=Tween:Create(disc,TweenInfo.new(4,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),{Rotation=target})
+			local motion=Tween:Create(disc,TweenInfo.new(script.Parent:GetAttribute("SinEfectos") and 0 or 4,Enum.EasingStyle.Quart,Enum.EasingDirection.Out),{Rotation=target})
 			motion:Play()
 			motion.Completed:Wait()
 			disc.Rotation=target%360
 			cards[index].UIStroke.Color=K.gold
+			cards[index].BackgroundColor3=K.green
 			self.notice=result.message
 			if not box.Visible then ctx.toast(result.message,"ok") end
 			task.delay(4,function() if not self.busy then self.notice=nil refresh() end end)

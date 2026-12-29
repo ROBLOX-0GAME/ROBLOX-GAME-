@@ -18,6 +18,30 @@ local function make()
 end
 
 return function(t)
+	t.test("Cada expositor respeta precio y moneda del catálogo",function()
+		for _,id in D.EggOrder do
+			local d=L.newData()
+			local cost=D.Eggs[id].cost
+			assert(not L.hatchEgg(d,id,.1))
+			d.coins=cost or 100000000
+			local ok=L.hatchEgg(d,id,.1)
+			if cost then
+				assert(ok and d.coins==0 and L.petCount(d)==1)
+			else
+				assert(not ok and L.petCount(d)==0)
+			end
+		end
+	end)
+	t.test("Cada intervalo ponderado resuelve un único giro gratuito",function()
+		local sum,start=0,0
+		for _,p in D.SpinPrizes do sum+=p.weight end
+		for i,p in D.SpinPrizes do
+			local d=L.newData()
+			local ok,_,index=L.spinWheel(d,1900000000,(start+p.weight/2)/sum)
+			assert(ok and index==i and not L.spinWheel(d,1900000000,0))
+			start+=p.weight
+		end
+	end)
 	t.test("Búsqueda literal con tildes, variantes y texto largo",function()
 		local a,b=L.watchKey("chrono",1,0),L.watchKey("chrono",3,0)
 		local pool={[a]=2,[b]=1,granmaestro=1,desconocido=3}

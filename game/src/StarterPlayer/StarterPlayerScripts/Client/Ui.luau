@@ -749,10 +749,12 @@ local function addPetRows()
 	end
 end
 
+local focusedEgg
 local function renderPets()
 	local eligible = state.randomAllowed and state.coins or state.earnedCoins
 	addHeader(string.format("Monedas para cápsulas: %s", formatNumber(eligible)))
 	for _, eggId in GameData.EggOrder do
+		if focusedEgg and eggId~=focusedEgg then continue end
 		local egg = GameData.Eggs[eggId]
 		local total = 0
 		for _, chance in egg.chances do
@@ -813,7 +815,11 @@ local function renderPets()
 			buttons
 		)
 	end
-	addPetRows()
+	if focusedEgg then
+		addRow("Criadero",{{text="Ver todos",enabled=true,onActivated=function() Ui.openPanel("pets") end}})
+	else
+		addPetRows()
+	end
 end
 
 -- Premios diarios y por tiempo jugado (DEV-009)
@@ -1120,6 +1126,7 @@ function Ui.openPanel(panelId,focus)
 	if panelId=="workshop" then view:prepare(state) end
 	comparison=nil
 	plotTab=1
+	focusedEgg=panelId=="pets" and GameData.Eggs[focus] and focus or nil
 	openPanelId=panelId
 	if view then
 		view:update(state)
@@ -1595,6 +1602,13 @@ end
 function Ui.init(remote)
 	actionRemote = remote
 	buildHud()
+	local function display(base)
+		if base.Name=="Mostrador" and base:GetAttribute("StationId")=="pets" then
+			require(script.Parent.EggDisplay)(base,function(id) Ui.openPanel("pets",id) end)
+		end
+	end
+	CollectionService:GetInstanceAddedSignal("Station"):Connect(display)
+	for _,base in CollectionService:GetTagged("Station") do display(base) end
 	-- DEC-029: avisos de piezas muy raras y del reinicio de la zona
 	local announceRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild(Config.REMOTES.Announce, 10)
 	if announceRemote then

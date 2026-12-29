@@ -253,3 +253,9 @@ WorkshopModal mantiene cuatro marcos a la vista, permite ordenar la bandeja por 
 B abre Mochila, V ajusta marcha en la base, P abre Premios, R abre Ruleta, M abre Tienda Robux, O abre Ajustes y G abre Rutas de botín. El rayo muestra progreso de velocidad. La marcha física se expresa en u/s. El cierre tiene prioridad sobre el texto de guía. Los colores y botones son una propuesta visual bajo revisión.
 
 La carga en mano también ocupa capacidad de piezas. La herencia protegida queda fuera de esa cuenta. Los relojes se identifican por modelo, rareza y mezcla. El dato de antigüedad no existe. El filtro solo normaliza el texto de consulta y las copias para comparación. La lista de escritorio incluye ficha lateral. En táctil o menos de 900 píxeles hay dos columnas y retorno desde la ficha. Ir a la tienda activa la guía al vendedor, con regreso previo desde fuera. Desmontar bloquea pulsaciones repetidas y mantiene las comprobaciones de servidor.
+
+### ART-037 · Relojería y Criadero · 2026-12-29
+
+R abre la ruleta de siete sectores iguales con las probabilidades reales impresas en la lista. La probabilidad depende del peso de cada premio. El servidor devuelve el índice, el cliente mueve el disco y mantiene los rótulos derechos. Sin efectos, la transición dura cero. Los iconos de cápsulas distinguen latón, plata, oro y cósmica en mochila y ruleta.
+
+En el Criadero se puede seleccionar cada huevo del expositor y leer coste, mascotas, probabilidades y bonos. La selección no cobra. Comprar y abrir usa hatchEgg. La cósmica mantiene las restricciones de compra y la confirmación de la tienda. Ver todos vuelve al listado completo.

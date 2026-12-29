@@ -2,6 +2,9 @@
 local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local Assets=require(ReplicatedStorage.Shared.UIAssets)
 Assets.register(require(script.Parent.InterfazArt))
+Assets.register(require(script.Parent.ForgeIconsA))
+Assets.register(require(script.Parent.ForgeIconsB))
+Assets.register(require(script.Parent.ForgeIconsC))
 local K={}
 K.icon=Assets.icon
 K.at=UDim2.fromOffset
@@ -62,6 +65,20 @@ function K.enable(b,on,c)
 	b.Active,b.Selectable=on,on
 	b.BackgroundColor3=on and (c or K.green) or K.card
 	b.TextColor3=on and K.white or K.muted
+end
+local shells={brass="E77F41",silver="81DFFF",gold="FFC521",cosmic="994AFF"}
+function K.egg(parent,id,x,y,size)
+	local wrap=K.frame(parent,"Huevo",x,y,size,size)
+	K.make("UIScale",wrap,{Scale=size/64})
+	local shell=K.frame(wrap,"Esmalte",7,3,50,58,hex(shells[id]),25,K.ink)
+	K.gradient(shell,K.white,hex("B794C8"))
+	K.frame(wrap,"Cinturon",6,29,52,9,K.brass,4,K.ink)
+	K.frame(wrap,"Brillo",17,11,9,6,K.white,4)
+	K.frame(wrap,"Esfera",18,20,28,28,K.white,14,K.ink)
+	K.frame(wrap,"Hora",24,29,10,3,K.ink,1).Rotation=37
+	K.frame(wrap,"Minuto",30,29,11,3,K.ink,1).Rotation=-37
+	K.frame(wrap,"Eje",29,31,6,6,K.red,3)
+	return wrap
 end
 function K.image(p,key,x,y,size)
 	return K.icon(p,key,K.at(x,y),K.at(size,size))

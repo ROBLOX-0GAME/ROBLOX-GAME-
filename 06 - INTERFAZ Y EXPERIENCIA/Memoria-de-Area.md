@@ -71,3 +71,7 @@ Zadiel y Jhonn, Cuenta A. Se verificaron las seis fuentes de DEC-032 en Studio y
 ### ART-036 · Remodelación de Build a Watch! · 2026-12-29
 
 La mochila prioriza Relojes, separa las cantidades de piezas y carga, busca por nombre y ordena por nombre o valor. Mantiene selección por clave. El vendedor exige proximidad y el desmontaje exige receta y confirmación. El cliente integra 24 iconos locales. El objetivo muestra el cierre con prioridad. Se ocultan los nombres de compañeros salvo el seleccionado a corta distancia. Las capturas e informe se conservan solo en el kit de Zadiel. Ver [[UI-UX]] y [[Plan-de-Pruebas]]. Revisión visual de Jhonn pendiente.
+
+### ART-037 · Relojería y Criadero · 2026-12-29
+
+Cinco PNG de ForgeGUI en art/ART-037 y el pase del kit se empaquetan en RGBA4444 a 128 px. El archivo Wheel.png contiene el reloj usado para Clock. PrizeDial dibuja la ruleta de 384 px según SpinPrizes. El saldo de ForgeGUI terminó antes de generar el sexto recurso. Las consultas de catálogo no dieron coincidencias. Ver [[UI-UX]] y [[Plan-de-Pruebas]].

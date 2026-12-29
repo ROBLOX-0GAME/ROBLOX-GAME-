@@ -199,7 +199,9 @@ local function village()
 		local roof = tones[tonumber(plot.Name:match("%d+"))] or colors.roof
 		for _,p in data.parts do
 			local name,key,x,y,z,w,h,d,angle,kind,pitch = table.unpack(p)
-			local tone = key == "roof" and roof or colors[key]
+			local tone = (key=="roof" or key=="red") and roof or colors[key]
+			if name=="Vidrio" then tone=rgb(85,205,255):Lerp(roof,.11) end
+			if name=="Casa" then tone=colors.snow:Lerp(roof,.16) end
 			local at = origin * cf(x,y,z) * rot(0,0,rad(angle)) * rot(rad(pitch),0,0)
 			local size,shape = vec(w,h,d),Enum.PartType.Block
 			if kind == "D" then
@@ -213,6 +215,41 @@ local function village()
 			local part = solid(group,name,size,at,tone,shape)
 			if (key == "glow" and name ~= "Ruta") or name == "Ribete" then part.Material = Enum.Material.Neon end
 			if size.Magnitude < 2 then part.CastShadow = false end
+		end
+		-- Fachada de relojería. Las torres quedan detrás de los límites del taller.
+		local function front(name,x,y,z,w,h,d,c,a,shape)
+			local p=solid(group,name,vec(w,h,d),origin*cf(x,y,z)*rot(0,0,rad(a or 0)),c,shape)
+			p.CastShadow=false
+			return p
+		end
+		local accent=roof:Lerp(colors.ink,.38)
+		local orb=Enum.PartType.Ball
+		local style=(tonumber(number)-1)%3
+		front("Campanario",0,14.9,21,9,7,5,roof)
+		front("Corona",0,18.6,21,10,.62,6,colors.gold)
+		front("Corona",0,19.2,21,8.7,.65,5.6,accent)
+		front("Remate",0,20.2,21,2,2,2,colors.sun,0,orb)
+		for _,side in {-1,1} do
+			local x=side*14.8
+			local top=13.4+style*.8
+			front("Torre",x,top/2,20,3.6,top,5.4,colors.snow)
+			front("Banda",x,6.1,17.22,2.96,10,.25,roof)
+			front("Ventanilla",x,7.5,17,1.72,5,.27,colors.ink)
+			front("Luz",x,7.5,16.81,1.12,4.45,.18,colors.glow)
+			for _,y in {2.2,7.5,11.2} do
+				front("Latón",x,y,16.63,3.1,.29,.29,colors.sun)
+			end
+			for i=0,3 do
+				front("Teja",x,top+i*.78,20,4.8-i*.94,.83,6-i,i==0 and colors.gold or i==1 and accent or roof)
+			end
+			front("Perla",x,top+3.34,20,1.47,1.47,1.47,colors.sun,0,orb)
+			front("Alero",side*9.4,13.17,18.1,10,.62,1,colors.gold,-side*16)
+			front("Letrero",side*8.8,10.35,16.9,7.9,2.27,.34,colors.ink)
+			local board=front("Insignia",side*8.8,10.35,16.67,7.44,1.93,.14,accent)
+			lettering(board,side>0 and "TALLER" or "N.º "..number,colors.snow)
+			for i=1,4 do
+				front("Bordado",side*4.24,.643,11-i*5,.27,.06,4.7,roof)
+			end
 		end
 		-- Alfombra de acceso con orla. El suelo físico sigue siendo el original.
 		solid(group,"Paseo",vec(8.55,.032,22.4),origin*cf(0,.216,-31.3),colors.ink)
@@ -238,7 +275,7 @@ local function village()
 			end
 		end
 		-- El letrero original cambia cuando el servidor asigna o libera la parcela.
-		for _,z in {-19,11} do
+		for _,z in {-19} do
 			local sign=solid(group,"Numero",vec(4.2,2.2,.27),origin*cf(-11.5,4.7,z),colors.ink)
 			lettering(sign,number,colors.gold)
 		end

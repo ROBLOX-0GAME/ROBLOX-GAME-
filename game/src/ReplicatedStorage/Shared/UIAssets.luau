@@ -28,6 +28,12 @@ local function load(row)
 		local v=buffer.readu16(bytes,i*2)
 		if v~=0 then
 			local j=i*4
+			if row[4] then
+				for channel=0,3 do
+					buffer.writeu8(pixels,j+channel,bit32.extract(v,12-channel*4,4)*17)
+				end
+				continue
+			end
 			buffer.writeu8(pixels,j,bit32.rshift(v,10)*8+4)
 			buffer.writeu8(pixels,j+1,bit32.band(bit32.rshift(v,5),31)*8+4)
 			buffer.writeu8(pixels,j+2,bit32.band(v,31)*8+4)

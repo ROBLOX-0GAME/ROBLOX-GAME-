@@ -696,3 +696,12 @@ Studio informó guardado 125 para la place 84500108687089, sin publicar. La sesi
 - En una sesión temporal sin guardado de perfil, HouseService identificó 48 interiores. Entrada por traslado en una casa, cierre abreviado en copia de RaceService, retorno a base, sustitución de botín y reapertura. Se retiraron los scripts de ensayo. Las 223 piezas de PlazaViva tenían desactivados contacto, colisión y consulta.
 - A 1452 × 810, v118 marcó 60 FPS, p95 de 18,3 ms y 1.917 MB. La última sesión marcó 58 FPS, 29,3 ms y 2.784 MB. La memoria corresponde a Studio tras varias sesiones. Otra muestra de calidad 21 dio 44,4 FPS con PlazaViva, 44,7 sin ella y 44,5 al reponerla. Repetir en frío con la misma cámara antes de atribuir la diferencia.
 - Falta reconexión persistente real, recorrido manual completo, comparación de todos los encuadres, dispositivos y mando físicos y aprobación visual humana. Sin compras, créditos ni publicación.
+
+### ART-037 · Relojería y Criadero · 2026-12-29
+
+Studio guardó la versión 129 sin publicar. Se cotejaron las 94 fuentes antes del guardado. La validación local comprobó 282 dependencias y conserva el aviso del require dinámico de Intro.
+
+- PC y simulador a 844 × 390, 121 pruebas correctas en cada ejecución final. Dos pruebas nuevas en Interface.spec cubren los costes de huevos y un giro por intervalo de premio.
+- Cuatro activaciones físicas con F abrieron las cuatro fichas correctas. En memoria, se verificó el descuento de 500, 5.000 y 40.000 monedas, el rechazo sin fondos y el bloqueo de compra con monedas del huevo cósmico.
+- Giro animado en ventana aislada con respuesta simulada para Plata. Una llamada, 154,286 grados, contrarrotación del rótulo y tarjeta dorada. Doce insignias en seis parcelas. Capturas locales en Kit_Build_a_Watch/Revision_Studio/ART-037.
+- Muestra PC a 1452 × 810 de 60 FPS, p95 17,6 ms y 3.519 MB de Studio. Simulador de teléfono a 60 FPS y 17,7 ms. Simulación desactivada. Sin pagos reales, mando físico ni teléfono físico. La aprobación estética corresponde a Zadiel y Jhonn.

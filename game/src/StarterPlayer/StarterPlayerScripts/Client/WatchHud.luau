@@ -22,6 +22,10 @@ function Hud.new(ctx)
 	for i,spec in shortcuts do
 		local id,key,letter=table.unpack(spec)
 		local btn=K.icon(dock,key,K.at(0,0),K.at(62,62),true)
+		if id=="spin" then
+			require(script.Parent.PrizeDial).apply(btn)
+			K.text(btn,"▼",18,-4,26,18,18,K.gold).TextStrokeTransparency=.1
+		end
 		btn.Name=id
 		btn.LayoutOrder=i
 		btn.BackgroundColor3=Color3.fromHex(({"24B4FF","23D597","FF4776","A45DFF","0FBCCA","FFAD24"})[i])

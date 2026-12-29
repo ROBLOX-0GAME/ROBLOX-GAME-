@@ -74,3 +74,7 @@ Zadiel y Jhonn, Cuenta A. Se verificaron las seis fuentes de DEC-032 en Studio y
 El cliente genera PlazaViva a partir de las medidas y colores de Plaza.blend. La moneda se centra en Z −70, con seis rutas de color, talleres numerados, toldos de cinco puestos, pista de salida y meta. Districts aplica acentos y jardineras a las doce zonas, con remates en Mansiones. Se conservan las colisiones y pivotes del servidor. El despertador es decoración, sin entrada en GameData.
 
 El modelo editable competía por memoria con las mascotas y los iconos. Se usa la versión en piezas nativas por defecto. La alternativa reducida de Blender queda desactivada. En art/remodelacion, el CSV mide las 24 mallas de referencia y el GLB contiene solo el reloj. El máximo de la escena de autor es 4.316 triángulos por objeto. Fuente local de diseño en el kit del equipo. Revisión artística de Zadiel y Jhonn abierta.
+
+### ART-037 · Relojería y Criadero · 2026-12-29
+
+Atelier añade campanario, torres con tres alturas, toldos coordinados y número a los seis talleres. EggDisplay instala cuatro modelos tridimensionales en el mostrador del Criadero. No intervienen en la física. F, el control táctil o ButtonX abren la ficha correspondiente. Los controles del servidor y la tienda original conservan la decisión de compra. Fuente en GameData.Eggs y WorldService. Revisión visual de Jhonn abierta.
